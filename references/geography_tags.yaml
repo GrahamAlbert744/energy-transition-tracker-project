@@ -1,0 +1,42 @@
+# Lightweight geography tagging list for nlp/tagger.py.
+# Not exhaustive -- covers the countries/regions most frequently referenced
+# in energy transition news and publications. Extend as needed; matching is
+# case-insensitive substring matching on word boundaries.
+
+countries:
+  - United States
+  - China
+  - India
+  - Germany
+  - United Kingdom
+  - France
+  - Japan
+  - South Korea
+  - Australia
+  - Brazil
+  - Canada
+  - Mexico
+  - Spain
+  - Italy
+  - Netherlands
+  - Poland
+  - Indonesia
+  - Vietnam
+  - South Africa
+  - Saudi Arabia
+  - United Arab Emirates
+  - Nigeria
+  - Egypt
+  - Turkey
+  - Chile
+  - Argentina
+
+regions:
+  - European Union
+  - Southeast Asia
+  - Sub-Saharan Africa
+  - Latin America
+  - Middle East
+  - North America
+  - Nordics
+  - ASEAN

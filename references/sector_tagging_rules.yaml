@@ -1,0 +1,64 @@
+# Sector tagging rules for news_pipeline.py and nlp/tagger.py
+#
+# Keyword matching is case-insensitive substring matching against the
+# combined headline + article text. A single article/publication may
+# receive multiple tags. Edit this file to add/refine keywords without
+# touching any code -- nlp/tagger.py loads it at import time.
+#
+# Schema:
+#   <tag_name>:
+#     keywords: [list of case-insensitive substrings]
+
+solar:
+  keywords: ["solar", "photovoltaic", "pv", "rooftop solar"]
+
+wind:
+  keywords: ["wind", "offshore wind", "turbine", "wind farm"]
+
+ev_transport:
+  keywords: ["ev", "electric vehicle", "bev", "phev", "electric car", "ev charging"]
+
+storage:
+  keywords: ["battery", "storage", "bess", "grid storage", "long-duration"]
+
+hydrogen:
+  keywords: ["hydrogen", "electrolysis", "fuel cell", "green hydrogen", "electrolyzer"]
+
+steel:
+  keywords: ["steel", "dri", "electric arc furnace", "eaf", "blast furnace", "green steel"]
+
+cement:
+  keywords: ["cement", "clinker", "concrete", "supplementary cementitious"]
+
+aluminum:
+  keywords: ["aluminum", "aluminium", "smelter", "bauxite"]
+
+fertilizer:
+  keywords: ["fertilizer", "ammonia", "green ammonia", "haber-bosch", "nitrogen"]
+
+shipping:
+  keywords: ["shipping", "maritime", "vessel", "imo", "bunker fuel", "green corridor"]
+
+aviation:
+  keywords: ["aviation", "saf", "sustainable aviation fuel", "airline", "jet fuel"]
+
+agriculture:
+  keywords: ["agriculture", "farming", "livestock", "methane", "enteric", "manure", "precision ag"]
+
+built_environment:
+  keywords: ["building", "retrofit", "heat pump", "efficiency", "insulation", "hvac", "passive house"]
+
+coal_exit:
+  keywords: ["coal", "coal plant", "coal retirement", "coal phase-out"]
+
+natural_gas:
+  keywords: ["natural gas", "lng", "gas plant", "methane", "gas pipeline"]
+
+carbon_policy:
+  keywords: ["carbon price", "carbon tax", "ets", "cap and trade", "carbon market", "cbam"]
+
+nuclear:
+  keywords: ["nuclear", "smr", "small modular reactor", "fission"]
+
+grid:
+  keywords: ["grid", "transmission", "interconnect", "hvdc", "grid upgrade"]

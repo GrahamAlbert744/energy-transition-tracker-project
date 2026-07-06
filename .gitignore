@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Conda / environment
+*.egg-info/
+
+# Secrets
+.env
+*.env
+secrets/
+tokens/
+credentials/
+
+# Data files that may be large or private
+outputs/raw/
+outputs/raw_samples/
+data/raw/
+*.sqlite
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+
+.env
+*.env
+secrets/
+tokens/
+credentials/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+ENV/
+data/raw/
+outputs/raw/
+outputs/raw_samples/
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

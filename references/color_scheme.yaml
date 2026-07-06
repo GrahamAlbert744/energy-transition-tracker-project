@@ -1,0 +1,30 @@
+# Canonical color scheme for every Plotly chart in viz/charts.py.
+#
+# Edit here, not in code -- viz/charts.py loads this file at import time so
+# the palette stays consistent across every chart function without
+# hardcoding hex values in six different places.
+technology_colors:
+  solar_pv: "#F4A460"
+  onshore_wind: "#4682B4"
+  offshore_wind: "#4682B4"
+  nuclear: "#9370DB"
+  hydro: "#20B2AA"
+  coal: "#2F4F4F"
+  gas: "#778899"
+  oil: "#778899"
+  battery_storage: "#32CD32"
+  geothermal: "#8FBC8F"
+  biomass: "#8FBC8F"
+
+# Aliases used by non-electricity charts (EV, hydrogen) that share the
+# project's overall palette rather than the technology-specific one above.
+sector_colors:
+  ev: "#00CED1"
+  hydrogen: "#FF6347"
+
+# Neutral / structural colors used across chart chrome (not sector-specific)
+neutral:
+  background: "#FFFFFF"
+  gridline: "#E5E5E5"
+  text: "#333333"
+  annotation_muted: "#999999"
