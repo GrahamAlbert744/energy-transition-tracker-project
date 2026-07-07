@@ -1,0 +1,38 @@
+# Energy Transition Tracker
+
+AI-powered, open-source system tracking the global energy transition across
+power, transport, hard-to-decarbonize industry, aviation/shipping, agriculture,
+built environment, and policy/litigation — via automated pipelines, NLP, and
+Claude-based summarization.
+
+## Orientation (read these before writing code, don't re-derive from scratch)
+- `README.md` — project overview, directory layout, quickstart
+- `docs/architecture.md` — system design and the reasoning behind it
+- `docs/data_dictionary/schema.yaml` + `README.md` — every table, column, enum
+- `docs/data_sources.md` — every external source, which pipeline uses it, known caveats
+- `docs/pipeline_schedule.md` — daily/weekly/monthly/quarterly cadence
+- `prompts/README.md` — every LLM prompt used anywhere, and how it's loaded at runtime
+- `CONTRIBUTING.md` — conventions for adding a pipeline, chart, or prompt
+
+## Stack
+Python 3.11+ · SQLAlchemy (SQLite dev / Postgres+BigQuery prod) · pandas ·
+requests/httpx/BeautifulSoup4/feedparser · spaCy/transformers · Anthropic API
+(`claude-sonnet-4-6`) · Plotly · APScheduler · pydantic · loguru · pytest
+
+## Non-negotiable rules
+- **Never hardcode an LLM prompt in Python.** Prompt text lives in `prompts/*.md`
+  as a fenced code block; code loads it at runtime. If you change a prompt's
+  JSON schema, update the matching pydantic model in the same commit.
+- **Never hardcode tagging keywords, entity lists, or color values in Python.**
+  They live in `references/*.yaml`; code loads them at import time.
+- **Schema changes** (`database.py`, `schema.yaml`, `docs/data_dictionary/README.md`)
+  land in the same commit — they must never drift from each other.
+- **Every pipeline** gets `main()` + argparse (`--dry-run` at minimum), dedups
+  on a documented natural key, and logs to `data_runs` via `PipelineRun`.
+- Run `make fmt && make lint && make test` before considering any change done.
+
+## Where the detailed conventions live
+Topic-specific rules auto-load when you're working in the matching directory —
+see `.claude/rules/`. Don't ask me to re-read this file for chart colors or
+tagging keywords; check the scoped rule file instead, since those are kept in
+sync with `references/*.yaml` and won't drift the way a duplicated table here would.
