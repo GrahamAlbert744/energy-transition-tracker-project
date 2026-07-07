@@ -19,6 +19,11 @@ Python 3.11+ · SQLAlchemy (SQLite dev / Postgres+BigQuery prod) · pandas ·
 requests/httpx/BeautifulSoup4/feedparser · spaCy/transformers · Anthropic API
 (`claude-sonnet-4-6`) · Plotly · APScheduler · pydantic · loguru · pytest
 
+## Environment
+Plain venv, no conda. `python -m venv .venv`, then activate with
+`.venv\Scripts\Activate.ps1` (PowerShell) — no `environment.yml`/conda config
+in this repo. Install with `pip install -r requirements.txt`.
+
 ## Non-negotiable rules
 - **Never hardcode an LLM prompt in Python.** Prompt text lives in `prompts/*.md`
   as a fenced code block; code loads it at runtime. If you change a prompt's

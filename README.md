@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Energy Transition Tracker
 
 An AI-powered, open-source database system that monitors the global energy
@@ -118,7 +117,3 @@ loguru · pytest
 ## License
 
 [MIT](LICENSE)
-=======
-# energy-transition-tracker-project
-project tracking visualizing the energy transition through code and webscrapping
->>>>>>> eb53d59a756090fb26f844cf643e5fafc0dffeff
