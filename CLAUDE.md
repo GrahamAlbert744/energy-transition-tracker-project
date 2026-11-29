@@ -41,3 +41,11 @@ Topic-specific rules auto-load when you're working in the matching directory —
 see `.claude/rules/`. Don't ask me to re-read this file for chart colors or
 tagging keywords; check the scoped rule file instead, since those are kept in
 sync with `references/*.yaml` and won't drift the way a duplicated table here would.
+
+## Recovery note (2026-11-28)
+This copy was re-cloned from GitHub after the original local folder
+(`Documents\Data_Projects\energy-transition-tracker-project`) was lost. Only what was
+committed survived: README, prompts, references, rules, packaging files. **`src/`,
+`tests/`, `docs/`, `notebooks/` and `.github/` were never committed and are gone** —
+the docs above describe code that is not in this repo. Rebuild before relying on them.
+The CourtListener litigation work continues in `../Revised-Energy-Transition-Revised`.
