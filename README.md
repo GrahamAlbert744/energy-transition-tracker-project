@@ -1,5 +1,12 @@
 # Energy Transition Tracker
 
+## Purpose card
+- **Status:** archive (2026-12-06). The code described below was never pushed and is
+  lost; only the plans, prompts and tagging rules (`references/*.yaml`) survive.
+- **What's still useful:** the sector and geography tagging rules and the source list,
+  for the litigation tracker or a future EV/renewables brief.
+- Everything below this card describes the original plan, not working code.
+
 An AI-powered, open-source database system that monitors the global energy
 transition across **every major sector** -- power, road transport,
 hard-to-decarbonize industry, aviation & shipping, agriculture, the built
