@@ -30,6 +30,9 @@ in this repo. Install with `pip install -r requirements.txt`.
   JSON schema, update the matching pydantic model in the same commit.
 - **Never hardcode tagging keywords, entity lists, or color values in Python.**
   They live in `references/*.yaml`; code loads them at import time.
+- **Sources and authors** for the weekly brief live in `references/sources.yaml` (Graham's
+  list, 2026-12-06, with priority, access and an author watchlist). Re-test feeds with
+  `python scripts/2026-12-06_check_feeds.py`. Never hardcode a feed URL in code.
 - **Schema changes** (`database.py`, `schema.yaml`, `docs/data_dictionary/README.md`)
   land in the same commit — they must never drift from each other.
 - **Every pipeline** gets `main()` + argparse (`--dry-run` at minimum), dedups

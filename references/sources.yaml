@@ -1,0 +1,181 @@
+# Sources and authors for the weekly EV & renewables brief.
+# Chosen by Graham, 2026-12-06. Edit this file to add or drop sources; the feed check
+# (scripts/2026-12-06_check_feeds.py) fills in `feed_status` from a live test.
+#
+# Fields
+#   kind:      news | analysis | data | opinion | newsletter
+#              (data = publishes numbers we can chart; analysis = long-form argument)
+#   priority:  1 = read every item, 2 = scan headlines, 3 = only when a topic is hot
+#   access:    open | partial-paywall | paywall
+#   feed:      candidate RSS/Atom URL; the check script also auto-discovers from `url`
+#   sectors:   keys from sector_tagging_rules.yaml where the fit is obvious
+#   feed_status: result of the 2026-12-06 check, set only where the feed failed
+#                (16 of 21 worked incl. Carbon Brief; CSV in reports/feed_check/). Fallback for a failed feed:
+#                a Google News RSS query such as
+#                https://news.google.com/rss/search?q=site:eenews.net (headlines + links only)
+#
+# Copyright rule (master CLAUDE.md): raw article text stays private in the brief's raw/;
+# the brief and wiki carry our own summaries with links, never copied text.
+
+authors:            # watchlist: anything by these people is priority 1, whatever the source
+  - name: Michael Barnard
+    site: https://cleantechnica.com
+    author_page: https://cleantechnica.com/author/mikebarnard/
+    feed: https://cleantechnica.com/author/mikebarnard/feed/
+    wp_author_id: 45        # from Graham OS scripts/state; pull_wp_author.py can backfill
+    why: Systems-level decarbonization analysis (grid, hydrogen skepticism, shipping, aviation)
+  - name: Jose Pontes
+    site: https://cleantechnica.com
+    author_page: https://cleantechnica.com/author/josepontes/
+    feed: https://cleantechnica.com/author/josepontes/feed/
+    wp_author_id: 40
+    why: Monthly EV sales reports by country and model (the closest thing to EV sales data)
+
+sources:
+  # --- EVs ---------------------------------------------------------------------------
+  - name: CleanTechnica
+    url: https://cleantechnica.com/
+    feed: https://cleantechnica.com/feed/
+    kind: news
+    priority: 2           # high volume; the two authors above are priority 1
+    access: open
+    sectors: [ev, solar, wind, storage, policy]
+  - name: Electrek
+    url: https://electrek.co/
+    feed: https://electrek.co/feed/
+    kind: news
+    priority: 2
+    access: open
+    sectors: [ev, storage, solar]
+  - name: CnEVPost
+    url: https://cnevpost.com/
+    feed: https://cnevpost.com/feed/
+    kind: data            # weekly China insurance registrations, monthly deliveries
+    priority: 1
+    access: open
+    sectors: [ev, batteries]
+  - name: CarNewsChina
+    url: https://carnewschina.com/
+    feed: https://carnewschina.com/feed/
+    kind: news
+    priority: 2
+    access: open
+    sectors: [ev]
+
+  # --- Renewables, grid, storage ----------------------------------------------------
+  - name: Canary Media
+    url: https://www.canarymedia.com/
+    feed: https://www.canarymedia.com/rss.rss
+    kind: analysis
+    priority: 1
+    access: open
+    sectors: [grid, storage, solar, wind, buildings, policy]
+  - name: Recharge News
+    url: https://www.rechargenews.com/
+    feed: https://www.rechargenews.com/rss
+    kind: news
+    priority: 2
+    access: paywall       # headlines only
+    feed_status: http 404, none advertised; use the Google News fallback
+    sectors: [wind, hydrogen, solar]
+  - name: PV Tech
+    url: https://www.pv-tech.org/
+    feed: https://www.pv-tech.org/feed/
+    kind: news
+    priority: 2
+    access: open
+    sectors: [solar]
+  - name: offshoreWIND.biz
+    url: https://www.offshorewind.biz/
+    feed: https://www.offshorewind.biz/feed/
+    kind: news
+    priority: 2
+    access: open
+    sectors: [wind]
+  - name: Offshore Energy (marine energy)
+    url: https://www.offshore-energy.biz/marineenergy/
+    feed: https://www.offshore-energy.biz/marineenergy/feed/
+    kind: news
+    priority: 3
+    access: open
+    feed_status: http 404 on the category feed; try the site-wide feed or Google News
+    sectors: [marine]
+
+  # --- Policy and politics ------------------------------------------------------------
+  - name: E&E News
+    url: https://www.eenews.net/
+    feed: https://www.eenews.net/feed/
+    kind: news
+    priority: 2
+    access: paywall       # Politico Pro; headlines only
+    feed_status: no feed found; use the Google News fallback
+    sectors: [policy]
+  - name: The Progress Playbook (climate & energy)
+    url: https://theprogressplaybook.com/category/climate-energy/   # tracking parameter removed
+    feed: https://theprogressplaybook.com/category/climate-energy/feed/
+    kind: opinion
+    priority: 3
+    access: open
+    sectors: [policy]
+  - name: EcoWatch
+    url: https://www.ecowatch.com/
+    feed: https://www.ecowatch.com/feeds/latest.rss
+    kind: news
+    priority: 3
+    access: open
+    feed_status: http 403 (blocks scripts); use the Google News fallback
+    sectors: [policy, climate]
+
+  # --- Analysis and research ------------------------------------------------------------
+  - name: Electrotech Revolution
+    url: https://www.electrotech-revolution.com/
+    feed: https://www.electrotech-revolution.com/feed
+    kind: newsletter
+    priority: 1
+    access: open
+    sectors: [ev, solar, storage, grid]
+  - name: Dunne Insights
+    url: https://newsletter.dunneinsights.com/
+    feed: https://newsletter.dunneinsights.com/feed
+    kind: newsletter
+    priority: 1
+    access: partial-paywall
+    sectors: [ev, batteries]
+  - name: Carbon Brief
+    url: https://www.carbonbrief.org/
+    feed: https://www.carbonbrief.org/feed/
+    kind: analysis        # data-driven charts; reuse unadapted material non-commercially with credit
+    priority: 1
+    access: open
+    sectors: [policy, grid, solar, wind, coal, climate]
+  - name: RMI
+    url: https://rmi.org/
+    feed: https://rmi.org/feed/
+    kind: analysis
+    priority: 2
+    access: open
+    sectors: [grid, buildings, industry, policy]
+  - name: Carbon Tracker
+    url: https://carbontracker.org/
+    feed: https://carbontracker.org/feed/
+    kind: analysis
+    priority: 2
+    access: open
+    sectors: [finance, fossil]
+  - name: Ember
+    url: https://ember-energy.org/
+    feed: https://ember-energy.org/feed/
+    kind: data            # also an open-data API: see the dashboard project
+    priority: 1
+    access: open
+    feed_status: no RSS; take numbers from Ember's data API (dashboard) and reports via web search
+    sectors: [grid, solar, wind, coal]
+
+  # --- Markets ---------------------------------------------------------------------------
+  - name: OilPrice (alternative energy)
+    url: https://oilprice.com/Alternative-Energy/
+    feed: https://oilprice.com/rss/main
+    kind: news
+    priority: 3           # main feed; the check looks for an alternative-energy feed
+    access: open
+    sectors: [markets, fossil]
