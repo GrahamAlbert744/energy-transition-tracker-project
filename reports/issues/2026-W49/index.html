@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transition Brief No. 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a weekly analyst letter for one reader, calm and exact
+   IDEA a printed research journal issue: one reading column, figures breaking out, margin notes
+   PICTURE "Clean share records this week": share meters for each market that hit a record
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for clean, rose #c2255c for falls, cool grey rules
+   TYPE Spectral 500 for headings + Inter for text and figures
+   LAYOUT laptop: title + summary left, meters right; then one column with side notes; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5c5a66,#a3a2b4);--rule:light-dark(#e3e2ea,#262838);--blue:light-dark(#1d2bd8,#8c96ff);--rose:light-dark(#c2255c,#ff7aa8);--tint:light-dark(#f3f4ff,#151834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+h3{font-size:19px;margin:22px 0 6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+header .meta{color:var(--mute);font-size:14px;margin:0 0 14px}
+.first{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:18px;margin:16px 0 0}
+.tldr{grid-column:1/-1;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px;border-top:2px solid var(--ink)}
+.tldr li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tldr b{display:block;font-family:Spectral,Georgia,serif;font-weight:600;font-size:17px}
+.grp{font-size:13px;font-weight:600;color:var(--blue);margin:14px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.axis{display:flex;justify-content:space-between;margin-left:calc(11em + 10px);margin-right:calc(3.4em + 10px);font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:4px}
+.meters{background:var(--tint);border-radius:6px;padding:20px 22px}
+.meters h2{font-size:22px}
+.meters p.note{color:var(--mute);font-size:13px;margin:12px 0 0}
+.m{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0}
+.m .lab{font-size:14px;line-height:1.25}
+.m .lab small{display:block;color:var(--mute);font-size:13px}
+.m .track{height:14px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--rule) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),color-mix(in srgb,var(--blue) 12%,transparent);border-radius:2px;overflow:hidden}
+.m .fill{height:100%;background:var(--blue)}
+.m .val{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding:12px 0;border-block:1px solid var(--rule)}
+.toc a{text-decoration:none}
+article section{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);padding-top:36px}
+article section>*{grid-column:1}
+article section.wide>*{grid-column:1/-1}
+.next{margin:0;padding-left:20px}
+.next li{margin:4px 0}
+article p{margin:0 0 12px}
+aside.note{grid-column:2;grid-row:1/span 12;align-self:start;font-size:14px;color:var(--mute);border-left:2px solid var(--blue);padding:4px 0 4px 14px;margin-top:6px}
+aside.note b{color:var(--ink)}
+aside.note p{margin:12px 0 0}
+.mini{margin:0}
+.mini figcaption{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.db1{padding:34px 6px 0}
+.db1 .ln{position:relative;height:20px;background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.db1 .seg{position:absolute;top:8px;height:4px;background:var(--blue)}
+.db1 .dot{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;margin-left:-8px;background:var(--bg);border:2px solid var(--blue)}
+.db1 .dot.now{background:var(--blue)}
+.db1 .t{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.15;font-size:15px;font-weight:600;color:var(--ink)}
+.db1 .t small{font-size:12px;font-weight:400;color:var(--mute)}
+.db1 .t.hi{bottom:24px}
+.db1 .t.lo{bottom:24px}
+.db1 .sc{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.big{font-family:Spectral,Georgia,serif;font-size:44px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bars2{margin-top:6px}
+.bars2 .r{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars2 .b{height:12px;background:var(--blue);border-radius:2px}
+.bars2 .b.x{background:var(--rose)}
+.bars2 .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sig{list-style:none;margin:0;padding:0;font-size:13px}
+.sig li{padding:3px 0 3px 18px;position:relative;color:var(--ink)}
+.sig li::before{position:absolute;left:0;font-weight:700}
+.sig li.up::before{content:"▲";color:var(--blue);font-size:10px;top:6px}
+.sig li.down::before{content:"▼";color:var(--rose);font-size:10px;top:6px}
+.src{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--blue)}.down{color:var(--rose)}
+.spark{width:90px;height:24px;display:block}
+.hyp td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.tag.sup{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.tag.ch{background:color-mix(in srgb,var(--rose) 15%,transparent);color:var(--rose)}
+.tag.mix{background:var(--rule);color:var(--ink)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer ol{padding-left:20px}
+footer li{margin:3px 0}
+@media(max-width:900px){.first,article section{grid-template-columns:minmax(0,1fr)}.tldr{grid-template-columns:minmax(0,1fr)}aside.note{grid-column:1;grid-row:auto;margin:8px 0 0}}
+@media(max-width:600px){.hyp thead{display:none}.hyp tr{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--rule)}.hyp td{border:0;padding:0}.hyp td:first-child{white-space:normal}.spark{width:56px}.co{display:none}table{font-size:13px}th,td{padding:6px 4px}.m{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}.grp{padding-left:0}.axis{margin-left:calc(8em + 10px);margin-right:calc(3em + 10px)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap first">
+  <div>
+    <p class="meta">The Transition Brief, issue 1 · 29 Nov – 6 Dec 2026</p>
+    <h1>The oil shock is speeding electrification, and EVs set records on three continents</h1>
+    <p class="lede">China's new-car market passed 70% plug-ins, Europe's battery-electric share hit 32%, and the US signed its first big permitting law in years. Solar is the exception: a global slump and new US tariffs.</p>
+  </div>
+  <div class="meters" aria-label="Clean share records this week">
+    <h2>Clean shares that hit records this week</h2>
+    <div id="meters"></div>
+    <div class="axis" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></div>
+    <p class="note">Latest period reported this week. Sources in each section.</p>
+  </div>
+  <ul class="tldr">
+      <li><b>Energy shock.</b> The IEA calls the Hormuz crisis the largest energy shock on record and says it is accelerating electrification.</li>
+      <li><b>EVs.</b> China's plug-in share topped 70% even as its volumes fell; Europe's BEVs grew 53% in a year.</li>
+      <li><b>Grid.</b> The US permitting law (BAAJA) favours transmission, geothermal and offshore wind.</li>
+      <li><b>Solar.</b> BloombergNEF sees an unprecedented market slump; US Section 232 tariffs start.</li>
+      <li><b>Markets.</b> Nio fell 16% on weak guidance; Tesla, Rivian and Exxon rose 1–3%.</li>
+  </ul>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sections"><a href="#shock">Energy shock</a><a href="#evs">EVs</a><a href="#power">Power and grid</a><a href="#electrify">Electrifying the rest</a><a href="#authors">Author watch</a><a href="#markets">Markets</a><a href="#hyp">Hypotheses</a><a href="#next">Next week</a></nav>
+
+<article>
+<section id="shock">
+<h2>The Hormuz shock is pushing buyers toward electricity</h2>
+<p>Carbon Brief's write-up of new IEA analysis says the closure of the Strait of Hormuz is the largest energy shock in history, and that high oil and gas prices are speeding the switch to electric heat, cars and industry. <a href="https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification">Carbon Brief</a></p>
+<p>The effects showed up all week. Europe must keep buying expensive LNG while parts of Asia switch back to coal (<a href="https://oilprice.com/Energy/Natural-Gas/Asia-Turns-to-Coal-as-Europe-Is-Forced-to-Buy-Expensive-LNG.html">OilPrice</a>). Record heating-oil bills are driving New England households to heat pumps (<a href="https://www.canarymedia.com/articles/heat-pumps/record-oil-prices-heat-pumps-new-england">Canary Media</a>). Crude still fell about $5 a barrel on the week, on rising US stocks and weak Chinese demand (<a href="https://oilprice.com/Energy/Crude-Oil/Oil-Prices-Tumble-as-Demand-Fears-Overshadow-Hormuz-Risks.html">OilPrice</a>).</p>
+<aside class="note"><b>Why it matters:</b> a price shock that makes fossil fuels expensive and volatile is the strongest argument for electrification since 2022. Watch whether it shows up in heat-pump and EV sales, not just headlines.</aside>
+</section>
+
+<section id="evs">
+<h2>EVs: China passes 70%, Europe's battery cars pass petrol</h2>
+<h3>China</h3>
+<p>Preliminary CPCA data put November plug-in retail sales at 1.189 million, down 10% on a year earlier and the eleventh straight monthly fall, yet plug-ins took more than 70% of the market for the first time (<a href="https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/">CnEVPost</a>). Exports carried wholesale volumes to an estimated 1.85 million (<a href="https://cnevpost.com/2026/12/02/cpca-estimates-china-nov-2026-nev-wholesale-1-85-million/">CnEVPost</a>). BYD passed 500,000 for the first time this year; Leapmotor (111,823) and Xpeng (60,000+) set records; Tesla China slipped 1% to 85,729.</p>
+<h3>Europe and beyond</h3>
+<p>Europe registered about 358,000 battery-electric cars in October, a 32% share against 21% a year ago (<a href="https://cleantechnica.com/2026/12/05/bmw-wins-in-32-bev-share-european-market-october-ev-sales-update/">Pontes, CleanTechnica</a>). In the EU, battery cars outsold petrol cars over a full twelve months for the first time, though hybrids still lead (<a href="https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/">Electrek</a>). Australia's BEV share reached 24.8% in November, nearly triple a year earlier (<a href="https://cleantechnica.com/2026/12/06/australia-slightly-ahead-of-worldwide-rate-in-ev-adoption/">CleanTechnica</a>). Globally, plug-in sales were about 2.08 million in October, up 8%, with battery cars up 17% and plug-in hybrids shrinking (<a href="https://cleantechnica.com/2026/12/05/top-selling-electric-vehicles-in-the-world-32-ev-share-in-november/">Pontes</a>).</p>
+<h3>Batteries</h3>
+<p>CATL held 38.4% of the global EV battery market in January–October and BYD 15.6%; seven Chinese makers in the top ten hold 73.6% (<a href="https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/">CnEVPost</a>). Even outside China, Chinese suppliers now have 57.1% (<a href="https://cnevpost.com/2026/12/06/ev-battery-market-share-ex-china-jan-oct-2026/">CnEVPost</a>).</p>
+<aside class="note">
+  <figure class="mini" aria-label="Battery-electric share of new cars, a year apart">
+    <figcaption>Europe's battery-electric share of new cars, October 2025 to October 2026</figcaption>
+    <div id="dumb"></div>
+  </figure>
+  <p><b>The China puzzle:</b> share rising while volumes fall means petrol sales are falling faster than EV sales. That looks like an S-curve near its top, not a stall.</p>
+</aside>
+</section>
+
+<section id="power">
+<h2>Power and grid: a permitting law lands as solar hits headwinds</h2>
+<p>President Trump signed the Bipartisan American Affordability and Jobs Act (BAAJA). Transmission lines are the biggest winner; it also eases geothermal projects and adds protections for offshore wind, while splitting environmental groups (<a href="https://www.canarymedia.com/articles/transmission/transmission-lines-winner-permitting-reform-bill">Canary</a>, <a href="https://www.canarymedia.com/articles/geothermal/new-permitting-reform-geothermal-projects">Canary</a>, <a href="https://www.offshorewind.biz/2026/12/04/trump-signs-permitting-reform-law-introducing-new-protections-for-us-offshore-wind-projects">offshoreWIND.biz</a>).</p>
+<p>US renewables generated about 11% more in January–September than a year earlier, reaching 27.6% of US power, and renewables plus storage added about twenty times the capacity of fossil and nuclear (<a href="https://electrek.co/2026/11/30/eia-renewables-and-storage-added-20x-the-capacity-of-fossil-fuels-and-nuclear-in-2026/">Electrek, EIA data</a>). Germany's renewables reached a record 65.4% of generation in the third quarter (<a href="https://oilprice.com/Latest-Energy-News/World-News/Renewables-Hit-Record-654-Share-of-Germanys-Power-Generation.html">OilPrice</a>).</p>
+<p>Solar is the soft spot. BloombergNEF says the global market entered an unprecedented slump in 2026 as Chinese installations dropped (<a href="https://www.pv-tech.org/bloombergnef-global-solar-market-entered-unprecedented-slump-2026/">PV Tech</a>); module prices are expected to rise through 2029 (<a href="https://www.pv-tech.org/solar-module-price-hikes-expected-through-2029-intertek-cea/">PV Tech</a>); and US Section 232 tariffs began on Friday, with price floors for imported panels and most imports paying an extra 15% (<a href="https://www.canarymedia.com/articles/solar/america-solar-industry-new-tariffs">Canary</a>). Offshore wind had a better week: Scotland consented the 3.6 GW Ossian floating project and Vattenfall and CIP committed to the 1 GW Zeevonk farm (<a href="https://www.offshorewind.biz/2026/12/03/scotland-grants-consent-for-36-gw-floating-wind-farm">offshoreWIND.biz</a>).</p>
+<aside class="note">
+  <figure class="mini" aria-label="Signals for solar this week">
+    <figcaption>Solar's week, by signal</figcaption>
+    <ul class="sig">
+      <li class="up">US clean additions about 20× fossil and nuclear</li>
+      <li class="up">Germany renewables at a record 65.4%</li>
+      <li class="down">Global market in a slump (BloombergNEF)</li>
+      <li class="down">Module prices to rise through 2029</li>
+      <li class="down">US Section 232 tariffs in force</li>
+      <li class="down">Canadian Solar shipments down 31%</li>
+    </ul>
+  </figure>
+  <p><b>Tension to track:</b> solar is still the fastest-growing source in most data, but a slump plus tariffs could make 2026 the first year additions fall. That is hypothesis H1 under test.</p>
+</aside>
+</section>
+
+<section id="electrify">
+<h2>Electrifying the rest: trucks, trains and homes</h2>
+<p>The Port of Oakland confirmed an order for 300 Tesla Semis alongside a new WattEV charging depot (<a href="https://electrek.co/2026/12/05/port-of-oakland-gets-a-new-charging-depot-and-300-tesla-semis-to-go-with-it/">Electrek</a>). Union Pacific will test battery freight locomotives and battery switchers in 2027 (<a href="https://electrek.co/2026/12/05/more-battery-powered-locomotives-headed-to-union-pacific-yards-in-2027/">Electrek</a>). Investors managing about €1 trillion urged the EU to keep its truck CO2 targets (<a href="https://cleantechnica.com/2026/12/02/diesel-no-longer-part-of-trucking-future-say-investors/">T&amp;E via CleanTechnica</a>).</p>
+<p>In buildings, Washington became the first state to steer homeowners to heat pumps when a central air conditioner fails (<a href="https://www.canarymedia.com/articles/heat-pumps/washington-will-push-homeowners-to-install-heat-pumps-when-acs-break">Canary</a>), and the first enforcement data from big-building performance laws show real cuts (<a href="https://www.canarymedia.com/articles/carbon-free-buildings/big-building-decarbonization-laws-results">Canary</a>).</p>
+<aside class="note">
+  <figure class="mini" aria-label="Electric trucks ordered at the Port of Oakland">
+    <figcaption>Battery trucks ordered for one port</figcaption>
+    <div class="big">300</div>
+    <p style="margin-top:6px">Tesla Semis for the Port of Oakland, served by WattEV's eighth heavy-truck charging depot.</p>
+  </figure>
+  <p><b>Pattern:</b> heavy transport is electrifying where vehicles return to base every day (ports, rail yards, depots), which makes charging easy to plan.</p>
+</aside>
+</section>
+
+<section id="authors">
+<h2>Author watch: Barnard on hydrogen's freight failures, Pontes on records</h2>
+<p><b>Michael Barnard</b> spent the week on freight. Europe's €28.1 million H2Haul hydrogen-truck trial ran 95 months instead of 60 and logged about a fifth of its own driving target (<a href="https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/">CleanTechnica</a>). His model puts Amazon and Walmart's savings from swapping hydrogen forklifts for LFP batteries at about $335 million over 20,000 units (<a href="https://cleantechnica.com/2026/11/30/amazon-and-walmart-could-save-335-million-switching-hydrogen-forklifts-to-batteries/">CleanTechnica</a>). He also covered CATL and Octopus's plan to sell trucking fleets battery access instead of batteries (<a href="https://cleantechnica.com/2026/12/03/catl-octopus-trucking-fleets-battery-swapping/">CleanTechnica</a>).</p>
+<p><b>José Pontes</b> had the European and global sales reports quoted above: BEVs up 17% worldwide, plug-in hybrids sliding.</p>
+<aside class="note">
+  <figure class="mini" aria-label="H2Haul hydrogen truck trial: plan against outcome">
+    <figcaption>H2Haul hydrogen trucks: plan against outcome</figcaption>
+    <div class="bars2">
+      <div class="r"><span>Planned</span><div class="b" style="width:63%"></div><span class="v">60 months</span></div>
+      <div class="r"><span>Took</span><div class="b x" style="width:100%"></div><span class="v">95 months</span></div>
+    </div>
+    <p style="margin-top:8px">And it logged about one fifth of the driving its coordinator called proof of viability. Budget €28.1 million.</p>
+  </figure>
+</aside>
+</section>
+
+<section id="markets" class="wide">
+<h2>Markets: Nio's guidance hurt; the rest drifted up</h2>
+<div class="scroll"><table>
+<thead><tr><th>Ticker</th><th class="co">Company</th><th class="n">27 Nov</th><th class="n">4 Dec</th><th class="n">Week</th><th>Trend</th></tr></thead>
+<tbody id="mkt"></tbody></table></div>
+<p class="src">Closing prices from the FMP connector. Clean-energy ETFs (ICLN, TAN, LIT) and solar stocks need a higher FMP plan, so this week's basket is small. Nio fell after weak fourth-quarter guidance (<a href="https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/">CnEVPost</a>); Tesla moved on SpaceX merger news rather than car sales.</p>
+</section>
+
+<section id="hyp" class="wide">
+<h2>Hypotheses: EVs gained support, solar got harder</h2>
+<div class="scroll"><table class="hyp">
+<thead><tr><th>Hypothesis</th><th>This week</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>H1 Solar keeps growing fastest</td><td><span class="tag ch">Challenged</span></td><td>BNEF slump, rising module prices, US tariffs; US still added 20× more clean than fossil capacity</td></tr>
+<tr><td>H2 EV S-curve past ~10%</td><td><span class="tag sup">Supported</span></td><td>Europe BEV 21% → 32% in a year; Australia 24.8%; China past 70%</td></tr>
+<tr><td>H3 Coal peaks show monthly first</td><td><span class="tag mix">Mixed</span></td><td>Germany 65.4% renewables; Asia switching from LNG to coal</td></tr>
+<tr><td>H4 Stocks track policy over deployment</td><td><span class="tag mix">Untested</span></td><td>No ETF data on the free plan; Tesla moved on corporate news</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="next">
+<h2>Next week</h2>
+<ul class="next">
+  <li>Final CPCA November data: does China's share hold above 70%?</li>
+  <li>Europe's November registrations: a second month above 30% battery-electric?</li>
+  <li>First effects of Section 232 on US module prices and project timelines.</li>
+  <li>Whether Tesla's driver-assistance software wins EU or China approval this month.</li>
+</ul>
+</section>
+</article>
+</div>
+
+<footer class="band"><div class="wrap">
+<p>Summaries are written in our own words from each publisher's headline and teaser; follow the links for the full articles. 276 items read from 16 feeds, 29 November – 6 December 2026: CleanTechnica (with Michael Barnard and José Pontes), Electrek, CnEVPost, CarNewsChina, Canary Media, Carbon Brief, PV Tech, offshoreWIND.biz, Carbon Tracker, OilPrice and others. Stock prices from the FMP connector.</p>
+<p>Companion: the energy transition dashboard (open data on renewables, EVs and electrification) will hold the long-run charts these stories sit on.</p>
+</div></footer>
+
+<script>
+{
+const meters=[
+  ["Share of new cars",[
+    ["China","plug-ins, Nov",70,"70%+"],
+    ["Europe","battery-electric, Oct",32,"32%"],
+    ["Australia","battery-electric, Nov",24.8,"24.8%"]]],
+  ["Share of electricity",[
+    ["Germany","renewables, Q3",65.4,"65.4%"],
+    ["United States","renewables, Jan–Sep",27.6,"27.6%"]]]
+];
+document.getElementById('meters').innerHTML=meters.map(([g,rows])=>`<div class="grp">${g}</div>`+rows.map(([a,b,v,t])=>`<div class="m"><div class="lab">${a}<small>${b}</small></div><div class="track"><div class="fill" style="width:${v}%"></div></div><div class="val">${t}</div></div>`).join('')).join('');
+
+const MAX=40,pc=v=>v/MAX*100;
+document.getElementById('dumb').innerHTML=`<div class="db1"><div class="ln"><div class="seg" style="left:${pc(21)}%;width:${pc(32)-pc(21)}%"></div><div class="dot" style="left:${pc(21)}%"></div><div class="dot now" style="left:${pc(32)}%"></div><span class="t lo" style="left:${pc(21)}%">21%<br><small>Oct 2025</small></span><span class="t hi" style="left:${pc(32)}%">32%<br><small>Oct 2026</small></span></div><div class="sc"><span>0</span><span>10</span><span>20</span><span>30</span><span>40%</span></div></div>`;
+const mkt=[
+  ["TSLA","Tesla",[380.14,400.00,413.73,424.46,424.59,424.76,410.65]],
+  ["RIVN","Rivian",[11.71,12.18,12.24,12.46,12.28,12.21,12.31]],
+  ["NIO","Nio",[2.69,2.85,2.89,2.68,2.52,2.50,2.40]],
+  ["XOM","Exxon Mobil (oil benchmark)",[158.08,160.18,161.50,162.11,163.06,161.37,162.30]]
+];
+const spark=p=>{const lo=Math.min(...p),hi=Math.max(...p),W=90,H=24;const pts=p.map((v,i)=>`${(i/(p.length-1)*(W-4)+2).toFixed(1)},${(H-2-(v-lo)/(hi-lo||1)*(H-4)).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`};
+document.getElementById('mkt').innerHTML=mkt.map(([t,n,p])=>{const a=p[1],b=p[p.length-1],c=(b/a-1)*100,cl=c>=0?'up':'down';return `<tr><td>${t}</td><td class="co">${n}</td><td class="n">${a.toFixed(2)}</td><td class="n">${b.toFixed(2)}</td><td class="n ${cl}">${c>=0?'+':''}${c.toFixed(1)}%</td><td class="${cl}">${spark(p.slice(1))}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>
