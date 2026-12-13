@@ -38,6 +38,31 @@ in this repo. Install with `pip install -r requirements.txt`.
   `scripts/2026-12-06_show_teasers.py "<regex>"` reads them. Issues live at
   `reports/issues/<YYYY-Www>/index.html`, written in our own words with links, and are published as
   private Artifacts.
+- **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
+  style (denominator first, whole-system boundary, real alternative, activity vs performance)
+  without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before
+  drafting. The "What works, what doesn't" section renders from `references/engineering_verdicts.yaml`
+  (Barnard's calls, linked) via `scripts/2026-12-09_render_verdicts.py`; run `--check-links` after
+  adding a source. Gate every issue with `scripts/2026-12-09_check_ai_patterns.py` (must say
+  "limits: all pass"; phrase lists live in `references/ai_writing_patterns.yaml`). Barnard's corpus
+  (1,213 articles to 2026-12-12; WordPress author id 40) is in Graham OS `raw/cleantech/`; index it with
+  `scripts/2026-12-09_index_barnard_corpus.py` and read with `scripts/2026-12-09_read_barnard.py`
+  (`--sector <key> --since <date>` reads the newest articles in a sector).
+- **Sector by sector (Graham, 2026-12-12):** each issue carries "The transition, sector by sector":
+  Barnard's pathway for power, every transport mode (cars, trucks, transit, rail, inland and
+  short-sea, deep-sea, aviation), industry, buildings and fuels. Positions and numbers live in
+  `references/transition_pathway.yaml`; sectors and tagging patterns in
+  `references/transition_sectors.yaml`. Run `scripts/2026-12-12_render_pathway.py --check` (every
+  number must appear in the linked article), then render with `--start/--end` (add `--videos` once
+  video items exist). Refresh `docs/barnard_coverage.md` with `scripts/2026-12-12_map_barnard_coverage.py`
+  after each backfill. When he changes a view, edit the yaml entry and note it.
+- **Video and podcast intake (2026-12-12):** channels in `references/sources.yaml` `video_channels`;
+  `scripts/2026-12-12_fetch_youtube_feeds.py` collects a week's videos into private
+  `data/raw/videos/`; `scripts/2026-12-12_fetch_transcripts.py` saves their captions to private
+  `data/raw/transcripts/` and tags sectors in `index.csv` (youtube-transcript-api, approved
+  2026-12-12). Electric Viking and Energi Media post ~15 videos a week, so fetch their feeds at
+  least every 5 days. See `docs/transcripts_plan.md`.
+  A video claim is a lead, never a fact, until checked against its primary source.
 - **Schema changes** (`database.py`, `schema.yaml`, `docs/data_dictionary/README.md`)
   land in the same commit — they must never drift from each other.
 - **Every pipeline** gets `main()` + argparse (`--dry-run` at minimum), dedups

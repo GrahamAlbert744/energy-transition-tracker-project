@@ -1,0 +1,74 @@
+# Sector taxonomy for the weekly brief, built 2026-12-12 around the parts of the economy
+# Michael Barnard covers on CleanTechnica. Used to:
+#   - map his coverage (scripts/2026-12-12_map_barnard_coverage.py)
+#   - tag each week's feed items and transcript segments to a pathway section
+# Patterns are case-insensitive regexes matched against title + opening text.
+# An item can carry several sectors. `group` orders the newsletter's pathway sections.
+# (The older, coarser references/sector_tagging_rules.yaml serves the legacy tracker code.)
+
+# Items whose title matches any of these are never tagged (shopping deals, gadget posts).
+exclude: ["\\$\\d[\\d,]* (low|off)\\b", "\\bdeals?\\b.*\\$", "\\bGreen Deals\\b", "\\bsnow blower", "\\bpool skimmer"]
+
+groups:
+  power: Power and grid
+  transport: Transport
+  industry: Industry and materials
+  buildings: Buildings and heat
+  molecules: Fuels, hydrogen and carbon
+  system: Markets, policy and the fossil decline
+
+sectors:
+  # ---------------- power ----------------
+  wind_solar:     {group: power, label: Wind and solar,
+                   patterns: ["\\bsolar\\b", "\\bphotovoltaic", "\\bPV\\b", "\\bwind (farm|power|energy|turbine|industry)", "\\boffshore wind", "\\bonshore wind", "\\brenewables\\b", "\\brenewable (energy|power|electricity|generation)", "\\bagrivoltaic", "\\bwind (tower|blade)s?"]}
+  grid:           {group: power, label: Transmission and grids,
+                   patterns: ["\\bgrid\\b", "\\btransmission\\b", "\\bHVDC\\b", "\\binterconnect", "\\breconductor", "\\bdynamic line rating", "\\btransformer", "\\bblackout", "\\bdistribution network"]}
+  storage:        {group: power, label: Grid storage,
+                   patterns: ["\\bbattery storage", "\\bgrid batter", "\\bBESS\\b", "\\bpumped hydro", "\\blong[- ]duration storage", "\\bflow batter", "\\bstorage (project|market|fleet)", "\\bgravity storage", "\\bcompressed air"]}
+  nuclear:        {group: power, label: Nuclear,
+                   patterns: ["\\bnuclear\\b", "\\bSMRs?\\b", "\\bmodular reactor", "\\bfusion\\b", "\\breactor"]}
+  geo_hydro:      {group: power, label: Geothermal and hydro,
+                   patterns: ["\\bgeothermal", "\\bhydro(power|electric)", "\\bdams?\\b"]}
+  # ---------------- transport ----------------
+  cars:           {group: transport, label: Cars,
+                   patterns: ["\\belectric (car|vehicle)s?", "\\bEVs?\\b", "\\bBEVs?\\b", "\\bPHEVs?\\b", "\\bTesla\\b", "\\bBYD\\b", "\\bcar (market|sales|maker)", "\\bautomaker", "\\bscrappage"]}
+  trucks:         {group: transport, label: Trucks and freight,
+                   patterns: ["\\btrucks?\\b", "\\btrucking", "\\bfreight\\b(?! rail)", "\\bSemi\\b", "\\bmegawatt charg", "\\bforklift", "\\bgarbage truck", "\\bbattery swap"]}
+  transit:        {group: transport, label: Buses and public transit,
+                   patterns: ["\\bbus(es)?\\b", "\\btransit\\b", "\\btrolleybus", "\\btram", "\\bmetro\\b", "\\bCUTRIC\\b", "\\bpublic transport"]}
+  rail:           {group: transport, label: Rail,
+                   patterns: ["\\btrains?\\b", "\\brail(way|road|ways)?\\b", "\\blocomotive", "\\bhigh[- ]speed rail", "\\bcatenary"]}
+  inland_shortsea: {group: transport, label: Inland and short-sea shipping,
+                   patterns: ["\\bferr(y|ies)", "\\bbarges?\\b", "\\binland (shipping|vessel|waterway)", "\\bshort[- ]sea", "\\btugs?\\b", "\\bport craft", "\\belectric (ship|boat|vessel)", "\\bharbou?r"]}
+  deep_sea:       {group: transport, label: Deep-sea shipping,
+                   patterns: ["(?<!inland )\\bshipping\\b", "\\bmaritime\\b", "\\bcontainer ship", "\\bbunkering", "\\bbunker fuel","\\bIMO\\b", "\\bbulk carrier", "\\btankers?\\b", "\\bocean[- ]going", "\\bdeep[- ]sea"]}
+  aviation:       {group: transport, label: Aviation,
+                   patterns: ["\\baviation\\b", "\\baircraft\\b", "\\bairlines?\\b", "\\bairports?\\b", "\\bSAF\\b", "\\bjet fuel", "\\beVTOL", "\\bair taxi", "\\bflights?\\b", "\\bairliner"]}
+  # ---------------- industry ----------------
+  steel:          {group: industry, label: Steel and iron,
+                   patterns: ["\\bsteel\\b", "\\biron ?(making|ore|works)", "\\bgreen iron", "\\bDRI\\b", "\\barc furnace", "\\bblast furnace", "\\bscrap\\b"]}
+  cement:         {group: industry, label: Cement and concrete,
+                   patterns: ["\\bcement", "\\bconcrete (industry|production|emissions|demand)", "\\bclinker", "\\bmass timber"]}
+  chemicals:      {group: industry, label: "Ammonia, fertilizer and chemicals",
+                   patterns: ["\\bammonia\\b", "\\bfertili[sz]er", "\\bmethanol\\b", "\\bpetrochemical", "\\bplastics?\\b", "\\bchemicals?\\b"]}
+  aluminum_metals: {group: industry, label: "Aluminum, mining and battery materials",
+                   patterns: ["\\balumin(i)?um", "\\bcopper\\b", "\\blithium\\b", "\\bnickel\\b", "\\bcobalt\\b", "\\bmining\\b", "\\bseabed", "\\bcritical minerals?", "\\brare earth"]}
+  industrial_heat: {group: industry, label: Industrial heat,
+                   patterns: ["\\bindustrial heat", "\\bprocess heat", "\\bthermal storage", "\\bheat batter", "\\bboilers?\\b"]}
+  # ---------------- buildings ----------------
+  buildings:      {group: buildings, label: Buildings and heat pumps,
+                   patterns: ["\\bheat pumps?", "\\bdistrict heating", "\\bbuildings?\\b", "\\bretrofit", "\\bcondo", "\\bheating\\b", "\\bcooking\\b", "\\bair condition"]}
+  # ---------------- molecules ----------------
+  hydrogen:       {group: molecules, label: Hydrogen,
+                   patterns: ["\\bhydrogen\\b", "\\bH2\\b", "\\belectroly[sz]er", "\\bfuel cells?\\b", "\\bhopium"]}
+  biofuels:       {group: molecules, label: Biofuels and e-fuels,
+                   patterns: ["\\bbiofuels?", "\\bbiomethan", "\\bbiodiesel", "\\bHVO\\b", "\\brenewable diesel", "\\be-?fuels?\\b", "\\bsynthetic fuel", "\\bbiogas", "\\bRNG\\b", "\\bethanol\\b"]}
+  carbon_capture: {group: molecules, label: Carbon capture and removal,
+                   patterns: ["\\bcarbon capture", "\\bCCS\\b", "\\bCCUS\\b", "\\bdirect air capture", "\\bDAC\\b", "\\bcarbon removal", "\\bsequestration", "\\bbiochar", "\\boffsets?\\b"]}
+  # ---------------- system ----------------
+  oil_gas_coal:   {group: system, label: "Oil, gas and coal decline",
+                   patterns: ["\\boil\\b", "\\bcrude\\b", "\\bLNG\\b", "\\bnatural gas", "\\bcoal\\b", "\\bpetroleum", "\\bfossil fuels?", "\\b(oil|gas) pipelines?\\b", "\\bmethane leak", "\\bdiesel\\b", "\\bgasoline\\b"]}
+  policy_markets: {group: system, label: "Policy, finance and markets",
+                   patterns: ["\\bpolicy\\b", "\\bcarbon pric", "\\bcarbon tax", "\\bsubsid", "\\btariffs?\\b", "\\bIRA\\b", "\\binvestors?\\b", "\\bvaluations?", "\\bmarket cap", "\\bstrategy\\b", "\\bscenario"]}
+  climate_ag:     {group: system, label: "Climate science, land and agriculture",
+                   patterns: ["\\bclimate change", "\\bglobal warming\\b", "\\bagricultur", "\\bfarm(s|ing|ers)\\b", "\\blivestock", "\\bforests?\\b", "\\bwildfire", "\\bhurricane", "\\bnitrogen\\b"]}

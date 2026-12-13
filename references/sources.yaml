@@ -22,14 +22,52 @@ authors:            # watchlist: anything by these people is priority 1, whateve
     site: https://cleantechnica.com
     author_page: https://cleantechnica.com/author/mikebarnard/
     feed: https://cleantechnica.com/author/mikebarnard/feed/
-    wp_author_id: 45        # from Graham OS scripts/state; pull_wp_author.py can backfill
+    wp_author_id: 40        # corrected 2026-12-12: pull_wp_author.py resolved "Michael Barnard" to 40
     why: Systems-level decarbonization analysis (grid, hydrogen skepticism, shipping, aviation)
   - name: Jose Pontes
     site: https://cleantechnica.com
     author_page: https://cleantechnica.com/author/josepontes/
     feed: https://cleantechnica.com/author/josepontes/feed/
-    wp_author_id: 40
+    wp_author_id: 45        # corrected 2026-12-12 (Graham OS state file 45 holds his titles)
     why: Monthly EV sales reports by country and model (the closest thing to EV sales data)
+
+video_channels:     # added 2026-12-12 at Graham's request; ids resolved and RSS-tested by
+                    # scripts/2026-12-12_resolve_youtube_channels.py. Feed: youtube.com/feeds/videos.xml?channel_id=<id>
+                    # weight: how much a claim from the channel counts before it is checked against
+                    # primary data (see docs/transcripts_plan.md). Transcripts stay private in data/raw/transcripts/.
+  - name: Engineering with Rosie
+    handle: EngineeringwithRosie
+    channel_id: UClu8Q445-ZAG1dzzP1mHiAw
+    weight: high        # engineer explaining grid, nuclear and storage physics
+    sectors: [grid, nuclear, storage, wind_solar]
+  - name: Just Have a Think
+    handle: JustHaveaThink
+    channel_id: UCRBwLPbXGsI2cJe9W1zfSjQ
+    weight: medium      # explainers on new technology; check novel-tech claims against Barnard's screens
+    sectors: [storage, wind_solar, cars, buildings]
+  - name: Undecided with Matt Ferrell
+    handle: UndecidedTechnology
+    channel_id: UCjtUS7-SZTi6pXjUbzGHQCg
+    weight: medium      # technology explainers; often covers early-stage ideas
+    sectors: [storage, wind_solar, buildings, deep_sea]
+  - name: The Electric Viking
+    handle: electricviking
+    channel_id: UCjzi56cxvmEDwjo1Bd2Yxpg
+    weight: low         # fast EV and battery news commentary; use as a lead, confirm with the source data
+    sectors: [cars, trucks, aluminum_metals]
+  - name: Energi Media
+    handle: EnergiMedia
+    channel_id: UCHZA_aJuGa4jEoJs6KW-_pw
+    weight: low         # Canadian energy politics and commentary; use for Canada policy leads
+    sectors: [oil_gas_coal, policy_markets]
+
+podcasts:           # candidates, from Graham OS PODCAST-INGEST-SPEC.md plus Barnard's own shows.
+                    # Transcript route per show is open: see docs/transcripts_plan.md.
+  - {name: Redefining Energy, why: Barnard is a regular guest; long-form energy-transition interviews}
+  - {name: CleanTech Talk (CleanTechnica), why: Barnard's interview show}
+  - {name: Volts (David Roberts), why: grid and policy depth; episodes publish transcripts}
+  - {name: Cleaning Up (Michael Liebreich), why: energy finance and hydrogen debates}
+  - {name: Catalyst (Shayle Kann), why: climate-tech commercialization}
 
 sources:
   # --- EVs ---------------------------------------------------------------------------

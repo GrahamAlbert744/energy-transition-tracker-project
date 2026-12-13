@@ -1,0 +1,104 @@
+# AI writing patterns the weekly brief must avoid.
+# Source: Wikipedia "Signs of AI writing" (WikiProject AI Cleanup), pasted by Graham 2026-12-09,
+# plus the Graham OS page wiki/writing-style/avoiding-ai-writing-signs.md.
+# Loaded by scripts/2026-12-09_check_ai_patterns.py. Patterns are case-insensitive regexes.
+# A single hit is not proof of anything; clusters are the tell. The fix is to say the specific
+# thing, not to swap in a synonym.
+
+phrases:
+  puffery:          # inflated significance, legacy, broader trends
+    - "\\bstands? as\\b"
+    - "\\bserves? as\\b"
+    - "\\btestament\\b"
+    - "\\bunderscor(e|es|ed|ing)\\b"
+    - "\\bhighlight(s|ed|ing)? (the|its|their) (importance|significance)\\b"
+    - "\\bpivotal\\b"
+    - "\\bcrucial\\b"
+    - "\\bvital role\\b"
+    - "\\bkey (role|moment|turning point)\\b"
+    - "\\bmarks? a (shift|turning point)\\b"
+    - "\\bsetting the stage\\b"
+    - "\\bevolving landscape\\b"
+    - "\\bfocal point\\b"
+    - "\\bindelible\\b"
+    - "\\bdeeply rooted\\b"
+    - "\\breflects? (a |the )?broader\\b"
+    - "\\bshap(ed|ing) (the )?(conversation|discussion|debate)s?\\b"
+    - "\\benduring\\b"
+  ai_vocabulary:    # words LLMs overuse (2023-2026 lists)
+    - "\\badditionally\\b"
+    - "\\balign(s|ed)? with\\b"
+    - "\\bboasts?\\b"
+    - "\\bbolster(ed|s)?\\b"
+    - "\\bdelv(e|es|ing)\\b"
+    - "\\bdeep dive\\b"
+    - "\\bemphasi[sz]ing\\b"
+    - "\\benhanc(e|es|ed|ing)\\b"
+    - "\\bfoster(s|ed|ing)?\\b"
+    - "\\bgarner(s|ed)?\\b"
+    - "\\binterplay\\b"
+    - "\\bintricac(y|ies)\\b|\\bintricate\\b"
+    - "\\blandscape\\b"
+    - "\\bmeticulous(ly)?\\b"
+    - "\\brobust\\b"
+    - "\\bshowcas(e|es|ed|ing)\\b"
+    - "\\btapestry\\b"
+    - "\\bvaluable insights?\\b"
+    - "\\bvibrant\\b"
+    - "\\bleverag(e|es|ed|ing)\\b"
+    - "\\bmultifaceted\\b"
+    - "\\bquietly\\b"
+    - "\\bseamless(ly)?\\b"
+    - "\\bnavigat(e|ing) the\\b"
+    - "\\bpaving the way\\b"
+    - "\\bgame[- ]changer\\b"
+  vague_attribution:  # weasel words; name the source instead
+    - "\\bexperts (say|argue|note)\\b"
+    - "\\bobservers (have )?(cited|noted)\\b"
+    - "\\bindustry reports\\b"
+    - "\\bsome critics\\b"
+    - "\\bseveral (sources|publications)\\b"
+    - "\\bwidely (seen|regarded|considered)\\b"
+  vague_connection:   # say the actual relationship
+    - "\\bassociated with\\b"
+    - "\\bin connection (with|to)\\b"
+    - "\\bconnected (with|to)\\b"
+  hedging_disclaimers:
+    - "\\bit is important to note\\b"
+    - "\\bit'?s worth noting\\b"
+    - "\\bnot widely (available|documented|disclosed)\\b"
+    - "\\bbased on (the )?available information\\b"
+    - "\\bdoes not by itself establish\\b"
+    - "\\bshould be (treated|read) as .{0,40} rather than\\b"
+  chat_leakage:
+    - "\\bi hope this helps\\b"
+    - "\\blet me know\\b"
+    - "\\bwould you like\\b"
+    - "\\bhere(’|')?s a (breakdown|summary)\\b"
+    - "\\bcertainly!"
+  conclusions:
+    - "\\bin (summary|conclusion)\\b"
+    - "\\boverall,"
+    - "\\bdespite (these|its|the) challenges\\b"
+    - "\\bfuture (outlook|prospects)\\b"
+  negative_parallelism:   # Barnard uses "X is not Y" contrasts too: cap them, keep only ones with content
+    - "\\bnot (just|only|merely) .{1,60}\\bbut( also)?\\b"
+    - "\\bit(’|')?s not .{1,40}, it(’|')?s\\b"
+    - "\\brather than\\b"
+
+# Technical terms that contain a flagged word but are not the tell. A hit is skipped when the
+# text around it matches one of these. Article titles we link to are the authors' words, not ours.
+allow:
+  - "grid-enhancing"
+  - "enhanced (geothermal|oil recovery|weathering)"
+  - "Enhanced Geothermal"
+  - "Are Quietly Undermining"
+
+# Structural limits, checked per 1,000 words unless noted.
+limits:
+  em_dash_per_1000: 1.0         # Barnard's 2026 corpus is near zero; use commas, colons or full stops
+  rule_of_three_per_1000: 3.0   # "a, b, and c" lists
+  negative_parallelism_per_1000: 2.0
+  ing_tackon_per_1000: 2.0      # ", highlighting/reflecting/ensuring ..." at sentence end
+  bold_in_prose_max: 6          # <b>/<strong> inside paragraphs, whole document
+  curly_quotes_ok: true         # typographic quotes are fine in HTML; not a tell on their own

@@ -1,0 +1,225 @@
+# Engineering and economic verdicts on decarbonization solutions, as argued by Michael Barnard
+# (CleanTechnica / TFIE Strategy). The weekly brief's "What works, what doesn't" section renders
+# from this file with scripts/2026-12-09_render_verdicts.py; never hardcode verdicts in an issue.
+#
+# Rules
+# - A verdict here is Barnard's published assessment, linked, summarized in our own words.
+#   It is not the brief's own finding and never a quote. If his view changes (he publishes
+#   "mea culpa" updates), change the entry and note it in `changed`.
+# - verdict: strong = good engineering AND economic case at scale
+#            niche  = works, but only in bounded places or roles
+#            weak   = no good engineering and/or economic case for the role it is sold for
+# - Add a new source with its date whenever a week's article bears on an entry; the renderer
+#   marks sources inside the issue's date window as "new this week".
+# - Built 2026-12-09 from a read of ~15 Barnard articles in the Graham OS corpus
+#   (raw/cleantech, 1,113 articles 2021-2026) plus the 2026-W49 feed. Entries marked
+#   `checked: title` rest on an explicit headline only; read the article before leaning on it.
+
+method:   # Barnard's red-flag screens, from "Climate-Tech Claims Need A Red-Flag Pass" (2026-06-27)
+  - {name: Denominator, ask: "How big is the claimed effect next to the problem it is sold for?"}
+  - {name: Performance, ask: "Is the evidence operating results, or only activity (MoUs, pilots, grants, launches)?"}
+  - {name: Boundary, ask: "What did the comparison leave out: production, conversion, infrastructure, utilization?"}
+  - {name: Alternative, ask: "Does it beat electrification, efficiency or a simpler option, not just today's fossil system?"}
+  - {name: Timing, ask: "Will the asset still be useful over its life, or strand as the system changes?"}
+method_source: {title: "Climate-Tech Claims Need A Red-Flag Pass Before They Get Money", url: "https://cleantechnica.com/2026/06/27/climate-tech-claims-red-flags-money-policy/", date: 2026-06-27}
+
+verdicts:
+  # ---------- transport ----------
+  - id: bev-trucks
+    solution: Battery-electric trucks
+    area: Transport
+    verdict: strong
+    why: Battery trucks are winning freight on cost and are scaling as a system in China and Europe; hydrogen trucks keep losing the same comparisons.
+    where: Depot-based and corridor freight first; charging-as-a-service and battery swapping lower the entry cost.
+    sources:
+      - {title: "China Just Made Electric Trucks A Freight System, Not A Vehicle Category", url: "https://cleantechnica.com/2026/06/29/china-electric-trucks-freight-system/", date: 2026-06-29, checked: title}
+      - {title: "Hydrogen Freight Fizzles As Batteries Take Over Global Trucking", url: "https://cleantechnica.com/2025/09/19/hydrogen-freight-fizzles-as-batteries-take-over-global-trucking/", date: 2025-09-19, checked: title}
+      - {title: "CATL and Octopus Want Trucking Fleets to Stop Buying Batteries", url: "https://cleantechnica.com/2026/12/03/catl-octopus-trucking-fleets-battery-swapping/", date: 2026-12-03, checked: teaser}
+  - id: battery-trains
+    solution: Battery and overhead-electric trains
+    area: Transport
+    verdict: strong
+    why: Operators reorder battery trains after running them; hydrogen fleets post low utilization and are propped up by leased diesels.
+    where: Partly electrified lines; full overhead wire on busy corridors.
+    sources:
+      - {title: "Hydrogen Trains Get Headlines. Battery Trains Get Used.", url: "https://cleantechnica.com/2026/08/07/hydrogen-trains-vs-battery-trains-fleet-data/", date: 2026-08-07, checked: read}
+  - id: short-sea-electric
+    solution: Battery ferries, barges and short-sea ships
+    area: Shipping
+    verdict: strong
+    why: A Nature-family study puts about 30% of maritime energy use in a technically electrifiable wedge by 2030, and about 90% of that wedge is already economic.
+    where: Ferries, inland barges, port and coastal craft; busier vessels displace more diesel per euro.
+    sources:
+      - {title: "Batteries Don't Need To Electrify Every Ship To Reshape Shipping Fuels", url: "https://cleantechnica.com/2026/06/09/maritime-battery-electrification-fuel-demand/", date: 2026-06-09, checked: read}
+      - {title: "Big Ferries Are Becoming Battery-First Systems", url: "https://cleantechnica.com/2026/04/24/big-ferries-are-becoming-battery-first-systems/", date: 2026-04-24, checked: title}
+      - {title: "A Busier Electric Barge Can Displace 2.8 Times the Diesel for €200,000 More", url: "https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/", date: 2026-12-02, checked: teaser}
+  - id: deep-sea-biofuels
+    solution: Biofuels for deep-sea shipping and long-haul flights
+    area: Shipping and aviation
+    verdict: niche
+    why: Long routes still need dense liquid fuel, and biodiesel, HVO and biomethanol from waste biomass beat synthetic e-fuels on cost; supply is the limit, so use them only where batteries cannot reach.
+    where: Ocean shipping and long-haul aviation.
+    changed: "2025-07-02: Barnard revised up biomethanol's shipping role after TenneT scenario work."
+    sources:
+      - {title: "Mea Culpa: Biomethanol Will Be A Major Shipping Fuel", url: "https://cleantechnica.com/2025/07/02/mea-culpa-biomethanol-will-be-a-major-shipping-fuel/", date: 2025-07-02, checked: read}
+      - {title: "Biofuels Vs Synthetic Fuels: The Five Points That Favor Waste Biomass To Fuels", url: "https://cleantechnica.com/2023/09/28/biofuels-vs-synthetic-fuels-the-five-points-that-favor-waste-biomass-to-fuels/", date: 2023-09-28, checked: read}
+  - id: regional-electric-aviation
+    solution: Battery and hybrid regional aircraft
+    area: Aviation
+    verdict: niche
+    why: Aimed at existing regional routes and airports, so the system around the aircraft already exists; certification and airline economics are still unproven.
+    where: Short regional routes, working up from small aircraft.
+    sources:
+      - {title: "Heart Aerospace Just Flew The Aviation Transition Investors Should Be Putting Billions Into", url: "https://cleantechnica.com/2026/08/22/heart-aerospace-x1-electric-aviation-transition/", date: 2026-08-22, checked: read}
+      - {title: "China's New Electric Airliner Could Serve the Places High-Speed Rail Misses", url: "https://cleantechnica.com/2026/12/01/chinas-new-electric-airliner-could-serve-the-places-high-speed-rail-misses/", date: 2026-12-01, checked: teaser}
+  - id: h2-road
+    solution: Hydrogen trucks, buses, cars and forklifts
+    area: Transport
+    verdict: weak
+    why: The full chain (production, compression, delivery, stations, low utilization) loses to batteries on cost and efficiency; trials run late, under target, and stations close or sell for nothing.
+    sources:
+      - {title: "Europe's €28 Million Hydrogen Truck Trial Was Late, Underused, and Failed Its Commercial Test", url: "https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/", date: 2026-12-05, checked: teaser}
+      - {title: "A Working Hydrogen Station Drew Zero Bids. Germany's Hydrogen Truck Exit Has a Disposal Problem", url: "https://cleantechnica.com/2026/12/06/hydrogen-station-zero-bids-germany-disposal/", date: 2026-12-06, checked: teaser}
+      - {title: "Amazon and Walmart Could Save $335 Million Switching Hydrogen Forklifts to Batteries", url: "https://cleantechnica.com/2026/11/30/amazon-and-walmart-could-save-335-million-switching-hydrogen-forklifts-to-batteries/", date: 2026-11-30, checked: teaser}
+      - {title: "Resato Had 35% of Europe's Hydrogen Fuelling Market. Now Its Stations Face Closure Risk.", url: "https://cleantechnica.com/2026/11/29/resato-hydrogen-refuelling-stations-closure-risk/", date: 2026-11-29, checked: teaser}
+  - id: h2-trains
+    solution: Hydrogen trains
+    area: Transport
+    verdict: weak
+    why: Records and firsts, but low fleet utilization in service; operators keep diesels on hand to protect the timetable.
+    sources:
+      - {title: "Hydrogen Trains Get Headlines. Battery Trains Get Used.", url: "https://cleantechnica.com/2026/08/07/hydrogen-trains-vs-battery-trains-fleet-data/", date: 2026-08-07, checked: read}
+  - id: h2-aviation-evtol
+    solution: Hydrogen aircraft and eVTOL air taxis
+    area: Aviation
+    verdict: weak
+    why: Both need a whole new system (liquid hydrogen handling, or vertiports and high utilization) on top of a new aircraft; listed eVTOL firms lost most of their value after his 2021 warning.
+    sources:
+      - {title: "Heart Aerospace Just Flew The Aviation Transition Investors Should Be Putting Billions Into", url: "https://cleantechnica.com/2026/08/22/heart-aerospace-x1-electric-aviation-transition/", date: 2026-08-22, checked: read}
+      - {title: "About $100 Billion Vanished After My Technology Warnings Were Public", url: "https://cleantechnica.com/2026/08/18/technology-warnings-100-billion-investor-losses/", date: 2026-08-18, checked: read}
+  - id: ammonia-efuels-shipping
+    solution: Ammonia and synthetic e-fuels as ship fuel
+    area: Shipping
+    verdict: weak
+    why: Made from fossil gas today, and the green versions stack electrolysis and synthesis losses; batteries and waste-biomass fuels are cheaper paths.
+    sources:
+      - {title: "Methanol & Ammonia Tell A Good Shipping Fuel Story, But Stop Before The Tragic Finale", url: "https://cleantechnica.com/2023/06/12/methanol-ammonia-tell-a-good-shipping-fuel-story-but-stop-before-the-tragic-finale/", date: 2023-06-12, checked: read}
+      - {title: "Why Shipping's Low-Carbon Future Relies More on Batteries & Biofuels Than Methanol", url: "https://cleantechnica.com/2025/06/01/why-shippings-low-carbon-future-relies-more-on-batteries-biofuels-than-methanol/", date: 2025-06-01, checked: read}
+  # ---------- power and grid ----------
+  - id: wind-solar
+    solution: Wind and solar
+    area: Power
+    verdict: strong
+    why: China's decade-long natural experiment shows both scaling far faster than nuclear, even after adjusting for capacity factor.
+    sources:
+      - {title: "A Decade Of Wind, Solar, & Nuclear In China Shows Clear Scalability Winners", url: "https://cleantechnica.com/2021/09/05/a-decade-of-wind-solar-nuclear-in-china-shows-clear-scalability-winners/", date: 2021-09-05, checked: wiki}
+      - {title: "China Keeps Beating Renewable Targets And Missing Nuclear Ones", url: "https://cleantechnica.com/2026/07/25/china-renewable-targets-nuclear-delivery/", date: 2026-07-25, checked: title}
+  - id: grid-batteries
+    solution: Grid-scale lithium batteries
+    area: Power
+    verdict: strong
+    why: Pack prices near $70/kWh and 108 GW added in 2025; batteries are stretching into 8-18 hour durations once reserved for other storage.
+    sources:
+      - {title: "The Grid Needs Storage, Not Every Storage Idea", url: "https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/", date: 2026-07-17, checked: read}
+  - id: pumped-hydro
+    solution: Pumped hydro
+    area: Power
+    verdict: niche
+    why: Mature bulk storage with long lives, but it is civil works that needs the right geography, water and a decade of development.
+    where: Sites with good head and reservoirs; China is building about 218 GW.
+    sources:
+      - {title: "The Grid Needs Storage, Not Every Storage Idea", url: "https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/", date: 2026-07-17, checked: read}
+  - id: novel-storage
+    solution: Gravity blocks, dense-fluid hydro and most new long-duration storage
+    area: Power
+    verdict: weak
+    why: Works physically but needs unusual geology, cheap power, special contracts or subsidies all at once; lithium's cost fall keeps shrinking the gap these were meant to fill.
+    sources:
+      - {title: "Gravity Storage 101, Or Why Pumped Hydro Is The Only Remotely Real Gravity Storage", url: "https://cleantechnica.com/2024/06/10/gravity-storage-101-or-why-pumped-hydro-is-the-only-remotely-real-gravity-storage/", date: 2024-06-10, checked: title}
+      - {title: "The Grid Needs Storage, Not Every Storage Idea", url: "https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/", date: 2026-07-17, checked: read}
+  - id: hvdc-gets
+    solution: HVDC, reconductoring and dynamic line rating
+    area: Grid
+    verdict: strong
+    why: 2 GW HVDC links are now standard products, and grid-enhancing tools add capacity on existing corridors; the bottleneck is planning and interoperability, not hardware.
+    sources:
+      - {title: "2 GW HVDC Is Becoming Standard. The Rest Of The Grid Isn't.", url: "https://cleantechnica.com/2026/08/20/2-gw-hvdc-standard-grid-controls/", date: 2026-08-20, checked: read}
+      - {title: "Unlocking Existing Grid Capacity With Dynamic Line Rating", url: "https://cleantechnica.com/2026/03/10/unlocking-existing-grid-capacity-with-dynamic-line-rating/", date: 2026-03-10, checked: title}
+  - id: smr-new-nuclear
+    solution: Small modular reactors and new nuclear
+    area: Power
+    verdict: weak
+    why: Smaller units give up economies of scale while assuming factory learning nuclear has never shown; new nuclear gets built mainly where governments carry the risk.
+    where: Existing, paid-off reactors are a different case and keep running.
+    sources:
+      - {title: "New Nuclear Gets Built When Governments Run Development & Taxpayers Take The Risk", url: "https://cleantechnica.com/2026/08/10/new-nuclear-financing-government-risk/", date: 2026-08-10, checked: wiki}
+      - {title: "About $100 Billion Vanished After My Technology Warnings Were Public", url: "https://cleantechnica.com/2026/08/18/technology-warnings-100-billion-investor-losses/", date: 2026-08-18, checked: read}
+  - id: fusion
+    solution: Fusion power
+    area: Power
+    verdict: weak
+    why: Commercial fusion electricity keeps receding; private valuations rise on financing rounds, not on delivered power.
+    sources:
+      - {title: "Breaking News: Fusion Recedes Into Far Future For The 57th Time", url: "https://cleantechnica.com/2021/11/09/breaking-news-fusion-recedes-into-far-future-for-the-57th-time/", date: 2021-11-09, checked: title}
+  - id: geothermal
+    solution: Geothermal
+    area: Power and heat
+    verdict: niche
+    why: Conventional geothermal power is excellent where the geology is; shallow geothermal heat, district heating and heat pumps scale well; enhanced geothermal and closed-loop systems have not shown solar-style learning.
+    sources:
+      - {title: "Beyond the Hype: A Clear-Eyed Look at Geothermal's Role in the Energy Transition", url: "https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/", date: 2025-09-25, checked: read}
+      - {title: "Exposing the Learning-Curve Myth: Why Enhanced Geothermal Cannot Follow Solar's Cost Trajectory", url: "https://cleantechnica.com/2025/11/27/exposing-the-learning-curve-myth-why-enhanced-geothermal-cannot-follow-solars-cost-trajectory/", date: 2025-11-27, checked: title}
+  - id: h2-energy-carrier
+    solution: Hydrogen pipelines, imports and power-to-gas
+    area: Power and gas
+    verdict: weak
+    why: Hydrogen is a tonnes market for chemicals, not an energy market; pipelines built ahead of demand sit empty and raise costs for electricity customers.
+    sources:
+      - {title: "Hydrogen Is Still A Tonnes Market, No Matter How Many MWh We Assign To It", url: "https://cleantechnica.com/2026/08/25/hydrogen-demand-tonnes-not-twh/", date: 2026-08-25, checked: title}
+      - {title: "400km Hydrogen Pipeline With No Users Will Raise Germany's Electricity Prices", url: "https://cleantechnica.com/2026/01/11/400km-hydrogen-pipeline-with-no-users-will-raise-germanys-electricity-prices/", date: 2026-01-11, checked: title}
+  # ---------- buildings and industry ----------
+  - id: heat-pumps
+    solution: Heat pumps (homes, buses and industry)
+    area: Buildings and industry
+    verdict: strong
+    why: Three-plus units of heat per unit of electricity; industrial heat pumps on moderate-depth aquifers are already cutting fossil heat in Germany and New Zealand.
+    sources:
+      - {title: "Geothermal & Heat Pumps Are Quietly Undermining Fossil Industrial Heat", url: "https://cleantechnica.com/2025/03/25/geothermal-heat-pumps-are-quietly-undermining-fossil-industrial-heat/", date: 2025-03-25, checked: title}
+      - {title: "Beyond the Hype: A Clear-Eyed Look at Geothermal's Role in the Energy Transition", url: "https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/", date: 2025-09-25, checked: read}
+  - id: h2-heating
+    solution: Hydrogen for home heating
+    area: Buildings
+    verdict: weak
+    why: Costs households far more than heat pumps over the equipment's life.
+    sources:
+      - {title: "Hydrogen Heating & Cooking Would Cost Homeowners $100,000+ Extra Over 15 Years", url: "https://cleantechnica.com/2021/10/14/hydrogen-heating-cooking-would-cost-homeowners-100000-extra-over-15-years/", date: 2021-10-14, checked: title}
+  - id: scrap-eaf-steel
+    solution: Scrap-fed electric arc furnace steel
+    area: Industry
+    verdict: strong
+    why: Mature equipment that grows with the world's scrap pool; steel is a route change led by scrap, with clean primary iron a large but bounded share, not a hydrogen market.
+    sources:
+      - {title: "Steel Needs A Route Transition, Not A Hydrogen Story", url: "https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/", date: 2026-06-08, checked: read}
+  - id: ccs-point
+    solution: Carbon capture at pure CO2 streams
+    area: Industry
+    verdict: niche
+    why: Sensible only where the stream is nearly pure (ethanol, ammonia, cement calcination, biogas), storage is close and a real carbon price pays for it.
+    sources:
+      - {title: "The Realistic Future Of Carbon Capture: Pure Streams, Right Locations, Smart Uses", url: "https://cleantechnica.com/2025/11/06/the-realistic-future-of-carbon-capture-pure-streams-right-locations-smart-uses/", date: 2025-11-06, checked: read}
+  - id: ccs-general-dac
+    solution: Direct air capture, and capture on dilute flue gas or ships
+    area: Industry
+    verdict: weak
+    why: Separating a small fraction of CO2 from a large gas stream eats energy and money; Climeworks' flagship captured about 105 tonnes from a plant rated at 40,000 a year.
+    sources:
+      - {title: "Why Direct Air Capture Won't Replicate the Solar Revolution", url: "https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/", date: 2025-05-26, checked: read}
+      - {title: "The Global Centre for Maritime Decarbonisation's Trial Shows Shipboard Carbon Capture Is a Dead End, But Refuses to Say So", url: "https://cleantechnica.com/2026/01/10/the-global-centre-for-maritime-decarbonisations-trial-shows-shipboard-carbon-capture-is-a-dead-end-but-refuses-to-say-so/", date: 2026-01-10, checked: title}
+  - id: seabed-mining
+    solution: Seabed mining for battery metals
+    area: Materials
+    verdict: weak
+    why: Strong copper and battery demand does not make deep-sea nodules a good metals business once recovery, processing and prices are counted.
+    sources:
+      - {title: "The Battery Boom Does Not Make Seabed Mining a Good Metals Business", url: "https://cleantechnica.com/2026/12/04/the-battery-boom-does-not-make-seabed-mining-a-good-metals-business/", date: 2026-12-04, checked: teaser}
+      - {title: "Seabed Mining Meets Reality: What the Technoeconomic Evidence Shows", url: "https://cleantechnica.com/2025/12/05/seabed-mining-meets-reality-what-the-technoeconomic-evidence-shows/", date: 2025-12-05, checked: title}

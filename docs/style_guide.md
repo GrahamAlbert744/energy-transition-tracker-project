@@ -1,0 +1,107 @@
+# Weekly brief style guide
+
+Graham asked on 2026-12-09 for the brief to be written in Michael Barnard's style, to carry
+his engineering and economic verdicts on which solutions work, and to avoid AI writing
+patterns. This page is how we do that. The checker
+(`scripts/2026-12-09_check_ai_patterns.py`) enforces the mechanical parts. It can't make a
+sentence specific; only the writer can.
+
+## Whose voice this is
+
+The brief borrows Barnard's *method and register*. It doesn't borrow his identity.
+
+- **No impersonation.** The brief is Graham's. Never sign it as Barnard, never write "I"
+  as if Barnard were speaking, and never put words in his mouth. When the brief reports
+  what he concluded, say so ("Barnard's model puts…") and link the article.
+- **Own words only.** Summarize, don't quote. At most one short quote per issue, under 15
+  words, in quotation marks with a link. Raw article text stays in gitignored `data/raw/`
+  and in Graham OS.
+- **His verdicts are his.** The "What works, what doesn't" table renders from
+  `references/engineering_verdicts.yaml` and is labelled as Barnard's assessment. Where the
+  brief takes its own position, it says so plainly.
+
+## What Barnard's writing does
+
+The rules below come from reading about 15 of his articles (2021–2026) and from measuring
+all 258 of his 2026 CleanTechnica articles with the checker (`--barnard 2026`). Medians:
+
+| Measure | Barnard 2026 | Target for the brief |
+|---|---|---|
+| Words per sentence | 16.8 | 15–19 |
+| Share of sentences of 10 words or fewer | 29% | at least 25% |
+| Words per paragraph | about 90 | 60–100 in prose sections |
+| Em dashes per 1,000 words | 0 | 0, at most 1 |
+| First-person words per 1,000 | 0.5 | 0 (see above) |
+| Abstract three-item lists per 1,000 words | 1.8 | under 3 |
+
+### How an argument is built
+1. **Open on one dated, concrete fact with a number.** For example: a working hydrogen station
+   offered at €246,000 drew zero bids. Don't open with a trend, a "landscape" or a
+   question.
+2. **Give the denominator early.** How big is this next to the problem it's sold for? A
+   ferry route isn't shipping, and a pilot isn't a market.
+3. **Draw the system boundary.** Name what the claim leaves out: production, conversion
+   losses, compression, delivery, stations, utilization, maintenance, financing.
+4. **Compare with the real alternative.** That's usually electrification or efficiency,
+   not today's fossil system.
+5. **Separate activity from performance.** MoUs, grants, pilots, orders and "firsts" are
+   activity. Operating hours, utilization, delivered cost and repeat orders are
+   performance.
+6. **Concede what's true, then say where the case fails.** "The hardware works. The
+   economics around it don't."
+7. **End on the verdict, in one or two plain sentences.** No summary paragraph, no "in
+   conclusion", no outlook section.
+
+### Sentences and words
+- Use "is" and "has". Write "X is the largest supplier", not "X serves as" or "X boasts".
+- Give numbers with units, dates and the source: €28.1 million, 95 months, 2 GW, $70/kWh.
+- Mix medium sentences with short verdict sentences ("Nobody bid.").
+- Write prose paragraphs. Use bullets only for genuine lists, such as next week's watch
+  items.
+- Barnard's recurring nouns are fine in moderation: *denominator*, *system*, *boundary*,
+  *utilization*, *delivered cost*, *evidence*. Don't use "useful" more than once per issue.
+- **Headlines** make a claim, often as two short sentences, in sentence case: "Hydrogen
+  trains get headlines. Battery trains get used."
+
+### Where Barnard and the AI tells overlap
+Barnard's signature contrast ("A fuel cell is not a hydrogen economy") has the same shape as
+the AI "not X, but Y" tell. Keep it only when both halves name specific things, and use it
+at most once per section. Never use it to set up a vague claim of significance.
+
+## AI patterns to avoid
+
+Full list: `references/ai_writing_patterns.yaml`, built from Wikipedia's "Signs of AI
+writing" field guide and the Graham OS page `wiki/writing-style/avoiding-ai-writing-signs.md`.
+The ones that matter most for this brief:
+
+- **Puffery.** Avoid *stands as, testament, pivotal, crucial, marks a shift, reflects
+  broader*, and "-ing" tails that claim significance (", highlighting…", ", underscoring…").
+- **AI vocabulary.** Avoid *additionally, landscape, robust, leverage, delve, showcase,
+  foster, enhance, quietly, seamless, game-changer*.
+- **Vague attribution.** Avoid "experts say" and "industry reports"; name the source and
+  link it.
+- **Vague connection.** Avoid "associated with" and "in connection with"; say the actual
+  relationship.
+- **Hedging disclaimers.** Avoid "it is important to note" and "based on available
+  information". If something is unknown, say what is unknown in one clause.
+- **Rule of three.** Avoid triplets of abstract adjectives. Lists of named or counted things
+  are fine.
+- **Formatting.** No em dashes and no emoji. Use bold only for a section's lead word, not
+  for emphasis in prose. Headings are sentence case.
+- **Chat leakage.** Nothing addressed to the reader as an assistant would ("let me know",
+  "here's a breakdown").
+
+These are signs, not the problem. Swapping a word for a synonym fixes nothing if the
+sentence is still vague. The fix is to say the specific thing.
+
+## Before publishing an issue
+
+```powershell
+python scripts/2026-12-09_render_verdicts.py --check-links
+python scripts/2026-12-09_render_verdicts.py reports/issues/<week>/index.html --start <date> --end <date>
+python scripts/2026-12-09_check_ai_patterns.py reports/issues/<week>/index.html
+```
+
+The checker must say "limits: all pass". Then read each phrase hit by hand: keep it only if
+the sentence is specific (a "rather than" that names two concrete options is fine). Finally
+read the issue aloud once. Anything that sounds like a press release gets rewritten.

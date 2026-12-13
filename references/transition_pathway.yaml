@@ -1,0 +1,171 @@
+# Michael Barnard's energy-transition pathway, sector by sector, as the brief's backbone.
+# Written 2026-12-12 from his CleanTechnica corpus (1,213 articles, 2021-02 to 2026-12; coverage
+# map in docs/barnard_coverage.md) after reading his recent work in each sector.
+#
+# Rules (same as engineering_verdicts.yaml)
+# - `route` and `loses` are our summaries of HIS published position, linked in `facts`.
+#   Never quotes. If he revises a view, update the entry and add a `changed:` line.
+# - `facts` hold numbers from articles actually read; each has its source URL (checked
+#   against the corpus by scripts/2026-12-12_render_pathway.py --check-links).
+# - `signposts` are the observable data that would confirm or challenge the route. Each
+#   week the brief tags news to a sector (references/transition_sectors.yaml) and reports it
+#   against these signposts.
+# - `verdicts` link to ids in engineering_verdicts.yaml.
+
+thesis: >-
+  Electrify almost everything with wind, solar, batteries and much more transmission. Use
+  liquid fuels from waste biomass only for the long-haul work batteries can't reach. Keep
+  hydrogen for the chemical feedstock jobs it already does. Most fossil demand, and much of
+  shipping's cargo, disappears with the fossil economy itself.
+
+sectors:
+  # ======================= power =======================
+  - key: wind_solar
+    route: Wind and solar are the bulk of new generation and keep beating targets. Much of the growth is now in places official statistics undercount, such as rooftop solar in Africa.
+    loses: Nuclear new build as the main source of new clean power.
+    facts:
+      - {text: "Africa officially added about 4.5 GW of solar in 2025 but imported about 18.2 GW of modules, plus 12.53 GW more in the first half of 2026.", url: "https://cleantechnica.com/2026/09/02/africa-solar-boom-hidden-official-statistics/"}
+    signposts: [Annual solar and wind additions against targets, Module import data against reported installations, Curtailment and negative-price hours]
+    verdicts: [wind-solar, smr-new-nuclear]
+  - key: grid
+    route: Build transmission (standard 2 GW HVDC links, reconductoring, dynamic line rating) and treat flexibility claims with care. The bottleneck is planning and permitting, not hardware.
+    loses: Counting enrolled customer load as if it were dependable flexibility.
+    facts:
+      - {text: "A California aggregator managed more than 300 MW of customer load, but evaluators measured about 34 MW of average reduction per dispatched event hour.", url: "https://cleantechnica.com/2026/12/12/californias-300-mw-of-customer-load-wasnt-300-mw-of-grid-flexibility/"}
+      - {text: "Europe is standardizing on 2 GW, 525 kV HVDC as a repeatable building block.", url: "https://cleantechnica.com/2026/08/20/2-gw-hvdc-standard-grid-controls/"}
+    signposts: [Transmission km approved and built, Interconnection queue times, Measured (not enrolled) demand response]
+    verdicts: [hvdc-gets]
+  - key: storage
+    route: Lithium batteries take most new grid storage and are stretching to 8 to 18 hour durations. Pumped hydro stays large where geography allows.
+    loses: Gravity blocks, rail gravity and most novel long-duration schemes.
+    facts:
+      - {text: "Global battery storage additions reached 108 GW in 2025, and stationary pack prices fell to about $70/kWh.", url: "https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/"}
+      - {text: "ARES' Nevada rail-gravity demonstrator moves about 340 tonnes of cars up roughly 36 m to store about 33 kWh.", url: "https://cleantechnica.com/2026/09/13/rail-gravity-storage-a-train-wreck/"}
+    signposts: [GW and GWh of batteries added, Average battery duration, Long-duration storage procurements by technology]
+    verdicts: [grid-batteries, pumped-hydro, novel-storage]
+  # ======================= transport =======================
+  - key: cars
+    route: Battery cars win on lifecycle emissions and cost. Retiring working gasoline cars early for EVs is usually greener, so scrappage incentives make sense.
+    loses: Hydrogen cars, and the idea that the greenest car is the one already built.
+    facts:
+      - {text: "A new UC Santa Cruz and UC Santa Barbara lifecycle study finds that replacing a working gasoline car with an EV is usually greener than running the old car out.", url: "https://cleantechnica.com/2026/08/16/scrapping-working-gas-car-for-ev-can-be-greener/"}
+    signposts: [Battery-electric share of new car sales by market, Plug-in hybrid share inside plug-ins, Used-EV prices]
+    verdicts: [h2-road]
+  - key: trucks
+    route: Battery trucks take freight as a system, with depots, corridors, megawatt charging and battery swapping. China is moving fastest.
+    loses: Hydrogen trucks, LNG trucks and diesel's long tail in oil forecasts.
+    facts:
+      - {text: "Battery-electric trucks took 49.8% of China's new domestic heavy-truck registrations in September 2026; 36 of 65,800 were hydrogen.", url: "https://cleantechnica.com/2026/11/17/china-electric-heavy-trucks-diesel-lng-freight-economics/"}
+      - {text: "China targets 40% new-energy heavy-truck sales by 2030 and about 18% of highway freight volume.", url: "https://cleantechnica.com/2026/07/14/china-electric-trucks-breaking-oil-forecasts/"}
+    signposts: [Battery share of heavy-truck registrations (China, EU, US), Megawatt chargers installed, Hydrogen truck trials and station closures]
+    verdicts: [bev-trucks, h2-road]
+  - key: transit
+    route: Battery and trolley buses. Depots, grid connections and chargers must be planned to serve the routes through several operating contracts, because they outlast any one operator.
+    loses: Hydrogen buses, which keep failing on fuel supply, reliability and cost.
+    facts:
+      - {text: "Forty-three Wrightbus hydrogen buses were withdrawn after a December 2025 fire in Crawley; a year later the survivors were still out of regular service and diesels were hired in.", url: "https://cleantechnica.com/2026/12/09/wrightbus-hydrogen-buses-battery-supplier/"}
+      - {text: "Bus operating contracts run five to seven years, while depots and grid connections last decades.", url: "https://cleantechnica.com/2026/11/05/electric-bus-contract-depot-access-second-operator/"}
+    signposts: [Electric bus orders vs hydrogen bus orders, Hydrogen fleets withdrawn or idle, Depot grid connections built]
+    verdicts: [h2-road]
+  - key: rail
+    route: Overhead electrification on busy lines, batteries on gaps and branches. Electric freight rail is proven technology; the question is where catenary pays first.
+    loses: Hydrogen trains, and studies that price wiring a whole network at once.
+    facts:
+      - {text: "An AAR-commissioned HDR study put full US Class I catenary at $870 billion to $1.1 trillion, yet the report itself says the system is technically feasible.", url: "https://cleantechnica.com/2026/09/06/freight-rail-electrification-study-wrong-question/"}
+    signposts: [Km of line electrified, Battery train and locomotive orders, Hydrogen train fleet utilization]
+    verdicts: [battery-trains, h2-trains]
+  - key: inland_shortsea
+    route: Battery-electric barges, ferries and port craft, with swappable battery containers run as a service business. Start with the busiest vessels, not the easiest.
+    loses: HVO and methanol for inland freight once observed market prices replace model prices.
+    facts:
+      - {text: "At October 2026 Dutch market prices, HVO propulsion for a 110 m inland vessel costs €2,515/day, and battery swapping is €551/day cheaper.", url: "https://cleantechnica.com/2026/11/25/inland-shipping-hvo-prices-battery-swapping/"}
+      - {text: "A busier inland barge displaces 2.8 times the diesel of an easy port shuttle for about €200,000 more owner capital.", url: "https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/"}
+      - {text: "Hubei agreements in September 2026 cover 89 standardized battery-electric bulk carriers and battery services for 109 vessels.", url: "https://cleantechnica.com/2026/12/10/electric-barges-battery-logistics-rotterdam-china/"}
+    signposts: [Battery-swap hubs and containers in service, Electric barge and ferry orders, HVO market price vs swap cost]
+    verdicts: [short-sea-electric]
+  - key: deep_sea
+    route: Shrink the problem first. About half of shipping energy moves coal, oil and gas, which decline with the fossil economy. Batteries take short routes, and biofuels (including biomethanol) cover the long-haul remainder.
+    loses: Ammonia, hydrogen and e-fuel fleets sized to today's bunker demand; shipboard carbon capture.
+    facts:
+      - {text: "Fossil fuels are about 40% of maritime tonnage but about half of maritime freight energy in his model, because they are long-haul bulk trades.", url: "https://cleantechnica.com/2026/06/16/shipping-freight-energy-fossil-cargo/"}
+    signposts: [Fossil cargo volumes, Dual-fuel orders vs actual low-carbon fuel supplied, IMO carbon pricing]
+    verdicts: [deep-sea-biofuels, ammonia-efuels-shipping, ccs-general-dac]
+  - key: aviation
+    route: Batteries and hybrids work up from small regional aircraft. High-speed rail takes dense city pairs. Biofuels supply long-haul jet fuel, at a cost passengers will see in fares.
+    loses: Hydrogen aircraft, eVTOL air taxis and synthetic kerosene at scale.
+    facts:
+      - {text: "COMAC's 19-seat CE-25A flew crewed for the first time on November 14, 2026; its advertised range is up to 400 km.", url: "https://cleantechnica.com/2026/12/01/chinas-new-electric-airliner-could-serve-the-places-high-speed-rail-misses/"}
+      - {text: "China's high-speed rail network reached about 50,400 km at the end of 2025.", url: "https://cleantechnica.com/2026/09/19/china-electric-aviation-transport-system/"}
+      - {text: "SAF is under 1% of global jet fuel, and surcharges of roughly €6 to €20 per economy ticket are appearing.", url: "https://cleantechnica.com/2025/05/04/saf-takes-off-ticket-prices-follow-the-real-cost-of-greener-air-travel/"}
+    signposts: [Electric and hybrid aircraft certifications, SAF share of jet fuel and its price, eVTOL and hydrogen-aviation funding and failures]
+    verdicts: [regional-electric-aviation, h2-aviation-evtol, deep-sea-biofuels]
+  # ======================= industry =======================
+  - key: steel
+    route: Scrap-fed electric arc furnaces do most of the work as the world's scrap pool grows. Clean primary iron is a large but bounded share.
+    loses: Treating steel as a hydrogen market, and assuming a lasting European green-steel price premium.
+    facts:
+      - {text: "World crude steel output was about 1.88 billion tonnes in 2024, at about 2.18 t CO2e per tonne (Worldsteel).", url: "https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/"}
+    signposts: [EAF share of output, Scrap availability, Green iron import deals, Hydrogen-DRI projects delayed or cancelled]
+    verdicts: [scrap-eaf-steel, h2-energy-carrier]
+  - key: cement
+    route: Use less Portland clinker through better design, substitute materials and lower demand as China's building boom passes. Capture carbon only on the pure CO2 from limestone calcination.
+    loses: The search for one miracle cement.
+    facts:
+      - {text: "China's first build of infrastructure and property is past its peak, which lowers future cement demand.", url: "https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/"}
+    signposts: [Clinker ratio, China cement output, Kiln capture projects at pure-stream sites]
+    verdicts: [ccs-point]
+  - key: chemicals
+    route: Replace grey hydrogen in existing ammonia and refining with green hydrogen where it is already a feedstock. Cut fertilizer need with biology and better application.
+    loses: Ammonia as an energy carrier or imported fuel.
+    facts:
+      - {text: "Nitrogen fertilizer will be cut by a stack of technologies (microbes, retention, root and plant breeding), not one.", url: "https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/"}
+      - {text: "European hydrogen use in his 2050 scenario is 1.887 Mt a year, rising to 5.119 Mt only if cheaper industrial options are blocked.", url: "https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/"}
+    signposts: [Green ammonia replacing grey at existing plants, Ammonia-as-fuel projects, Fertilizer prices vs gas prices]
+    verdicts: [ammonia-efuels-shipping, h2-energy-carrier]
+  - key: aluminum_metals
+    route: Electrify smelting on clean power, recycle more, and judge new mining on all of its products, not just the one in demand.
+    loses: Seabed mining as a battery-metals business.
+    facts:
+      - {text: "China made 45.02 Mt of primary aluminum in 2025 (+2.4%), so its emissions peak depends on cleaner power per tonne, not a production cap.", url: "https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/"}
+      - {text: "The Metals Company's own projection gets only 17% of revenue from copper; nickel, manganese and cobalt carry the rest.", url: "https://cleantechnica.com/2026/12/04/the-battery-boom-does-not-make-seabed-mining-a-good-metals-business/"}
+    signposts: [China aluminum output and power mix, Copper supply gap estimates, Seabed mining permits and financing]
+    verdicts: [seabed-mining]
+  # ======================= buildings =======================
+  - key: buildings
+    route: Heat pumps in homes and industry, and district heating from shallow geothermal and seasonal storage where buildings are dense.
+    loses: Hydrogen for home heating and cooking.
+    facts:
+      - {text: "Industrial heat pumps on moderate-depth aquifers are already cutting fossil heat in Germany and New Zealand.", url: "https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/"}
+    signposts: [Heat-pump sales vs gas boilers, District-heating buildouts, Hydrogen heating trials ending]
+    verdicts: [heat-pumps, h2-heating]
+  # ======================= molecules =======================
+  - key: hydrogen
+    route: Hydrogen is a tonnes market for chemicals, not an energy market. Make the existing feedstock demand green, and stop building for energy demand that isn't there.
+    loses: Hydrogen for transport, heat and power, and pipelines built ahead of customers.
+    facts:
+      - {text: "Resato, with about 35% of Europe's hydrogen fuelling market, was declared bankrupt on October 20; ITM Power bought its technology for about €3 million.", url: "https://cleantechnica.com/2026/11/29/resato-hydrogen-refuelling-stations-closure-risk/"}
+      - {text: "Europe's H2Haul truck trial cost €28.1 million, ran 95 months against 60, and logged about a fifth of its driving target.", url: "https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/"}
+    signposts: [Project cancellations vs final investment decisions, Station closures, Electrolyzer deployment vs targets, Grey-to-green feedstock switches]
+    verdicts: [h2-road, h2-trains, h2-heating, h2-energy-carrier]
+  - key: biofuels
+    route: Waste-biomass fuels (HVO, biodiesel, biomethanol) for aviation and deep-sea shipping only, because sustainable feedstock is limited.
+    loses: Synthetic e-fuels made from hydrogen and captured CO2.
+    facts:
+      - {text: "Aviation competes for the oils and fats used for renewable diesel, leaving other feedstocks for marine alcohol fuels.", url: "https://cleantechnica.com/2026/11/24/rotterdams-methanol-expansion-is-not-an-inland-shipping-fuel-strategy/"}
+    signposts: [HVO and SAF prices, Feedstock supply, E-fuel plant cancellations]
+    verdicts: [deep-sea-biofuels, ammonia-efuels-shipping]
+  - key: carbon_capture
+    route: Capture only from nearly pure CO2 streams next to storage with a real carbon price behind them.
+    loses: Direct air capture, capture on dilute flue gas, and shipboard capture.
+    facts:
+      - {text: "Climeworks' flagship captured about 105 tonnes in total from a plant rated at 40,000 tonnes a year.", url: "https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/"}
+    signposts: [Tonnes actually stored vs rated capacity, Project cancellations, Carbon price levels]
+    verdicts: [ccs-point, ccs-general-dac]
+  # ======================= system =======================
+  - key: oil_gas_coal
+    route: Fossil demand falls from the freight end as well as from cars. China's electric trucks are already breaking the diesel growth in oil forecasts.
+    loses: Forecasts and new infrastructure that assume rising road-fuel demand.
+    facts:
+      - {text: "China's battery heavy trucks rose from about 13% of registrations in 2024 to 28% in 2025 and nearly 38% in January to September 2026.", url: "https://cleantechnica.com/2026/11/17/china-electric-heavy-trucks-diesel-lng-freight-economics/"}
+    signposts: [China diesel and gasoline demand, Coal generation by month, LNG import contracts]
+    verdicts: []
