@@ -11,6 +11,12 @@
 #   week the brief tags news to a sector (references/transition_sectors.yaml) and reports it
 #   against these signposts.
 # - `verdicts` link to ids in engineering_verdicts.yaml.
+# - `dissent` (added 2026-12-13): credible analysts who disagree with the route on a specific
+#   point, chosen for the point, not for being contrarian. Our words, linked, with the source's
+#   date. A source in the Barnard corpus is number-checked like a fact; any other source needs a
+#   `verified:` date for when someone read the page and confirmed the text. Cards without a
+#   dissent have none logged yet, not none existing. Candidates: research_notes/
+#   "Energy transition newsletter benchmarks"/analysis_investor_newsletters.md (Q6).
 
 thesis: >-
   Electrify almost everything with wind, solar, batteries and much more transmission. Use
@@ -27,6 +33,9 @@ sectors:
       - {text: "Africa officially added about 4.5 GW of solar in 2025 but imported about 18.2 GW of modules, plus 12.53 GW more in the first half of 2026.", url: "https://cleantechnica.com/2026/09/02/africa-solar-boom-hidden-official-statistics/"}
     signposts: [Annual solar and wind additions against targets, Module import data against reported installations, Curtailment and negative-price hours]
     verdicts: [wind-solar, smr-new-nuclear]
+    dissent:
+      - {who: "Gerard Reid", text: "Predicted lower global wind and solar installations in 2026 than in 2025, and said installations may already have peaked.", url: "https://cleantechnica.com/2026/01/08/the-coming-energy-shakeout-data-centers-lng-esg-and-what-breaks-in-2026/", dated: 2026-01-08}
+      - {who: "Jesse Jenkins", text: "Argues a grid of only wind and solar would have to be far larger and costlier than one that keeps firm low-carbon plants such as nuclear, geothermal and reservoir hydro.", url: "https://kleinmanenergy.upenn.edu/about/news/a-clean-grid-is-a-diverse-grid/", dated: 2018-02-09, verified: 2026-12-13}
   - key: grid
     route: Build transmission (standard 2 GW HVDC links, reconductoring, dynamic line rating) and treat flexibility claims with care. The bottleneck is planning and permitting, not hardware.
     loses: Counting enrolled customer load as if it were dependable flexibility.
@@ -107,6 +116,8 @@ sectors:
       - {text: "World crude steel output was about 1.88 billion tonnes in 2024, at about 2.18 t CO2e per tonne (Worldsteel).", url: "https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/"}
     signposts: [EAF share of output, Scrap availability, Green iron import deals, Hydrogen-DRI projects delayed or cancelled]
     verdicts: [scrap-eaf-steel, h2-energy-carrier]
+    dissent:
+      - {who: "Chris Goodall", text: "Expects hydrogen reduction and metal oxide electrolysis to undercut the coal blast furnace within a few years on cheap renewable power, and says a carbon price of $100 a tonne would make coal steel entirely uneconomic.", url: "https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis", dated: 2023-01-31, verified: 2026-12-13}
   - key: cement
     route: Use less Portland clinker through better design, substitute materials and lower demand as China's building boom passes. Capture carbon only on the pure CO2 from limestone calcination.
     loses: The search for one miracle cement.
@@ -147,6 +158,8 @@ sectors:
       - {text: "Europe's H2Haul truck trial cost €28.1 million, ran 95 months against 60, and logged about a fifth of its driving target.", url: "https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/"}
     signposts: [Project cancellations vs final investment decisions, Station closures, Electrolyzer deployment vs targets, Grey-to-green feedstock switches]
     verdicts: [h2-road, h2-trains, h2-heating, h2-energy-carrier]
+    dissent:
+      - {who: "Thunder Said Energy (Rob West)", text: "Claims steel made by direct reduction with blue hydrogen could cut CO2 about 75% against blast furnaces and earn 20% returns at $550-600 a tonne. Teaser only; the model is paywalled.", url: "https://thundersaidenergy.com/?p=65203", dated: 2023-05-04, verified: 2026-12-13}
   - key: biofuels
     route: Waste-biomass fuels (HVO, biodiesel, biomethanol) for aviation and deep-sea shipping only, because sustainable feedstock is limited.
     loses: Synthetic e-fuels made from hydrogen and captured CO2.

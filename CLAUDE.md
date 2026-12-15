@@ -37,7 +37,10 @@ in this repo. Install with `pip install -r requirements.txt`.
   the week's items to gitignored `data/raw/feeds/` (raw text stays private), and
   `scripts/2026-12-06_show_teasers.py "<regex>"` reads them. Issues live at
   `reports/issues/<YYYY-Www>/index.html`, written in our own words with links, and are published as
-  private Artifacts.
+  private Artifacts. From issue #2, start from `reports/issues/_template/` (layout v2: ranked top
+  five, number of the week, News/Comment labels, claim status, dissent, dated "Coming up") and gate
+  with `scripts/2026-12-14_check_issue.py --stamp` (must say "layout: all pass"). Layout rules:
+  `docs/style_guide.md` "Issue layout".
 - **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
   style (denominator first, whole-system boundary, real alternative, activity vs performance)
   without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before

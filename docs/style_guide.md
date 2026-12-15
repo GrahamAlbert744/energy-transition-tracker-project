@@ -94,14 +94,50 @@ The ones that matter most for this brief:
 These are signs, not the problem. Swapping a word for a synonym fixes nothing if the
 sentence is still vague. The fix is to say the specific thing.
 
+## Issue layout (v2, from issue #2)
+
+Graham asked on 2026-12-13 for the ten quick wins in
+`reports/Energy transition newsletter benchmarks.md`. Each issue starts as a copy of
+`reports/issues/_template/`, whose comments mark every slot. The issue keeps its long reference
+sections, but now has a top layer that gives the week in about five minutes.
+
+1. **Read time.** `scripts/2026-12-14_check_issue.py --stamp` writes the word count and minutes
+   at 200 words a minute under the date line. Never type it by hand.
+2. **Top five, ranked.** Exactly five items, most important first. Each stands on its own, with
+   its number and a link. Someone who reads only this list should know what happened.
+3. **Number of the week.** One figure, what it is measured against, why it matters, a link.
+4. **Video and podcast claims carry a status.** A claim is a `Lead` until it is checked against
+   its primary source. Then it is `Checked: holds`, `Checked: overstated` (right direction,
+   wrong size or timing) or `Checked: wrong`, with the primary source linked. Video items on the
+   sector cards show `Lead` automatically.
+5. **One item format.** In "Also this week": label, bold outlet name, linked headline, one
+   sentence in our words. Attribute claims ("the company says"). A study is headlined by its
+   finding, not its topic.
+6. **Every section opens with one label.** News (reported facts), Comment (one analyst's or
+   channel's view: Barnard's week, the sector cards, the verdicts, video), Research (a study or
+   dataset), Data (prices, tables), Calendar.
+7. **Strongest dissent.** Sector cards name a credible analyst who disagrees on a specific point,
+   from `dissent:` entries in `references/transition_pathway.yaml`. A card without one has none
+   logged yet.
+8. **Coming up.** Dated rows (YYYY-MM-DD) replace "Next week": earnings for the market table,
+   auctions, policy deadlines, data releases, each with the card or hypothesis it tests.
+9. **How this issue was made.** The footer says what software did and what a person did, and
+   it has to stay true. Every number and every named person or organization in the prose links
+   to a source; the layout check flags prose that has a number and no link.
+10. **Market view stays apart.** Share prices sit in their own Data section. The engineering
+    verdicts rate technologies, not companies' shares. No recommendation wording, even negated.
+
 ## Before publishing an issue
 
 ```powershell
+python scripts/2026-12-12_render_pathway.py --check
 python scripts/2026-12-09_render_verdicts.py --check-links
+python scripts/2026-12-12_render_pathway.py reports/issues/<week>/index.html --start <date> --end <date> --videos
 python scripts/2026-12-09_render_verdicts.py reports/issues/<week>/index.html --start <date> --end <date>
+python scripts/2026-12-14_check_issue.py reports/issues/<week>/index.html --stamp
 python scripts/2026-12-09_check_ai_patterns.py reports/issues/<week>/index.html
 ```
 
-The checker must say "limits: all pass". Then read each phrase hit by hand: keep it only if
+The layout check must say "layout: all pass" and the AI checker "limits: all pass". Then read each phrase hit by hand: keep it only if
 the sentence is specific (a "rather than" that names two concrete options is fine). Finally
 read the issue aloud once. Anything that sounds like a press release gets rewritten.

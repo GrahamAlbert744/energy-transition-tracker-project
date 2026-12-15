@@ -1,14 +1,18 @@
 # scripts/
 
-As of 2026-12-09. Runnable entry points and saved one-off scripts.
+As of 2026-12-14. Runnable entry points and saved one-off scripts.
 
 **ccds role:** none (project addition; see standards/claude-context-layers.md §4).
 
 **Contents:**
-- `2026-12-06_check_feeds.py`
-- `2026-12-06_pull_week_items.py`
-- `2026-12-06_show_teasers.py`
-- `2026-12-09_check_ai_patterns.py`
-- `2026-12-09_index_barnard_corpus.py`
-- `2026-12-09_read_barnard.py`
-- `2026-12-09_render_verdicts.py`
+- Feeds: `2026-12-06_check_feeds.py` (test feeds), `2026-12-06_pull_week_items.py` (pull a week),
+  `2026-12-06_show_teasers.py` (read pulled items)
+- Barnard corpus: `2026-12-09_index_barnard_corpus.py`, `2026-12-09_read_barnard.py`,
+  `2026-12-12_map_barnard_coverage.py` (sector tags, `docs/barnard_coverage.md`),
+  `2026-12-12_fix_barnard_author_field.py` (one-off fix)
+- Issue sections: `2026-12-09_render_verdicts.py` (verdicts table),
+  `2026-12-12_render_pathway.py` (sector cards, with dissent; `--check`)
+- Issue gates: `2026-12-09_check_ai_patterns.py` (AI writing patterns),
+  `2026-12-14_check_issue.py` (read-time stamp and layout v2 check)
+- Video: `2026-12-12_resolve_youtube_channels.py`, `2026-12-12_fetch_youtube_feeds.py`,
+  `2026-12-12_fetch_transcripts.py`

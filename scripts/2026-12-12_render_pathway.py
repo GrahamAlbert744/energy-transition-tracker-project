@@ -79,7 +79,21 @@ def check(path: dict, secs: dict, verdicts: dict) -> int:
             missing = [x for x in numbers(f["text"]) if x.replace(",", "") not in flat]
             if missing:
                 print(f"  NUMBERS NOT FOUND {s['key']}: {missing}\n     {f['text']}\n     {f['url']}"); bad += 1
-    print(f"{n} facts checked, {bad} problems")
+        for d in s.get("dissent", []):
+            n += 1
+            if not all(d.get(k) for k in ("who", "text", "url", "dated")):
+                print(f"  DISSENT MISSING who/text/url/dated {s['key']}: {d}"); bad += 1
+                continue
+            body = bodies.get(d["url"].rstrip("/"))
+            if body is None:
+                if not d.get("verified"):  # outside the corpus: a person must have read the page
+                    print(f"  DISSENT NOT VERIFIED {s['key']}: {d['url']}"); bad += 1
+                continue
+            flat = body.replace(",", "")
+            missing = [x for x in numbers(d["text"]) if x.replace(",", "") not in flat]
+            if missing:
+                print(f"  DISSENT NUMBERS NOT FOUND {s['key']}: {missing}\n     {d['text']}"); bad += 1
+    print(f"{n} facts and dissents checked, {bad} problems")
     return bad
 
 
@@ -116,14 +130,20 @@ def render(path: dict, groups: dict, secs: dict, verdicts: dict, items: dict) ->
             chips = " ".join(f'<span class="vd {verdicts[v]["verdict"]}" title="{VLABEL[verdicts[v]["verdict"]]}">'
                              f'{e(verdicts[v]["solution"])}</span>' for v in s.get("verdicts", []))
             wk = items.get(k, [])[:3]
-            wk_html = ("; ".join(f'<a href="{e(d["link"])}">{e(html.unescape(d["title"]))}</a> ({e(d["source"])})' for d in wk)
+            # A video claim is a lead until checked against its primary source (style guide).
+            lead = ' <span class="st lead">Lead</span>'
+            wk_html = ("; ".join(f'<a href="{e(d["link"])}">{e(html.unescape(d["title"]))}</a> ({e(d["source"])})'
+                                 + (lead if d.get("kind") == "video" else "") for d in wk)
                        if wk else "Nothing tagged in this week's feeds.")
+            dis = "".join(f'<li><b>{e(d["who"])}</b> ({str(d["dated"])[:4]}): {e(d["text"])} '
+                          f'<a href="{e(d["url"])}">Source</a></li>' for d in s.get("dissent", []))
             more = f' <span class="pn">+{len(items[k]) - 3} more</span>' if len(items.get(k, [])) > 3 else ""
             cards.append(
                 f'<div class="pcard" id="p-{k}">\n<h4>{e(sec["label"])}</h4>\n'
                 f'<dl>\n<dt>Wins</dt><dd>{e(s["route"])}</dd>\n<dt>Doesn\'t pencil out</dt><dd>{e(s["loses"])}</dd>\n'
                 f'<dt>The numbers</dt><dd><ul class="facts">{facts}</ul></dd>\n'
                 + (f'<dt>His verdicts</dt><dd class="chips">{chips}</dd>\n' if chips else "")
+                + (f'<dt>Strongest dissent</dt><dd><ul class="facts dis">{dis}</ul></dd>\n' if dis else "")
                 + f'<dt>This week</dt><dd class="wk">{wk_html}{more}</dd>\n'
                 f'<dt>Watch</dt><dd class="watch">{e("; ".join(s["signposts"]))}.</dd>\n</dl>\n</div>'
             )
