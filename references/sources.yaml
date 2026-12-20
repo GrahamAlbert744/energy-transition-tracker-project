@@ -31,6 +31,21 @@ authors:            # watchlist: anything by these people is priority 1, whateve
     wp_author_id: 45        # corrected 2026-12-12 (Graham OS state file 45 holds his titles)
     why: Monthly EV sales reports by country and model (the closest thing to EV sales data)
 
+digest:             # Graham, 2026-12-19: the "Your sources" tab, one tab per entry in this order.
+                    # match: author (feed author field), source (feed source, other authors only),
+                    # or channel (video_channels name). Read by scripts/2026-12-19_render_source_digest.py.
+  - {tab: Michael Barnard, match: author, value: Michael Barnard}
+  - {tab: Jose Pontes, match: author, value: Jose Pontes}
+  - {tab: CleanTechnica, match: source, value: CleanTechnica}
+  - {tab: Electrek, match: source, value: Electrek}
+  - {tab: CnEVPost, match: source, value: CnEVPost}
+  - {tab: CarNewsChina, match: source, value: CarNewsChina}
+  - {tab: The Electric Viking, match: channel, value: The Electric Viking}
+  - {tab: Just Have a Think, match: channel, value: Just Have a Think}
+  - {tab: Undecided, match: channel, value: Undecided with Matt Ferrell}
+  - {tab: Engineering with Rosie, match: channel, value: Engineering with Rosie}
+  - {tab: Energi Media, match: channel, value: Energi Media}
+
 video_channels:     # added 2026-12-12 at Graham's request; ids resolved and RSS-tested by
                     # scripts/2026-12-12_resolve_youtube_channels.py. Feed: youtube.com/feeds/videos.xml?channel_id=<id>
                     # weight: how much a claim from the channel counts before it is checked against

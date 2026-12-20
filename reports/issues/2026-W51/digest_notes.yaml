@@ -1,0 +1,173 @@
+# Summaries for the "Your sources" digest, 12-19 Dec 2026. Written 2026-12-19 in our own words
+# from the pulled titles, teasers and (for videos) transcripts. Rendered by
+# scripts/2026-12-19_render_source_digest.py; every pick must link to an item in the window.
+# Video claims are leads until checked against their primary source.
+window: {start: 2026-12-12, end: 2026-12-19}
+overview: >-
+  China's numbers carried the week. EV battery installations there passed 100 GWh in a month for
+  the first time, and plug-in cars took about three quarters of retail sales in early December.
+  The US news was mostly about restriction: Congress passed a 15-year ban on Chinese cars, and the
+  Energy Department kept ordering coal units to run. The deployment stories came from fleets,
+  ports and one large offshore wind farm. Barnard spent the week on the gap between a headline
+  number and what actually gets delivered.
+
+tabs:
+  Michael Barnard:
+    line: Eight pieces testing headline numbers against delivered results, from orbital solar to barge fuel.
+    summary: >-
+      Eight articles, most built on the same test: put the announced number next to the one that
+      matters. Japan is preparing a satellite experiment that may deliver milliwatts to the ground,
+      in a year when it curtailed 2.5 TWh of solar from panels already installed. Google's 1 GW of
+      data-centre demand response comes with a condition that the computing runs first, and
+      California's 300 MW of enrolled customer load turned out to be much less usable flexibility.
+      On transport, Dutch renewable diesel reached about EUR 1.40 a litre against EUR 0.50 for
+      marine diesel, which is his case for battery barges. Norway has stopped paying for hydrogen
+      truck stations after none of seven got built, yet still backs hydrogen ships. China is
+      ordering electric cargo ships in batches. Eavor cut its drilling time and cost by about 70%
+      and still needs more money, and a seabed-mining lease near American Samoa drew one bidder at
+      the $3 million minimum.
+    picks:
+      - link: https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/
+        why: The cleanest worked example of his inland-shipping argument, with fuel prices you can check.
+      - link: https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/
+        why: A government's own funding record on hydrogen trucks; feeds the hydrogen verdict and the trucks card.
+      - link: https://cleantechnica.com/2026/12/19/japan-wants-to-beam-solar-power-from-orbit-its-already-curtailing-2-5-twh-on-earth/
+        why: Denominator-first writing at its shortest; curtailment is the grid-storage story inside it.
+
+  Jose Pontes:
+    line: No post this week. His monthly sales reports arrive in the first days of each month.
+    summary: >-
+      Nothing in this window. His reports follow the monthly sales data, so the next batch (global,
+      European and Chinese November numbers) should land in early January. The latest is linked
+      below: plug-ins at 32% of global new-car sales in November.
+    picks: []
+
+  CleanTechnica:
+    line: US coal-plant orders and pollution rollbacks, autonomy columns, a big geothermal loan.
+    summary: >-
+      Thirty-nine posts from writers other than Barnard and Pontes. About a third are statements
+      from the Sierra Club and industry groups, mostly about the Energy Department forcing coal
+      units to keep running and the EPA loosening coal and heavy-truck rules. They are useful as a
+      record of what happened, thin as analysis. The reported pieces worth keeping: a $4.3 billion
+      federal loan to expand Fervo's Cape Station geothermal plant in Utah; a European study in
+      which more than 80% of ports and airports named grid capacity as the main barrier to
+      electrifying; and Waymo's figures from 339 million driverless miles. The rest is Tesla and
+      Rivian autonomy commentary.
+    picks:
+      - link: https://cleantechnica.com/2026/12/16/key-barriers-to-the-electrification-of-european-ports-airports/
+        why: Grid connection, not the vehicles, is the constraint; this is the ports half of the inland-shipping card.
+      - link: https://cleantechnica.com/2026/12/17/fervo-geothermal-energy-trump-policy-coal-fail/
+        why: The largest single financing of the week, for a technology Barnard rates as a niche case.
+
+  Electrek:
+    line: Car launches and price moves, the Chinese-car ban, Sunrise Wind online, fleets at scale.
+    summary: >-
+      Seventy-eight posts, about six of them shopping deals. The car news is prices: Rivian cut the
+      R2 by $6,000 and added range, Nissan dropped the $30,000 Leaf in the US, and BYD took back the
+      Nurburgring production-EV record at 6:50. Electrek covered Congress passing the 15-year ban on
+      Chinese cars as a cost to US buyers. Sunrise Wind, New York's largest offshore wind farm, is
+      now sending power to Long Island. The freight stories carry the most evidence: Bimbo runs more
+      than 4,500 electric delivery trucks and says the vehicles were the easy part; one Windrose
+      electric semi covered 206,760 miles this year; the San Pedro Bay ports put $31 million into
+      electric trucks. Tesla's robotaxi had a bad week, with a service suspension in Round Rock after
+      a crash.
+    picks:
+      - link: https://electrek.co/2026/12/16/4500-evs-later-bakery-giant-bimbo-has-learned-that-the-truck-is-easy-part/
+        why: Operating results from a large fleet, the kind of performance evidence the trucks card needs.
+      - link: https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/
+        why: A project the federal government tried to stop is now generating.
+      - link: https://electrek.co/2026/12/12/this-windrose-electric-semi-drove-206760-miles-and-thats-just-this-year/
+        why: Utilization is the number that settles truck economics, and this one is high.
+
+  CnEVPost:
+    line: China's market data, a record battery month, CATL news, and a lot of Nio Day.
+    summary: >-
+      Fifty posts, the best data source of the week. From 1 to 13 December plug-ins took 73.4% of
+      China's retail car sales and 81.9% of wholesale, with retail volume up 1% on a year earlier.
+      The CPCA expects December's retail share to ease to 68.1% from 72.6% in November as dealers push
+      fuel cars at year end. November EV battery installations reached 123.3 GWh, up 31.8%, with CATL
+      at 42.74% of the market and BYD at 18.65%. CATL also won a 1.64 GWh storage order for Mexico and
+      sued the Pentagon over its military-company label. About a dozen posts cover Nio's ET5T launch.
+    picks:
+      - link: https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/
+        why: The denominator for every battery claim this month; also feeds the Storage watch.
+      - link: https://cnevpost.com/2026/12/16/china-nev-retail-dec-1-13-2026/
+        why: The weekly share number, for the number-of-the-week slot.
+      - link: https://cnevpost.com/2026/12/18/cpca-forecasts-china-dec-nev-retail-1-24-million/
+        why: The forecast that the share dips in December, so a lower figure next month is expected.
+
+  CarNewsChina:
+    line: A brake-pedal recall, Geely's Volvo plant deal, semi-solid-state batteries in a GWM SUV.
+    summary: >-
+      Ten posts, overlapping with CnEVPost. Regulators found a design flaw in the brake pedal of the
+      Huawei-backed Maextro V800, and 25,321 cars are being recalled. Geely is taking 75% of Volvo's
+      plant in Ghent, Belgium, which the headline presents as a way around EU duties on China-built
+      EVs. GWM's Wey V9X and V8X launched with semi-solid-state batteries. Mazda's China-built EV
+      exports reached 70,000.
+    picks:
+      - link: https://carnewschina.com/2026/12/18/geely-takes-75-of-volvos-belgian-plant-to-get-around-europes-china-ev-duties/
+        why: Tariffs moving production, not stopping it; relevant to the cars card and the market view.
+
+  The Electric Viking:
+    line: Fast commentary on EV sales and batteries; several claims worth checking before use.
+    summary: >-
+      Twenty-two videos, mostly short news commentary. The claims worth checking: that CATL has begun
+      batch production of sodium-ion batteries for grid storage, rated at 15,000 cycles and more than
+      20 years, with the first units at a customer in Hebei; that battery EVs outsold petrol cars
+      across Europe over a full year; and that 70% of new cars sold in China now have a plug. A useful
+      history video traces Toyota's solid-state promise from 2014, when it said all its EVs would use
+      them by 2018, to a 2030 target today. Treat each as a lead until the primary data confirms it.
+    picks:
+      - link: https://www.youtube.com/watch?v=ic8S_BZi1vY
+        why: Lead for the Storage watch's sodium-ion card. Check CATL's own release for the cycle rating and customer.
+      - link: https://www.youtube.com/watch?v=wDpL_JCjq7o
+        why: A dated record of how long the solid-state timeline has slipped; good context for any new claim.
+
+  Just Have a Think:
+    line: Why vehicle-to-grid hasn't taken off, and why vehicle-to-home may come first.
+    summary: >-
+      One video. It walks through the technical and commercial reasons bidirectional charging has
+      stalled, then argues that vehicle-to-home gives owners a benefit they can see today, and that
+      the two markets may converge as chargers get cheaper and standards settle. The host wants
+      households, not utilities, deciding how the batteries get used.
+    picks:
+      - link: https://www.youtube.com/watch?v=YBBmfWJwnwo
+        why: A fair summary of the V2G problem; pairs with Barnard's piece on what demand response really delivers.
+
+  Undecided:
+    line: Revisits his 2022 case for California canal-top solar now the cost data is in.
+    summary: >-
+      Two videos. The main one returns to canal-top solar, which he backed in 2022. California's
+      Project Nexus shows it costs about twice as much as a conventional solar farm, and it has yet
+      to prove how much water it saves, how much power each design generates over time, and whether
+      it really cuts algae and maintenance. He still thinks it is worth building where water is
+      scarce and land is expensive. A short clip covers why fuel savings from cargo sails are hard to
+      measure.
+    picks:
+      - link: https://www.youtube.com/watch?v=V4dPmWy1bUc
+        why: An explainer correcting its own earlier call against new data; the real alternative is ground-mounted solar.
+
+  Engineering with Rosie:
+    line: Mostly Shorts on wind turbines and Australia's first big battery, plus a house heat test.
+    summary: >-
+      Four videos, three of them Shorts: why the Betz limit doesn't apply to vertical-axis turbines
+      (a clip from 2021), why SeaTwirl's floating turbine has two blades, and how a 2017 bet on social
+      media became the big battery in South Australia. The full video runs a blower-door test on her
+      1950s Canberra house to measure how leaky it is.
+    picks:
+      - link: https://www.youtube.com/watch?v=0sGI4As-Soo
+        why: A measured test of an old house's air leakage, for the buildings card.
+
+  Energi Media:
+    line: Alberta politics and pipelines, plus interviews on China's electric trucks and Canada's power.
+    summary: >-
+      Seventeen videos, most on Canadian politics: Alberta voters rejecting separation, Premier Smith's
+      year, union leader Gil McGowan's attack on Bill C-39, and why Ottawa and Alberta both want a new
+      oil pipeline. Three interviews matter for the brief. Anders Hove of the Oxford Institute for
+      Energy Studies explains why China's heavy trucks are electrifying faster than expected, starting
+      with fixed routes such as mines and ports. Ian Bruce of New Economy Canada makes the economic case
+      for doubling Canada's electricity supply. S&P Global's Kevin Birn discusses the oil price new oil
+      sands projects would need.
+    picks:
+      - link: https://www.youtube.com/watch?v=7rITbTxGBgA
+        why: An Oxford researcher on China's electric heavy trucks; a stronger source than the channel's usual commentary.

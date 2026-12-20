@@ -48,6 +48,12 @@ in this repo. Install with `pip install -r requirements.txt`.
   (New Atlas, SciTechDaily and Interesting Engineering were added for this) into gitignored
   `data/interim/storage_tracker.csv` and renders each issue's Storage watch. Use `--list` to tune
   patterns by eye. A lab result is never written up as a product.
+- **Your sources digest (Graham, 2026-12-19):** a weekly review page, separate from the issue, with
+  one tab per favorite author, outlet or channel (list and order in `sources.yaml` `digest`).
+  Write each tab's summary and picks in `reports/issues/<week>/digest_notes.yaml` (`--skeleton`
+  prints an outline, `--list "<tab>"` the items), then render `sources.html` with
+  `scripts/2026-12-19_render_source_digest.py` and run the AI-pattern check on it. Kept as the
+  private Artifact https://claude.ai/artifact/VZwnYMvt46SshtTzLFNJed (republish weekly).
 - **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
   style (denominator first, whole-system boundary, real alternative, activity vs performance)
   without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before

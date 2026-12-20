@@ -139,6 +139,16 @@ Each issue lists the week's storage news by technology, with a development stage
 - Sort the "unclassified" items by hand, and add a pattern to `references/storage_tracker.yaml`
   when the same kind of miss repeats.
 
+## Your sources digest (from 2026-12-19)
+
+A review page for Graham, not part of the issue. Each tab gets a summary of what that writer or
+channel covered, and one to three picks with a line on why each matters to the brief:
+- Lead with the source's own numbers, attributed ("CnEVPost reports..."), and say when a tab is
+  mostly press releases, shopping posts or one launch event.
+- Video claims are leads: name what to check and where ("check CATL's own release").
+- Tie a pick to the card or section it feeds (trucks card, Storage watch, number of the week).
+- The same voice rules and AI-pattern check apply as for the issue.
+
 ## Before publishing an issue
 
 ```powershell

@@ -1,6 +1,6 @@
 # reports/
 
-As of 2026-12-14. Generated outputs: tables, figures, written research notes, dashboards.
+As of 2026-12-19. Generated outputs: tables, figures, written research notes, dashboards.
 
 **ccds role:** reports/ (generated analysis).
 
@@ -8,6 +8,8 @@ As of 2026-12-14. Generated outputs: tables, figures, written research notes, da
 - `feed_check/`
 - `figures/`
 - `issues/`: one folder per weekly issue (`YYYY-Www/index.html`), plus `_template/`, the layout
-  v2 starting point for each new issue (its sector cards and verdicts are re-rendered every week)
+  v2 starting point for each new issue (its sector cards and verdicts are re-rendered every week).
+  A week's folder can also hold `sources.html`, the "Your sources" digest for Graham's review
+  (one tab per favorite author or channel), rendered from that folder's `digest_notes.yaml`
 - `Energy transition newsletter benchmarks.md`: competitor review of newsletters and dashboards
   (2026-12-13); its notes are in `../research_notes/Energy transition newsletter benchmarks/`
