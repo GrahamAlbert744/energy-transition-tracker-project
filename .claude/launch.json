@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "reports"],
       "port": 8765
+    },
+    {
+      "name": "dashboard-reports",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "../energy-transition-dashboard/reports"],
+      "port": 8766
     }
   ]
 }

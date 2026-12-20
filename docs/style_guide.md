@@ -139,6 +139,16 @@ Each issue lists the week's storage news by technology, with a development stage
 - Sort the "unclassified" items by hand, and add a pattern to `references/storage_tracker.yaml`
   when the same kind of miss repeats.
 
+## Dashboard Newsletter tab (from 2026-12-20)
+
+A written week in the dashboard's second tab, from `reports/issues/<week>/newsletter.yaml`:
+- Cite in the sentence: `([Outlet](url))` right after the claim it supports, never in a list at the end.
+  Name the outlet, not "this article".
+- When two outlets give different numbers, give both and say why they differ, with a primary source
+  if one exists (the Fervo loan: $4.3B, or $4.8B with capitalized interest).
+- Every company entry carries a stage: lab, simulation, pilot, funded, on sale, MoU, video claim.
+- Video claims stay leads. Same voice rules and AI check as the issue.
+
 ## Your sources digest (from 2026-12-19)
 
 A review page for Graham, not part of the issue. Each tab gets a summary of what that writer or

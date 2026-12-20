@@ -1,0 +1,278 @@
+# Newsletter tab for the Energy Transition Dashboard, week of 13 to 20 December 2026.
+# Written in our own words from the week's pulled feeds and videos; every claim links to its source.
+# Links are [text](url). Check with: python scripts/2026-12-20_check_newsletter.py reports/issues/2026-W51
+# The dashboard renders this file (energy-transition-dashboard/scripts/2026-12-06_build_dashboard.py).
+window:
+  start: 2026-12-13
+  end: 2026-12-20
+title: The week in the transition, 13 to 20 December 2026
+dek: >-
+  Summaries of the week from your authors and the clean-tech press, with a link on every claim.
+  Video claims are marked as leads until checked against a primary source.
+
+# Links outside the week's feeds, each with the reason it is used.
+outside_links:
+  - url: https://www.energy.gov/node/4861938
+    why: The Energy Department's own release on the Fervo loan, to settle the $4.3B vs $4.8B figure.
+  - url: https://axios.com/pro/climate-deals/2026/12/16/fervo-geothermal-doe-loan-cape-station
+    why: Explains the gap between the two Fervo figures (capitalized interest).
+  - url: https://cleantechnica.com/2026/12/05/top-selling-electric-vehicles-in-the-world-32-ev-share-in-november/
+    why: José Pontes's latest report, from before the window, because he posted nothing this week.
+
+lede: >-
+  Three UK and Taiwanese offshore wind farms sent first or full power to the grid this week, while
+  China's plug-in share of retail car sales reached 73.4% for the first half of December
+  ([CnEVPost](https://cnevpost.com/2026/12/16/china-nev-retail-dec-1-13-2026/)). In the US, the
+  week's biggest clean-power number was a federal loan of $4.3 billion for Fervo's enhanced
+  geothermal plant in Utah ([Energy Department](https://www.energy.gov/node/4861938)), and the
+  biggest fossil number was the $43 million that Washington ratepayers have paid to keep a coal
+  plant open that does not run
+  ([Electrek](https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/)).
+
+sections:
+  - id: authors
+    heading: From your authors
+    paragraphs:
+      - >-
+        **Michael Barnard** wrote seven pieces, and most of them test a headline against what gets
+        delivered. Japan is preparing a satellite test that may beam milliwatts of solar power to the
+        ground, while it curtailed 2.5 TWh of solar from panels already on the ground in the first
+        eleven months of 2026, power that grids and storage on Earth could have used
+        ([CleanTechnica](https://cleantechnica.com/2026/12/19/japan-wants-to-beam-solar-power-from-orbit-its-already-curtailing-2-5-twh-on-earth/)).
+        Google's 1 GW of data-centre demand response with five US utilities lets some machine-learning
+        jobs wait or move when the grid is strained, but the computing still has first call on the
+        power, so the flexibility is smaller than the headline
+        ([CleanTechnica](https://cleantechnica.com/2026/12/18/googles-data-centres-have-1-gw-of-demand-response-deals-the-computing-still-comes-first/)).
+      - >-
+        On shipping, Dutch barge operators started 2026 paying about €1.40 a litre for renewable
+        diesel, double the year before, against about €0.50 for marine diesel. Barnard's point is
+        that biofuel alone does not carry inland shipping, and batteries have to do most of the work
+        ([CleanTechnica](https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/)).
+        China orders electric cargo ships in batches, backed by freight contracts that make
+        standard hulls and shared battery packs pay; Europe has the rivers but not the contracts
+        ([CleanTechnica](https://cleantechnica.com/2026/12/15/china-electric-cargo-ships-europe-freight-contracts/)).
+      - >-
+        Norway offered more than €10 million for four hydrogen truck stations between Oslo and
+        Trondheim; the winner turned the money down, after six earlier state-backed station projects
+        never got built, and Norway has stopped funding truck stations while it still backs hydrogen
+        ships ([CleanTechnica](https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/)).
+        Eavor cut the time and cost of its last pair of drilled laterals in Germany by about 70%, and
+        the project still needs more money
+        ([CleanTechnica](https://cleantechnica.com/2026/12/14/eavor-is-drilling-faster-its-geothermal-project-still-needs-more-money/)).
+        The only bidder in the seabed-mining auction off American Samoa offered the $3 million
+        minimum on each of two blocks covering 31.5 million acres, and the territory gets no share
+        of the revenue
+        ([CleanTechnica](https://cleantechnica.com/2026/12/13/american-samoa-seabed-auction-revenue-share/)).
+      - >-
+        **José Pontes** posted nothing this week. His last world report, on 5 December, put the
+        plug-in share of global car sales at 32%
+        ([CleanTechnica](https://cleantechnica.com/2026/12/05/top-selling-electric-vehicles-in-the-world-32-ev-share-in-november/)).
+      - >-
+        **On video** (leads until checked): Just Have a Think asks why vehicle-to-grid has been slow
+        to take off ([video](https://www.youtube.com/watch?v=YBBmfWJwnwo)). Undecided looks at why
+        solar panels over canals cost about twice as much to build
+        ([video](https://www.youtube.com/watch?v=V4dPmWy1bUc)) and at a $2.5 million bet on cargo
+        ships ([video](https://www.youtube.com/watch?v=ElAXNL5nUGI)). Engineering with Rosie covers
+        the story of Australia's first big battery
+        ([video](https://www.youtube.com/watch?v=yxtqAtytYLQ)), whether a 1950s house can ever be
+        warm ([video](https://www.youtube.com/watch?v=0sGI4As-Soo)) and two-bladed wind turbines
+        ([video](https://www.youtube.com/watch?v=gp2Rc03L2ms)). The Electric Viking says CATL's
+        sodium-ion battery is now in production
+        ([video](https://www.youtube.com/watch?v=ic8S_BZi1vY)) and that EVs outsold petrol cars in
+        Europe ([video](https://www.youtube.com/watch?v=1glHyqNENAM)).
+
+  - id: energy
+    heading: Energy and power
+    paragraphs:
+      - >-
+        **Offshore wind.** Hornsea 3, which Ørsted and Apollo-managed funds own, sent its first power
+        to the UK grid ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/17/hornsea-3-feeds-first-electricity-into-uk-grid)),
+        two days after East Anglia Three did the same
+        ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid)).
+        Taiwan's 920 MW Greater Changhua 2b and 4 entered commercial operation
+        ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/18/920-mw-taiwanese-offshore-wind-project-enters-commercial-operation)),
+        and New York's Sunrise Wind is now supplying Long Island after the administration tried to stop it
+        ([Electrek](https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/)).
+        States led by New York and California sued over the federal deals to buy back RWE's
+        offshore leases ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/15/nine-states-sue-trump-administration-over-rwe-offshore-wind-lease-buyouts)),
+        and Vestas traced a blade failure at Hollandse Kust West to damage during finishing
+        ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/16/vestas-traces-hollandse-kust-west-blade-failure-to-handling-damage)).
+      - >-
+        **Solar.** SolarPower Europe expects the EU to add a record 69.2 GW of solar in 2026 and still
+        miss its 2030 target by 5%
+        ([PV Tech](https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/)).
+        Worldwide, Rystad Energy forecasts 467 GW of new solar in 2027, 4% more than 2026, a year in
+        which installations shrank
+        ([PV Tech](https://www.pv-tech.org/rystad-energy-forecasts-return-growth-pv-2027-end-of-duck-curve/)).
+        In the US, First Solar is raising panel prices even though the new import price floors do not
+        apply to its thin-film modules
+        ([Canary Media](https://www.canarymedia.com/articles/solar/new-tariffs-first-solar-prices)),
+        and the Farm Bill on its way to the President restores the grant program that helps farmers
+        install solar ([Canary Media](https://www.canarymedia.com/articles/food-and-farms/farm-bill-restores-rural-energy-for-america-program)).
+      - >-
+        **Storage.** CATL will supply 1.64 GWh of batteries to La Alegría, Mexico's first
+        gigawatt-hour-scale solar-plus-storage project
+        ([CnEVPost](https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/)). Recurrent
+        Energy switched on a 150 MW solar farm and a 600 MWh battery in Arizona
+        ([PV Tech](https://www.pv-tech.org/recurrent-energy-begins-commercial-operations-arizona-solar-bess-projects/)),
+        and India's SECI asked for bids on 1,200 MW of solar paired with 4,800 MWh of storage in
+        Ladakh, four hours of storage per megawatt
+        ([PV Tech](https://www.pv-tech.org/seci-invites-bids-1-2gw-4-8gwh-solar-plus-bess-ladakh/)).
+      - >-
+        **Geothermal.** The Energy Department made a conditional loan commitment of $4.3 billion to
+        Fervo for Cape Station in Utah ([Energy Department](https://www.energy.gov/node/4861938)).
+        Canary Media reports $4.8 billion
+        ([Canary Media](https://www.canarymedia.com/articles/geothermal/fervo-loan-doe-energy-dominance-financing-enhanced-geothermal-utah)),
+        a figure that adds up to $500 million of interest that would be rolled into the loan
+        ([Axios](https://axios.com/pro/climate-deals/2026/12/16/fervo-geothermal-doe-loan-cape-station)).
+        The money is not lent until Fervo meets the loan's conditions.
+      - >-
+        **Fossil and nuclear.** The Energy Department issued a fifth emergency order keeping Washington's
+        Centralia coal plant open, at a cost to ratepayers of at least $43 million so far
+        ([Electrek](https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/)),
+        and renewed the orders for two Indiana coal plants for a fifth time, according to a Sierra Club
+        release ([CleanTechnica](https://cleantechnica.com/2026/12/18/a-year-since-first-illegal-order-the-trump-administration-renews-coal-extension-in-indiana-for-a-fifth-time/)).
+        Data-centre developers are building gas plants off the grid to skip the connection queue
+        ([Canary Media](https://www.canarymedia.com/articles/data-centers/off-grid-gas-plants-map-us)),
+        and construction began in Decatur, Illinois, on the first US gas plant designed to capture
+        its CO2, against local opposition
+        ([Canary Media](https://www.canarymedia.com/articles/carbon-capture/nations-first-carbon-capture-plant-backlash)).
+        China began loading fuel into Sanmen 3, a 1.25 GW reactor based on the AP1000 design
+        ([Interesting Engineering](https://interestingengineering.com/energy/china-loads-fuel-1-25-gw-reactor)),
+        and Carbon Brief found that a fall in coal-to-chemicals output helped cut China's CO2 in the
+        third quarter
+        ([Carbon Brief](https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2)).
+
+  - id: transition
+    heading: The transition across sectors
+    paragraphs:
+      - >-
+        **Cars.** In China, plug-in cars took 73.4% of retail sales and 81.9% of wholesale in the first
+        13 days of December ([CnEVPost](https://cnevpost.com/2026/12/16/china-nev-retail-dec-1-13-2026/)),
+        though the CPCA expects the retail share to ease from 72.6% in November to 68.1% in December
+        as dealers push fuel cars at year end
+        ([CnEVPost](https://cnevpost.com/2026/12/18/cpca-forecasts-china-dec-nev-retail-1-24-million/)).
+        EV battery installations in China reached 123.3 GWh in November, up 31.8% on a year earlier
+        ([CnEVPost](https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/)).
+        The US Senate passed a bill banning Chinese cars for at least 15 years
+        ([CnEVPost](https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/)), and Geely is
+        taking 75% of Volvo's plant in Ghent so it can build cars inside the EU's tariff wall
+        ([CarNewsChina](https://carnewschina.com/2026/12/18/geely-takes-75-of-volvos-belgian-plant-to-get-around-europes-china-ev-duties/)).
+        A US study expects EVs to cost up to $2,900 less to buy than comparable gas cars within a
+        decade, before fuel savings
+        ([Electrek](https://electrek.co/2026/12/18/evs-could-cost-2900-less-than-gas-cars-without-tax-credits/)),
+        but this week Nissan dropped its $29,990 LEAF and the cheapest version now costs $35,190
+        ([Electrek](https://electrek.co/2026/12/17/nissan-leaf-2027-us-price-30000-model-killed/)).
+      - >-
+        **Trucks and ports.** Bimbo runs more than 4,500 electric delivery trucks on three continents
+        and says putting the trucks on the road was the easy part of the job
+        ([Electrek](https://electrek.co/2026/12/16/4500-evs-later-bakery-giant-bimbo-has-learned-that-the-truck-is-easy-part/)).
+        The San Pedro Bay ports are offering up to $100,000 per electric truck from a $31 million fund
+        ([Electrek](https://electrek.co/2026/12/14/san-pedro-bay-ports-pony-up-31-million-to-put-more-electric-trucks-to-work/)),
+        and Australia's ARENA granted AU$26 million for ten battery-swap stations for heavy trucks
+        along the 1,000 km run from Melbourne to Newcastle
+        ([CleanTechnica](https://cleantechnica.com/2026/12/19/arena-funds-janus-battery-swapping-freight-corridor/)).
+        In a Transport & Environment survey, more than 80% of European ports and airports named the
+        grid connection as the biggest barrier to electrifying
+        ([CleanTechnica](https://cleantechnica.com/2026/12/16/key-barriers-to-the-electrification-of-european-ports-airports/)).
+      - >-
+        **Aviation.** China is joining Corsia, the UN scheme that asks airlines to offset growth in
+        international emissions ([Carbon Brief](https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions)),
+        and a filing shows CATL owns 30.40% of the electric air-taxi maker AutoFlight
+        ([CnEVPost](https://cnevpost.com/2026/12/17/catl-stake-in-autoflight/)).
+      - >-
+        **Buildings and the grid.** Mitsubishi Electric mini-split owners can earn up to $100 for
+        joining a virtual power plant ([Electrek](https://electrek.co/2026/12/17/mitsubishi-heat-pump-owners-can-now-get-paid-to-help-the-grid/)),
+        nine Connecticut communities now have EV chargers on their lampposts
+        ([Electrek](https://electrek.co/2026/12/18/connecticut-just-turned-its-lampposts-into-ev-chargers/)),
+        and BYD signed with Be.EV to install chargers of up to 1,500 kW per connector in the UK
+        ([CnEVPost](https://cnevpost.com/2026/12/15/byd-brings-1500-kw-flash-chargers-to-uk/)).
+      - >-
+        **Robotaxis.** Waymo's safety data now covers 339 million driverless miles
+        ([CleanTechnica](https://cleantechnica.com/2026/12/16/339-million-miles-later-new-data-shows-waymo-prevents-over-two-injury-crashes-every-day/)).
+        Counted the same way, Tesla's much smaller robotaxi fleet has 0.64 injury crashes per million
+        miles to Waymo's 0.63, against Tesla's own claim of zero injuries
+        ([Electrek](https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/)).
+
+  - id: companies
+    heading: New companies and what they are building
+    note: >-
+      Stage tells you how far each one has got. A lab or simulation result is a claim about the
+      future, never a product.
+    items:
+      - name: Fervo Energy
+        stage: Conditional federal loan
+        text: >-
+          Geothermal power from hot rock, drilled with oil-field methods. Up to $4.3 billion of federal
+          lending for Cape Station in Utah
+          ([Energy Department](https://www.energy.gov/node/4861938)).
+      - name: Eavor
+        stage: Pilot, needs funding
+        text: >-
+          Closed-loop geothermal in Germany; drilling time and cost down about 70% on its last laterals
+          ([CleanTechnica](https://cleantechnica.com/2026/12/14/eavor-is-drilling-faster-its-geothermal-project-still-needs-more-money/)).
+      - name: Candela
+        stage: Raised €25 million
+        text: >-
+          Swedish maker of electric hydrofoil ferries, scaling up production of its P-12
+          ([Electrek](https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/)).
+      - name: Janus
+        stage: Government grant
+        text: >-
+          Battery-swap electric trucks; AU$26 million for ten swap stations between Melbourne and Newcastle
+          ([Electrek](https://electrek.co/2026/12/18/janus-battery-swap-system-for-electric-semi-trucks-gets-government-funding/)).
+      - name: Crux
+        stage: Raised $100 million
+        text: >-
+          US clean-energy financing platform; Series C led by G2 Venture Partners and CalSTRS
+          ([PV Tech](https://www.pv-tech.org/crux-raises-us100-million-in-series-c-funding/)).
+      - name: Octopus Energy
+        stage: Bought 250 MW
+        text: >-
+          The UK supplier bought solar farms in California and Illinois, including its first US battery
+          ([Electrek](https://electrek.co/2026/12/16/octopus-energy-snaps-up-two-solar-farms-in-its-2b-us-clean-energy-push/)).
+      - name: LONGi Hi-MO X12
+        stage: Product launch
+        text: >-
+          A redesigned solar module that LONGi says adds up to 20 W per panel
+          ([PV Tech](https://www.pv-tech.org/longi-himox12-modules-increase-power-efficiency/)).
+      - name: SWELECT and Caelux
+        stage: Planned for 2028
+        text: >-
+          Tandem modules that add Caelux's perovskite glass on top of SWELECT's silicon cells
+          ([PV Tech](https://www.pv-tech.org/swelect-caelux-manufacture-tandem-solar-modules-2028/)).
+      - name: EPFL perovskite cells
+        stage: Lab
+        text: >-
+          Swiss researchers report long-term durability for a perovskite cell without losing efficiency
+          ([PV Tech](https://www.pv-tech.org/epfl-perovskite-solar-cell-durability-breakthrough-25-percent-efficiency/)).
+      - name: GWM Wey V9X and V8X
+        stage: On sale in China
+        text: >-
+          Battery-electric versions with semi-solid-state cells
+          ([CarNewsChina](https://carnewschina.com/2026/12/18/gwm-launched-bev-variants-of-the-wey-v9x-and-v8x-with-semi-solid-state-batteries/)).
+      - name: CATL sodium-ion
+        stage: Video claim, unchecked
+        text: >-
+          The Electric Viking says the cells are in production with no lithium or cobalt
+          ([video](https://www.youtube.com/watch?v=ic8S_BZi1vY)).
+      - name: Graphite process behind 4-minute charging
+        stage: Lab
+        text: >-
+          A new way to make battery graphite that its developers say allows 4-minute charging and cuts
+          cost by 80% ([New Atlas](https://newatlas.com/energy/tmf-graphite-production-process/)).
+      - name: First Light Fusion
+        stage: Simulation
+        text: >-
+          Says simulations of its FLARE design show more than 1,000 times the energy put into the fuel
+          ([New Atlas](https://newatlas.com/energy/first-light-fusion-flare-simulations-target-gain/)).
+      - name: SeaTwirl and CGEN
+        stage: Non-binding MoU
+        text: >-
+          A vertical-axis floating wind developer and a modular generator maker agreed to explore working together
+          ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/14/seatwirl-eyes-cgen-generator-technology-for-floating-wind-turbines)).
+      - name: Chery
+        stage: Announced
+        text: >-
+          The carmaker is moving into grid storage, robotics and electric air taxis
+          ([CleanTechnica](https://cleantechnica.com/2026/12/16/chery-expands-beyond-cars-into-ai-robotics-flying-taxis-and-grid-storage/)).

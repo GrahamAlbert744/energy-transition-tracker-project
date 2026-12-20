@@ -14,6 +14,7 @@ As of 2026-12-19. Runnable entry points and saved one-off scripts.
   `2026-12-12_render_pathway.py` (sector cards, with dissent; `--check`),
   `2026-12-19_track_storage.py` (Storage watch; keeps `data/interim/storage_tracker.csv`; `--list`)
 - Review page: `2026-12-19_render_source_digest.py` ("Your sources" tabs; `--skeleton`, `--list "<tab>"`)
+- Dashboard newsletter gate: `2026-12-20_check_newsletter.py <issue_dir>` (links in window, a source per block, AI check)
 - Issue gates: `2026-12-09_check_ai_patterns.py` (AI writing patterns),
   `2026-12-14_check_issue.py` (read-time stamp and layout v2 check)
 - Video: `2026-12-12_resolve_youtube_channels.py`, `2026-12-12_fetch_youtube_feeds.py`,

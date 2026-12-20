@@ -54,6 +54,13 @@ in this repo. Install with `pip install -r requirements.txt`.
   prints an outline, `--list "<tab>"` the items), then render `sources.html` with
   `scripts/2026-12-19_render_source_digest.py` and run the AI-pattern check on it. Kept as the
   private Artifact https://claude.ai/artifact/VZwnYMvt46SshtTzLFNJed (republish weekly).
+- **Dashboard Newsletter tab (Graham, 2026-12-20):** each week write `reports/issues/<week>/newsletter.yaml`
+  (lede; From your authors, Energy and power, The transition across sectors, New companies with a
+  stage on each). Every claim carries an inline `[outlet](url)` link to a pulled item in the window,
+  or one listed under `outside_links` with a reason. Gate with `scripts/2026-12-20_check_newsletter.py
+  reports/issues/<week>` (must say "links: all pass" and "limits: all pass"), then rebuild the sister
+  dashboard (it reads the newest newsletter.yaml), copy its `index.html` to gitignored
+  `data/interim/dashboard_index.html` and update Artifact https://claude.ai/artifact/KUE1mPdg8edkEAGuv2mupG.
 - **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
   style (denominator first, whole-system boundary, real alternative, activity vs performance)
   without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before
