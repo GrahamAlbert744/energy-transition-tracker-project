@@ -120,6 +120,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pcard .chips .vd{margin:0 4px 4px 0;white-space:normal}
 .pcard .wk,.pcard .watch{font-size:13px;color:var(--mute)}
 .pn{font-size:12px;color:var(--mute);white-space:nowrap}
+.stg{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:3px;line-height:1.7;white-space:nowrap;border:1px solid var(--rule);color:var(--mute)}
+.stg.lab{border-style:dashed}
+.stg.pilot{color:var(--ink)}
+.stg.announced{color:var(--ink);background:var(--rule)}
+.stg.commercial{color:var(--blue);border-color:var(--blue)}
+.sitems{margin:0;padding-left:0;list-style:none}
+.sitems li{margin:6px 0;line-height:1.45}
+.sitems .mx{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .screens{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
 .screens b{color:var(--ink)}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
@@ -165,7 +173,7 @@ footer #made{color:var(--ink)}
 </div></header>
 
 <div class="wrap">
-<nav class="toc" aria-label="Sections"><a href="#s1">{{Section 1}}</a><a href="#s2">{{Section 2}}</a><a href="#authors">Barnard's week</a><a href="#video">On video</a><a href="#digest">Also this week</a><a href="#pathway">Sector by sector</a><a href="#verdicts">What works</a><a href="#markets">Market view</a><a href="#hyp">Hypotheses</a><a href="#coming">Coming up</a></nav>
+<nav class="toc" aria-label="Sections"><a href="#s1">{{Section 1}}</a><a href="#s2">{{Section 2}}</a><a href="#authors">Barnard's week</a><a href="#video">On video</a><a href="#digest">Also this week</a><a href="#pathway">Sector by sector</a><a href="#verdicts">What works</a><a href="#storage">Storage watch</a><a href="#markets">Market view</a><a href="#hyp">Hypotheses</a><a href="#coming">Coming up</a></nav>
 
 <article>
 <!-- 6. Every section opens with one label: News (reported facts), Comment (one analyst's or
@@ -496,6 +504,80 @@ footer #made{color:var(--ink)}
 <p class="src">How the calls are made: Barnard's red-flag screens, from <a href="https://cleantechnica.com/2026/06/27/climate-tech-claims-red-flags-money-policy/">Climate-Tech Claims Need A Red-Flag Pass Before They Get Money</a>.</p>
 <ol class="screens"><li><b>Denominator.</b> How big is the claimed effect next to the problem it is sold for?</li><li><b>Performance.</b> Is the evidence operating results, or only activity (MoUs, pilots, grants, launches)?</li><li><b>Boundary.</b> What did the comparison leave out: production, conversion, infrastructure, utilization?</li><li><b>Alternative.</b> Does it beat electrification, efficiency or a simpler option, not just today&#x27;s fossil system?</li><li><b>Timing.</b> Will the asset still be useful over its life, or strand as the system changes?</li></ol>
 <!-- verdicts:end -->
+</section>
+
+<!-- 9b. Storage watch (Graham, 2026-12-19). Rendered by scripts/2026-12-19_track_storage.py
+     from references/storage_tracker.yaml: vehicle batteries, grid and long-duration storage
+     (heat, flow, sodium, iron-air), high-energy cells for aviation, and battery makers.
+     Every item carries a stage; a lab result is never written up as a product. -->
+<section id="storage" class="wide">
+<p class="kicker"><span class="kind data">Data</span></p>
+<h2>Storage watch</h2>
+<p>{{One or two sentences: the storage story of the week, by its denominator. Example: a GWh order next to the market's annual size, or a lab cell's Wh/kg next to what a product ships at today.}}</p>
+<!-- storage:start -->
+<p class="src">21 storage items from 7 sources, 12 Dec – 19 Dec 2026. Stage: <span class="stg lab">Lab</span> research result, <span class="stg pilot">Pilot</span> prototype or trial, <span class="stg announced">Announced</span> plans, orders or funding, <span class="stg commercial">Commercial</span> in production or operating. <span class="stg unclear">Stage unclear</span> no signal either way. Numbers are the publisher's or company's claims until checked.</p>
+<h3 class="pgrp">Vehicle batteries</h3>
+<div class="pgrid">
+<div class="pcard" id="st-lithium_ev">
+<h4>Lithium-ion for vehicles (LFP, NMC, fast charging) <span class="pn">4</span></h4>
+<ul class="items sitems"><li><span class="stg announced">Announced</span> <a href="https://cleantechnica.com/2026/12/19/arena-funds-janus-battery-swapping-freight-corridor/">ARENA Funds Janus’ Battery Swapping Freight Corridor</a> (CleanTechnica, 19 Dec)</li><li><span class="stg lab">Lab</span> <a href="https://newatlas.com/energy/tmf-graphite-production-process/">New battery tech could enable 4-min charging while slashing costs by 80%</a> (New Atlas (energy), 19 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://electrek.co/2026/12/18/janus-battery-swap-system-for-electric-semi-trucks-gets-government-funding/">Janus battery-swap system for electric semi trucks gets government funding</a> (Electrek, 18 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/18/gwm-launches-wey-v8x-v9x-electric-suvs/">GWM launches Wey V8X and V9X electric SUVs from $40,230 with hybrid solid-liquid batteries</a> (CnEVPost, 18 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-sodium">
+<h4>Sodium-ion <span class="pn">0</span></h4>
+<p class="wk">Nothing this week.</p>
+</div>
+</div>
+<h3 class="pgrp">Grid and long-duration storage</h3>
+<div class="pgrid">
+<div class="pcard" id="st-lithium_grid">
+<h4>Grid-scale lithium batteries <span class="pn">8</span></h4>
+<p class="chips"><span class="vd strong">Barnard: strong case</span></p>
+<ul class="items sitems"><li><span class="stg unclear">Stage unclear</span> <a href="https://cleantechnica.com/2026/12/17/new-report-clean-energy-projects-will-provide-75-billion-to-the-texas-economy/">New Report: Clean Energy Projects Will Provide $75 Billion to the Texas Economy</a> (CleanTechnica, 18 Dec)</li><li><span class="stg commercial">Commercial</span> <a href="https://www.pv-tech.org/recurrent-energy-begins-commercial-operations-arizona-solar-bess-projects/">Recurrent Energy begins commercial operations at Arizona solar and BESS projects</a> (PV Tech, 18 Dec) <span class="mx">600MWh</span></li><li><span class="stg announced">Announced</span> <a href="https://www.pv-tech.org/statkraft-verano-progress-solar-plus-storage-projects-in-chile/">Statkraft, Verano progress solar-plus-storage projects in Chile</a> (PV Tech, 17 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://www.pv-tech.org/seci-invites-bids-1-2gw-4-8gwh-solar-plus-bess-ladakh/">SECI tenders for 1.2GW/4.8GWh solar-plus-BESS in Ladakh</a> (PV Tech, 17 Dec) <span class="mx">4.8GWh · 4,800MWh · 1.2GW · 1,200MW</span></li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CATL wins 1.64 GWh energy storage order for Mexico&#x27;s first GWh-scale project</a> (CnEVPost, 16 Dec) <span class="mx">1.64 GWh</span></li><li class="pn">+3 more in the tracker</li></ul>
+</div>
+<div class="pcard" id="st-home">
+<h4>Home and commercial batteries <span class="pn">1</span></h4>
+<ul class="items sitems"><li><span class="stg unclear">Stage unclear</span> <a href="https://www.canarymedia.com/articles/solar/california-tax-hike-for-solar-batteries">California homes and businesses face tax hike for solar and batteries</a> (Canary Media, 14 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-flow">
+<h4>Redox flow batteries <span class="pn">0</span></h4>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-thermal">
+<h4>Heat batteries and thermal storage <span class="pn">0</span></h4>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-other_ldes">
+<h4>Other long-duration storage (iron-air, compressed or liquid air, gravity) <span class="pn">0</span></h4>
+<p class="chips"><span class="vd weak">Barnard: weak case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-pumped_hydro">
+<h4>Pumped hydro <span class="pn">0</span></h4>
+<p class="chips"><span class="vd niche">Barnard: niche case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+</div>
+<h3 class="pgrp">High-energy batteries and aviation</h3>
+<div class="pgrid">
+<div class="pcard" id="st-solid_state">
+<h4>Solid-state and semi-solid <span class="pn">1</span></h4>
+<ul class="items sitems"><li><span class="stg announced">Announced</span> <a href="https://carnewschina.com/2026/12/18/gwm-launched-bev-variants-of-the-wey-v9x-and-v8x-with-semi-solid-state-batteries/">GWM launched BEV variants of the Wey V9X and V8X with semi-solid-state batteries</a> (CarNewsChina, 18 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-aviation_dense">
+<h4>High-energy cells for aviation (lithium-metal, lithium-sulfur, 400+ Wh/kg) <span class="pn">0</span></h4>
+<p class="chips"><span class="vd niche">Barnard: niche case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+</div>
+<h3 class="pgrp">Materials, factories and recycling</h3>
+<div class="pgrid">
+<div class="pcard" id="st-supply">
+<h4>Battery makers, materials, factories and recycling <span class="pn">5</span></h4>
+<ul class="items sitems"><li><span class="stg commercial">Commercial</span> <a href="https://cnevpost.com/2026/12/18/byd-1st-overseas-battery-plant-begins-operations-vietnam/">BYD&#x27;s first overseas tech-partnership battery plant begins operations in Vietnam</a> (CnEVPost, 18 Dec) <span class="mx">3 GWh · 6 GWh</span></li><li><span class="stg unclear">Stage unclear</span> <a href="https://carnewschina.com/2026/12/18/worlds-largest-battery-maker-catl-sues-the-pentagon-over-chinese-military-company-label/">World’s largest battery maker CATL sues the Pentagon over “Chinese military company” label</a> (CarNewsChina, 18 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CATL wins 1.64 GWh energy storage order for Mexico&#x27;s first GWh-scale project</a> (CnEVPost, 16 Dec) <span class="mx">1.64 GWh</span></li><li><span class="stg commercial">Commercial</span> <a href="https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/">Top EV battery makers&#x27; market share in China in November 2026: CATL 42.74%, BYD 18.65%</a> (CnEVPost, 15 Dec)</li><li><span class="stg commercial">Commercial</span> <a href="https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/">China&#x27;s monthly EV battery installations exceed 100 GWh for first time</a> (CnEVPost, 15 Dec) <span class="mx">100 GWh · 123.3 GWh</span></li></ul>
+</div>
+</div>
+<p class="src">Storage items no technology matched (to sort by hand): <a href="https://cnevpost.com/2026/12/18/wuhan-mayor-meets-nio-william-li/">Wuhan mayor meets Nio CEO William Li ahead of Nio Day 2026</a> (CnEVPost); <a href="https://cnevpost.com/2026/12/15/nio-firefly-allows-upgrade-standard-range-batteries-long-range/">Nio Firefly now allows existing owners to upgrade standard-range batteries to long-range packs</a> (CnEVPost); <a href="https://www.pv-tech.org/making-the-most-of-every-ray-the-next-chapter-of-solar-and-energy-storage/">Making the most of every ray: the next chapter of solar and energy storage</a> (PV Tech).</p>
+<!-- storage:end -->
 </section>
 
 <!-- 10. Market view: kept apart from the engineering verdicts. Report prices and what moved

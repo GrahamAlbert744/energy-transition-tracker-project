@@ -24,6 +24,7 @@ credentials/
 outputs/raw/
 outputs/raw_samples/
 data/raw/
+data/interim/
 *.sqlite
 *.db
 

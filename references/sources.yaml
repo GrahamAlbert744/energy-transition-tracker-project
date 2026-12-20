@@ -100,6 +100,32 @@ sources:
     access: open
     sectors: [ev]
 
+  # --- Batteries and engineering (Graham, 2026-12-19: the storage tracker) -------------
+  # Science and engineering outlets that report lab results and prototypes early. Their
+  # items are mostly research or announcements, so the storage tracker labels each one with
+  # a stage (lab / pilot / announced / commercial). A lab result is not a product.
+  - name: New Atlas (energy)
+    url: https://newatlas.com/energy/
+    feed: https://newatlas.com/energy/index.rss
+    kind: news
+    priority: 2
+    access: open
+    sectors: [storage, batteries, engineering]
+  - name: SciTechDaily
+    url: https://scitechdaily.com/
+    feed: https://scitechdaily.com/feed/
+    kind: research        # university press releases rewritten; check the paper behind each
+    priority: 3
+    access: open
+    sectors: [batteries, engineering]
+  - name: Interesting Engineering
+    url: https://interestingengineering.com/
+    feed: https://interestingengineering.com/feed
+    kind: news
+    priority: 3
+    access: open
+    sectors: [batteries, engineering, ev, aviation]
+
   # --- Renewables, grid, storage ----------------------------------------------------
   - name: Canary Media
     url: https://www.canarymedia.com/

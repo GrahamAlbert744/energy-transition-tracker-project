@@ -108,7 +108,7 @@ def check(doc: str, template: bool) -> list[str]:
         bad.append("made: 'How this issue was made' paragraph missing")
 
     # Unlinked numbers: written prose only. Generated blocks and tables are checked elsewhere.
-    prose = re.sub(r"<!-- (pathway|verdicts):start -->.*?<!-- \1:end -->", " ", doc, flags=re.S)
+    prose = re.sub(r"<!-- (pathway|verdicts|storage):start -->.*?<!-- \1:end -->", " ", doc, flags=re.S)
     prose = re.sub(r"<(table|aside|script|style|header|footer)\b.*?</\1>", " ", prose, flags=re.S)
     article = block(prose, r"<article>.*</article>")
     for tag in re.findall(r"<(?:p|li)\b[^>]*>.*?</(?:p|li)>", article, flags=re.S):

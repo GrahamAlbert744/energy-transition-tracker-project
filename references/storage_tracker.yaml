@@ -1,0 +1,120 @@
+# Energy storage tracker: technologies, development stages and the numbers to pull out.
+# Graham, 2026-12-19: keep track of storage for transport (the lithium battery space) and for
+# the grid (long-duration storage, heat batteries, sodium, redox flow), plus the high-energy
+# batteries aviation would need. Read by scripts/2026-12-19_track_storage.py.
+#
+# How an item is classified
+# - Gate: the title must match `gate` (a storage word), or the teaser must match it at least
+#   twice. Everything else is ignored. `exclude` drops false hits outright.
+# - Technology: every technology whose patterns match is recorded (a title match counts 3, a
+#   teaser match 1). An item that matches no technology, or only the battery-maker one, is
+#   dropped if it matches `vehicle_only` (a car or bus launch that merely names its battery);
+#   otherwise an item with no technology is "unclassified" and listed for a person to sort.
+# - Stage: Barnard's activity-versus-performance test, scored the same way. On a tie the item
+#   takes the LESS mature stage; with no signal it is "Stage unclear". Missing evidence never
+#   makes a technology look further along than it is.
+# - Metrics: numbers with units are copied from the title and teaser as written. They are the
+#   publisher's or company's claims until checked, and the issue says so.
+#
+# Patterns are Python regular expressions, matched case-insensitively.
+# `verdicts` are ids in engineering_verdicts.yaml; leave empty where Barnard has no logged call.
+
+gate: '\b(batter(y|ies)|energy storage|solar[- ]plus[- ](storage|BESS)|storage (project|system|plant|facility|portfolio|order)|BESS|anode|cathode|electrolyte|Wh/kg|MWh|GWh|thermal storage|heat (battery|storage)|pumped hydro|compressed air|flow batter)'
+
+exclude:
+  - '\bphone\b|\blaptop\b|\bsmartwatch\b|\bpower bank\b|\be-?bikes?\b|\bscooter\b'
+  - '\b(stem|blood|immune|cancer|brain|tumou?r) cells?\b'
+  - '\bcell (phone|tower|service)\b'
+  - '\bhydrogen[- ]powered\b'
+
+vehicle_only:      # dropped only when no technology matched
+  - 'battery[- ]electric (\w+ )?(bus|buses|truck|trucks|car|cars|ship|ships|vessel|ferry|ferries|locomotive|SUV)'
+  - '\b\d+(\.\d+)? ?kWh (CATL |BYD |LG )?(battery|pack)\b'
+  - '\b(EREV|SUV|sedan|hatchback|pickup|MPV|crossover)\b'
+  - '\b(launch|unveil|reveal)(es|ed|s)? .{0,40}\b(EV|car|model)\b'
+
+groups:
+  transport: Vehicle batteries
+  grid: Grid and long-duration storage
+  high_energy: High-energy batteries and aviation
+  supply: Materials, factories and recycling
+
+technologies:
+  - key: lithium_ev
+    group: transport
+    label: Lithium-ion for vehicles (LFP, NMC, fast charging)
+    patterns: ['\bLFP\b', '\bLMFP\b', '\bNMC\b', '\bNCM\b', 'lithium[- ]iron[- ]phosphate', 'lithium[- ]ion', '\bLi-ion\b', 'battery (cell|pack)s?', 'cell-to-(pack|body|chassis)', '\b4680\b', 'blade battery', 'Shenxing', 'Qilin', 'megawatt charg', '\b\d+C (charg|fast)', 'fast[- ]charg', '\d+[- ]min(ute)?s? (charg|to \d)', 'battery[- ]swap']
+    verdicts: []
+  - key: sodium
+    group: transport
+    label: Sodium-ion
+    patterns: ['sodium[- ]ion', '\bNa-ion\b', 'sodium batter', 'Naxtra']
+    verdicts: []
+  - key: lithium_grid
+    group: grid
+    label: Grid-scale lithium batteries
+    patterns: ['\bBESS\b', 'grid[- ](scale|connected) batter', 'utility[- ]scale (batter|storage)', 'battery (storage|energy storage) (project|system|plant|park|facility)', 'storage (project|plant|park|portfolio|order)', 'solar[- ]plus[- ](storage|BESS)', 'Megapack', 'energy storage (system|station|order)', 'standalone storage']
+    verdicts: [grid-batteries]
+  - key: home
+    group: grid
+    label: Home and commercial batteries
+    patterns: ['home (battery|batteries|energy storage|backup)', 'homes? .{0,60}\bbatter', 'Powerwall', 'residential (storage|batter)', 'behind[- ]the[- ]meter', 'balcony (solar|batter)', 'whole[- ]home (battery|backup)', 'virtual power plant', '\bVPP\b']
+    verdicts: []
+  - key: flow
+    group: grid
+    label: Redox flow batteries
+    patterns: ['flow batter', 'redox flow', 'vanadium', 'iron flow', 'zinc[- ]bromine', 'organic flow']
+    verdicts: []
+  - key: thermal
+    group: grid
+    label: Heat batteries and thermal storage
+    patterns: ['thermal (battery|batteries|storage|energy storage)', 'heat (battery|batteries|storage)', 'sand battery', 'molten salt', 'firebrick', 'Rondo', 'Antora', 'Kraftblock', 'Polar Night Energy', 'carbon block']
+    verdicts: []
+  - key: other_ldes
+    group: grid
+    label: Other long-duration storage (iron-air, compressed or liquid air, gravity)
+    patterns: ['iron[- ]air', 'Form Energy', 'compressed[- ]air', '\bCAES\b', 'liquid air', 'gravity (storage|batter)', 'Energy Dome', 'CO2 battery', 'Hydrostor', 'Energy Vault', 'long[- ]duration (energy )?storage', '\bLDES\b', '\d{2,3}[- ]hour (storage|batter)', 'seasonal storage']
+    verdicts: [novel-storage]
+  - key: pumped_hydro
+    group: grid
+    label: Pumped hydro
+    patterns: ['pumped[- ](hydro|storage)']
+    verdicts: [pumped-hydro]
+  - key: solid_state
+    group: high_energy
+    label: Solid-state and semi-solid
+    patterns: ['solid[- ]state batter', 'semi[- ]solid', 'all[- ]solid', 'sulfide electrolyte', 'solid electrolyte']
+    verdicts: []
+  - key: aviation_dense
+    group: high_energy
+    label: High-energy cells for aviation (lithium-metal, lithium-sulfur, 400+ Wh/kg)
+    patterns: ['lithium[- ]metal', 'lithium[- ]sulfur', '\bLi-S\b', 'lithium[- ]air', 'silicon anode', '\b(4|5|6|7)\d\d ?Wh/kg', 'aviation batter', '(aircraft|eVTOL|airplane|aviation) batter', 'batter(y|ies) for (aircraft|aviation|planes|flight)', 'electric (aircraft|plane|airliner)']
+    verdicts: [regional-electric-aviation]
+  - key: supply
+    group: supply
+    label: Battery makers, materials, factories and recycling
+    patterns: ['gigafactory', 'battery (plant|factory|makers?|maker''s|supplier)', 'lithium (price|mine|mining|refin|extraction|carbonate|hydroxide)', '\bgraphite\b', 'cathode (plant|material)', 'anode (plant|material)', 'battery recycl', 'Redwood Materials', 'black mass', 'market share', '\bCATL\b', '\bCALB\b', 'EVE Energy', '\bGotion\b', 'LG Energy', 'Samsung SDI', '\bSK On\b', 'Panasonic Energy', 'Northvolt', 'battery installations']
+    verdicts: []
+
+stages:            # least to most mature; ties go to the earlier one
+  - key: lab
+    label: Lab
+    patterns: ['\bresearchers?\b', '\bscientists?\b', '\buniversity\b', '\bstudy\b', '\bpaper\b', 'published in', '\blab(oratory)?\b', '\bbreakthrough\b', 'could (one day|lead|enable)', '\bnew (material|chemistry|design)\b', '\bdevelop(s|ed)? a\b']
+  - key: pilot
+    label: Pilot
+    patterns: ['\bpilot\b', 'demonstrat', '\bprototype\b', '\btrial\b', '\btest(s|ing|ed)?\b', '\bsamples?\b', 'first (unit|system|cells?) (built|tested)']
+  - key: announced
+    label: Announced
+    patterns: ['\bannounc', '\bunveil', '\blaunch', '\bplans?\b', '\bto build\b', '\bwill (build|supply|deliver|start)\b', '\bMoU\b', '\bagreement\b', '\bcontract\b', '\border(s|ed)?\b', '\bwins?\b', '\braises?\b', '\bfunding\b', '\bfunds?\b', '\bsecures?\b', '\bfinanc', '\binvest', '\bapprov', '\bpermit', '\btenders?\b', '\bauction', '\bprogress']
+  - key: commercial
+    label: Commercial
+    patterns: ['mass[- ]produc', '\bin production\b', 'start(s|ed)? (production|deliveries|operation)', 'begins? (commercial )?operations?', '\bdeliver(s|ed|ies)\b', '\bdeployed\b', '\bcommission', '\b(comes|came|goes|went) online\b', '\boperational\b', 'enters? (service|operation)', '\bshipments?\b', '\binstall(s|ed|ations?)\b', '\bmarket share\b', '\bsales\b', '\bregistrations?\b']
+
+metrics:           # copied as written; label: regex
+  energy_density: '\d[\d,.]* ?Wh/(kg|L)'
+  cost: '(\$|€|¥|£|US\$)\s?\d[\d,.]* ?(/|per )kWh|\d[\d,.]* ?(yuan|RMB)/Wh'
+  capacity: '\d[\d,.]* ?(GWh|MWh|kWh)'
+  power: '\d[\d,.]* ?(GW|MW)\b'
+  duration: '\d[\d,.]*[- ]hours?\b(?! ago)'
+  cycles: '\d[\d,.]* (charge )?cycles'
+  charging: '\d+C\b|\d+[- ]minutes? (charg|to)|\d+ ?kW charg'

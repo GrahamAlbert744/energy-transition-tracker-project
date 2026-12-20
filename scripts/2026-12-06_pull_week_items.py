@@ -72,6 +72,7 @@ def items_from(xml_text):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # titles carry characters the Windows console can't print (2026-12-19)
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=8)
     ap.add_argument("--end", default=datetime.now(timezone.utc).date().isoformat())

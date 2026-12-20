@@ -127,6 +127,18 @@ sections, but now has a top layer that gives the week in about five minutes.
 10. **Market view stays apart.** Share prices sit in their own Data section. The engineering
     verdicts rate technologies, not companies' shares. No recommendation wording, even negated.
 
+## Storage watch (from 2026-12-19)
+
+Each issue lists the week's storage news by technology, with a development stage on every item
+(lab, pilot, announced, commercial, or stage unclear). Write it up the Barnard way:
+- A lab result is not a product. Give the cell's Wh/kg or cycle count next to what ships today.
+- An order, tender or MoU is activity. Operating capacity and deliveries are performance.
+- Put a GWh figure next to the market it sits in (China installed over 100 GWh of EV batteries
+  in one month in late 2026).
+- Numbers in the list are the publisher's or company's claims until checked.
+- Sort the "unclassified" items by hand, and add a pattern to `references/storage_tracker.yaml`
+  when the same kind of miss repeats.
+
 ## Before publishing an issue
 
 ```powershell
@@ -134,6 +146,7 @@ python scripts/2026-12-12_render_pathway.py --check
 python scripts/2026-12-09_render_verdicts.py --check-links
 python scripts/2026-12-12_render_pathway.py reports/issues/<week>/index.html --start <date> --end <date> --videos
 python scripts/2026-12-09_render_verdicts.py reports/issues/<week>/index.html --start <date> --end <date>
+python scripts/2026-12-19_track_storage.py reports/issues/<week>/index.html --start <date> --end <date> --videos
 python scripts/2026-12-14_check_issue.py reports/issues/<week>/index.html --stamp
 python scripts/2026-12-09_check_ai_patterns.py reports/issues/<week>/index.html
 ```

@@ -1,6 +1,6 @@
 # scripts/
 
-As of 2026-12-14. Runnable entry points and saved one-off scripts.
+As of 2026-12-19. Runnable entry points and saved one-off scripts.
 
 **ccds role:** none (project addition; see standards/claude-context-layers.md §4).
 
@@ -11,7 +11,8 @@ As of 2026-12-14. Runnable entry points and saved one-off scripts.
   `2026-12-12_map_barnard_coverage.py` (sector tags, `docs/barnard_coverage.md`),
   `2026-12-12_fix_barnard_author_field.py` (one-off fix)
 - Issue sections: `2026-12-09_render_verdicts.py` (verdicts table),
-  `2026-12-12_render_pathway.py` (sector cards, with dissent; `--check`)
+  `2026-12-12_render_pathway.py` (sector cards, with dissent; `--check`),
+  `2026-12-19_track_storage.py` (Storage watch; keeps `data/interim/storage_tracker.csv`; `--list`)
 - Issue gates: `2026-12-09_check_ai_patterns.py` (AI writing patterns),
   `2026-12-14_check_issue.py` (read-time stamp and layout v2 check)
 - Video: `2026-12-12_resolve_youtube_channels.py`, `2026-12-12_fetch_youtube_feeds.py`,

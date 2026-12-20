@@ -41,6 +41,13 @@ in this repo. Install with `pip install -r requirements.txt`.
   five, number of the week, News/Comment labels, claim status, dissent, dated "Coming up") and gate
   with `scripts/2026-12-14_check_issue.py --stamp` (must say "layout: all pass"). Layout rules:
   `docs/style_guide.md` "Issue layout".
+- **Storage watch (Graham, 2026-12-19):** track vehicle lithium, sodium-ion, grid and home batteries,
+  redox flow, heat batteries, other long-duration storage, solid-state and high-energy cells for
+  aviation, plus battery makers. Technologies, stages and number patterns live in
+  `references/storage_tracker.yaml`; `scripts/2026-12-19_track_storage.py` tags the pulled feeds
+  (New Atlas, SciTechDaily and Interesting Engineering were added for this) into gitignored
+  `data/interim/storage_tracker.csv` and renders each issue's Storage watch. Use `--list` to tune
+  patterns by eye. A lab result is never written up as a product.
 - **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
   style (denominator first, whole-system boundary, real alternative, activity vs performance)
   without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before
