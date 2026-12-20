@@ -148,6 +148,9 @@ A written week in the dashboard's second tab, from `reports/issues/<week>/newsle
   if one exists (the Fervo loan: $4.3B, or $4.8B with capitalized interest).
 - Every company entry carries a stage: lab, simulation, pilot, funded, on sale, MoU, video claim.
 - Video claims stay leads. Same voice rules and AI check as the issue.
+- Industry and agriculture: say plainly when the heavy end (steel, cement, ammonia) had no news, and
+  when items are funding rounds with no measured emissions cut. Close with Barnard's standing view
+  and its dissent, linked, from `references/transition_pathway.yaml`.
 
 ## Your sources digest (from 2026-12-19)
 

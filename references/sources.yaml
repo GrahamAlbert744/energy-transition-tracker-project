@@ -126,6 +126,20 @@ sources:
     priority: 2
     access: open
     sectors: [storage, batteries, engineering]
+  - name: AgFunderNews          # added 2026-12-20 (Graham) for the agriculture decarbonization section
+    url: https://agfundernews.com/
+    feed: https://agfundernews.com/feed
+    kind: news                   # agrifood-tech startups and funding; published by an agtech investor (AgFunder)
+    priority: 2
+    access: open
+    sectors: [agriculture, food, fertilizer, methane]
+  - name: Heatmap               # added 2026-12-20 for the industry decarbonization section (probe: 30 items)
+    url: https://heatmap.news/
+    feed: https://heatmap.news/feeds/feed.rss
+    kind: news                   # US climate and energy news; covers heavy industry, policy, agriculture
+    priority: 2
+    access: open                 # some pieces sit behind Heatmap Pro
+    sectors: [industry, policy, power, agriculture]
   - name: SciTechDaily
     url: https://scitechdaily.com/
     feed: https://scitechdaily.com/feed/

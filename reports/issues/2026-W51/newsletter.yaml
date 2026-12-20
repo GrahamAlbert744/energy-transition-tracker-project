@@ -18,6 +18,23 @@ outside_links:
     why: Explains the gap between the two Fervo figures (capitalized interest).
   - url: https://cleantechnica.com/2026/12/05/top-selling-electric-vehicles-in-the-world-32-ev-share-in-november/
     why: José Pontes's latest report, from before the window, because he posted nothing this week.
+  # Barnard's standing views, from references/transition_pathway.yaml (numbers checked against each
+  # article by scripts/2026-12-12_render_pathway.py --check), used as context in the industry and
+  # agriculture sections.
+  - url: https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/
+    why: Barnard's steel pathway (scrap-fed arc furnaces; Worldsteel output and intensity).
+  - url: https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis
+    why: Chris Goodall, the pathway file's dissent on hydrogen steel.
+  - url: https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/
+    why: Barnard's cement pathway (less clinker; China's building peak).
+  - url: https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/
+    why: Barnard on China's aluminium output and emissions.
+  - url: https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/
+    why: Barnard's hydrogen-as-feedstock scenario for Europe.
+  - url: https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/
+    why: Barnard on carbon capture (Climeworks' measured tonnes).
+  - url: https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/
+    why: Barnard's nitrogen-fertilizer pathway for agriculture.
 
 lede: >-
   Three UK and Taiwanese offshore wind farms sent first or full power to the grid this week, while
@@ -34,7 +51,7 @@ sections:
     heading: From your authors
     paragraphs:
       - >-
-        **Michael Barnard** wrote seven pieces, and most of them test a headline against what gets
+        **Michael Barnard** wrote eight pieces, and most of them test a headline against what gets
         delivered. Japan is preparing a satellite test that may beam milliwatts of solar power to the
         ground, while it curtailed 2.5 TWh of solar from panels already on the ground in the first
         eleven months of 2026, power that grids and storage on Earth could have used
@@ -59,6 +76,10 @@ sections:
         Eavor cut the time and cost of its last pair of drilled laterals in Germany by about 70%, and
         the project still needs more money
         ([CleanTechnica](https://cleantechnica.com/2026/12/14/eavor-is-drilling-faster-its-geothermal-project-still-needs-more-money/)).
+        Fervo's Nevada pilot got back about 70% of the water it pumped through its reservoir, mostly 70%
+        to 77% a month in regulatory records, while Cape Station's plan assumes newer wells return more
+        than 99%; water is a cost line the loan headlines leave out
+        ([CleanTechnica](https://cleantechnica.com/2026/12/20/fervos-geothermal-pilot-recovered-70-of-its-water-cape-targets-more-than-99/)).
         The only bidder in the seabed-mining auction off American Samoa offered the $3 million
         minimum on each of two blocks covering 31.5 million acres, and the territory gets no share
         of the revenue
@@ -194,6 +215,91 @@ sections:
         miles to Waymo's 0.63, against Tesla's own claim of zero injuries
         ([Electrek](https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/)).
 
+  - id: industry
+    heading: Industry decarbonization
+    paragraphs:
+      - >-
+        **This week.** China will, for the first time, grade polysilicon makers on the share of green
+        power they use, a binding test for one of the most electricity-hungry steps in making solar
+        panels ([PV Tech](https://www.pv-tech.org/china-polysilicon-regulation-green-energy-consumption-operations/)).
+        Carbon Brief found that a drop in coal-to-chemicals output, where coal is turned into
+        plastics feedstock and fuels, was a surprise contributor to the fall in China's CO2 in the
+        third quarter ([Carbon Brief](https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2)).
+        In mining, Caterpillar's 6060 Electric shovel weighs nearly 1.3 million pounds and puts out
+        2,682 hp on electricity instead of diesel
+        ([Electrek](https://electrek.co/2026/12/20/million-pound-monster-cats-new-2682-hp-mining-machine-can-move-mountains/)),
+        and data centres are adding to the demand that is pulling copper investment into Latin
+        America ([OilPrice](https://oilprice.com/Energy/Energy-General/The-AI-Boom-Is-Fueling-a-New-Copper-Rush-in-Latin-America.html)).
+        On recycling, SPR is expanding US solar-panel recovery
+        ([PV Tech](https://www.pv-tech.org/bifacial-perovskite-spr-targets-us-solar-recycling-growth/)),
+        and researchers are testing a sunlight-driven way to pull metals out of e-waste, a waste stream
+        growing five times faster than recycling
+        ([OilPrice](https://oilprice.com/Energy/Energy-General/Sunlight-Recycling-Trick-Could-Dent-Chinas-Metals-Grip.html)).
+      - >-
+        **The heavy end was quiet.** No steel, cement or ammonia plant made news in your sources this
+        week. The one big industrial-carbon story was the start of construction on the gas plant in
+        Decatur that will try to capture CO2 from dilute flue gas
+        ([Canary Media](https://www.canarymedia.com/articles/carbon-capture/nations-first-carbon-capture-plant-backlash)),
+        the kind of capture Barnard expects to disappoint; he backs capture only on nearly pure CO2
+        streams, and points to Climeworks' flagship capturing about 105 tonnes in total from a plant
+        rated at 40,000 tonnes a year
+        ([CleanTechnica](https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/)).
+        Denmark and Morocco signed an offshore wind and green hydrogen partnership
+        ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/14/denmark-and-morocco-sign-partnership-agreement-on-offshore-wind-green-hydrogen)).
+      - >-
+        **Where Barnard stands.** Steel: scrap-fed electric arc furnaces do most of the work, against
+        world output of about 1.88 billion tonnes at about 2.18 t CO2e per tonne
+        ([CleanTechnica](https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/));
+        Chris Goodall disagrees and expects hydrogen reduction and metal oxide electrolysis to undercut
+        the coal blast furnace on cheap renewable power
+        ([Carbon Commentary](https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis)).
+        Cement: use less clinker, and expect lower demand as China's building boom passes
+        ([CleanTechnica](https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/)).
+        Aluminium: China made 45.02 Mt in 2025, so its emissions turn on cleaner power per tonne
+        ([CleanTechnica](https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/)).
+        Hydrogen: a feedstock for chemicals and refining, with Europe needing about 1.9 Mt a year in his
+        2050 case and 5.1 Mt only if cheaper industrial options are blocked
+        ([CleanTechnica](https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/)).
+
+  - id: agriculture
+    heading: Agriculture decarbonization
+    note: >-
+      AgFunderNews covers agrifood technology and is published by an agtech investor, so most of its
+      week was funding rounds. None of the items below reported a measured cut in farm emissions; they
+      are bets on future cuts.
+    paragraphs:
+      - >-
+        **Protein.** Beyond Meat's founder Ethan Brown left the CEO role and the company cut 7% of its
+        staff after results its board said had not met expectations
+        ([AgFunderNews](https://agfundernews.com/beyond-meat-founder-ethan-brown-exits-ceo-role-company-cuts-7-of-workforce)).
+        The money is moving to fermentation: Unibio's joint venture got $80 million toward a Saudi
+        plant that grows protein from gas in a continuous bioreactor
+        ([AgFunderNews](https://agfundernews.com/gas-fermentation-gets-an-80m-boost-as-unibio-jv-advances-saudi-mega-plant)),
+        Vivici is lining up Indian production of dairy proteins made by precision fermentation
+        ([AgFunderNews](https://agfundernews.com/vivici-bets-on-india-to-scale-precision-fermented-dairy-proteins)),
+        and the climate fund Planet A closed a second fund of $214 million
+        ([AgFunderNews](https://agfundernews.com/agrifood-signals-planet-a-closes-214m-second-fund-gas-fermentation-gets-80m-boost)).
+      - >-
+        **Farms and land.** The Farm Bill headed to the President restores the grant program that pays
+        for solar and efficiency on farms and rural businesses
+        ([Canary Media](https://www.canarymedia.com/articles/food-and-farms/farm-bill-restores-rural-energy-for-america-program)),
+        and Ohio's floating solar on reservoirs grew fivefold this year while the state's permitting
+        rules hold back solar on land
+        ([Canary Media](https://www.canarymedia.com/articles/solar/floating-solar-ohio-reservoirs)).
+        Halter, which moves cattle with collars in place of fences, raised another $255 million at a
+        $5.3 billion valuation
+        ([AgFunderNews](https://agfundernews.com/virtual-fencing-leader-halter-raises-another-225m-more-than-doubles-its-valuation-to-5-3bn)),
+        and a filing shows Deere paid $251 million for the crop-scanning startup Orchard Robotics
+        ([AgFunderNews](https://agfundernews.com/deere-paid-251m-for-crop-intelligence-startup-orchard-robotics-filing-shows)).
+      - >-
+        **Crops and climate.** Heatmap warns that El Niño could bring the first rice recession to run
+        across four seasons ([Heatmap](https://heatmap.news/am/rice-price-g20)), the kind of yield risk the plant-breeding
+        startups AgFunderNews lists for 2027 are working on, with gene-editing and DNA-moving tools
+        ([AgFunderNews](https://agfundernews.com/the-race-to-build-better-crops-15-plant-breeding-startups-to-watch-in-2027)).
+        Barnard's view on the largest farm emission lever he covers, nitrogen fertilizer, is that
+        microbes, better retention and plant breeding will cut it together, with no single fix
+        ([CleanTechnica](https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/)).
+
   - id: companies
     heading: New companies and what they are building
     note: >-
@@ -271,6 +377,31 @@ sections:
         text: >-
           A vertical-axis floating wind developer and a modular generator maker agreed to explore working together
           ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/14/seatwirl-eyes-cgen-generator-technology-for-floating-wind-turbines)).
+      - name: Caterpillar 6060 Electric
+        stage: Product launch
+        text: >-
+          A grid-powered mining shovel of 2,682 hp
+          ([Electrek](https://electrek.co/2026/12/20/million-pound-monster-cats-new-2682-hp-mining-machine-can-move-mountains/)).
+      - name: Unibio
+        stage: Raised $80 million
+        text: >-
+          Protein grown from gas by bacteria; its joint venture is advancing a plant in Saudi Arabia
+          ([AgFunderNews](https://agfundernews.com/gas-fermentation-gets-an-80m-boost-as-unibio-jv-advances-saudi-mega-plant)).
+      - name: Vivici
+        stage: Scaling supply
+        text: >-
+          Dairy proteins made by precision fermentation, with production lined up in India
+          ([AgFunderNews](https://agfundernews.com/vivici-bets-on-india-to-scale-precision-fermented-dairy-proteins)).
+      - name: Halter
+        stage: Raised $255 million
+        text: >-
+          Virtual fencing collars for cattle, now valued at $5.3 billion
+          ([AgFunderNews](https://agfundernews.com/virtual-fencing-leader-halter-raises-another-225m-more-than-doubles-its-valuation-to-5-3bn)).
+      - name: Orchard Robotics
+        stage: Bought by Deere
+        text: >-
+          Crop-scanning cameras and software; Deere paid $251 million
+          ([AgFunderNews](https://agfundernews.com/deere-paid-251m-for-crop-intelligence-startup-orchard-robotics-filing-shows)).
       - name: Chery
         stage: Announced
         text: >-
