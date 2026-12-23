@@ -11,7 +11,10 @@
   every {{slot}}. Then, in order:
     1. python scripts/2026-12-12_render_pathway.py <issue> --start <d> --end <d> --videos
     2. python scripts/2026-12-09_render_verdicts.py <issue> --start <d> --end <d>
-    3. python scripts/2026-12-13_check_issue.py <issue> --stamp   (read time + layout gate)
+    2b. python scripts/2026-12-19_track_storage.py <issue> --start <d> --end <d> --videos
+    3. python scripts/2026-12-14_check_issue.py <issue> --stamp   (read time + layout gate;
+       a "Coming up" date cell holds the date only: put "Expected:" in the next cell)
+    3b. python scripts/2026-12-21_check_issue_links.py <issue>    (every link opens)
     4. python scripts/2026-12-09_check_ai_patterns.py <issue>     (must say "limits: all pass")
   Where each slot comes from: reports/Energy transition newsletter benchmarks.md, "Ten changes".
   Rules for writing: docs/style_guide.md, section "Issue layout".

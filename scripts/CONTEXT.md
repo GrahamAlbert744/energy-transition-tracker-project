@@ -15,6 +15,7 @@ As of 2026-12-19. Runnable entry points and saved one-off scripts.
   `2026-12-19_track_storage.py` (Storage watch; keeps `data/interim/storage_tracker.csv`; `--list`)
 - Review page: `2026-12-19_render_source_digest.py` ("Your sources" tabs; `--skeleton`, `--list "<tab>"`)
 - Dashboard newsletter gate: `2026-12-20_check_newsletter.py <issue_dir>` (links in window, a source per block, AI check)
+- Issue link check: `2026-12-21_check_issue_links.py <page>` (every href opens; sites that refuse bots are listed to open by hand)
 - Feed probe: `2026-12-20_probe_feeds.py <url> ...` (tests a feed, or finds one a site advertises, before it goes in `sources.yaml`)
 - Issue gates: `2026-12-09_check_ai_patterns.py` (AI writing patterns),
   `2026-12-14_check_issue.py` (read-time stamp and layout v2 check)

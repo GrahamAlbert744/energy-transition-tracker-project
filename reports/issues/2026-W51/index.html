@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transition Brief No. 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<!--
+  Issue 2 (2026-W51), from the layout v2 template. Built with, in order:
+    1. python scripts/2026-12-12_render_pathway.py <issue> --start 2026-12-13 --end 2026-12-20 --videos
+    2. python scripts/2026-12-09_render_verdicts.py <issue> --start 2026-12-13 --end 2026-12-20
+    2b. python scripts/2026-12-19_track_storage.py <issue> --start 2026-12-13 --end 2026-12-20 --videos
+    3. python scripts/2026-12-14_check_issue.py <issue> --stamp   (read time + layout gate)
+    4. python scripts/2026-12-09_check_ai_patterns.py <issue>     (must say "limits: all pass")
+  Where each slot comes from: reports/Energy transition newsletter benchmarks.md, "Ten changes".
+  Rules for writing: docs/style_guide.md, section "Issue layout".
+-->
+<style>
+/* VOICE work: a weekly analyst letter for one reader, calm and exact
+   IDEA a printed research journal issue: one reading column, figures breaking out, margin notes
+   TOP LAYER a five-minute path: ranked top five, number of the week, coming up
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for clean, rose #c2255c for falls, cool grey rules
+   TYPE Spectral 500 for headings + Inter for text and figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5c5a66,#a3a2b4);--rule:light-dark(#e3e2ea,#262838);--blue:light-dark(#1d2bd8,#8c96ff);--rose:light-dark(#c2255c,#ff7aa8);--tint:light-dark(#f3f4ff,#151834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+h3{font-size:19px;margin:22px 0 6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+header .meta{color:var(--mute);font-size:14px;margin:0 0 14px}
+.readtime{color:var(--mute);font-size:13px;margin:-8px 0 14px}
+.first{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:18px;margin:16px 0 0}
+.notw{margin-top:22px;border-top:2px solid var(--ink);padding-top:10px}
+.notw .lab{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+.notw .big{font-family:Spectral,Georgia,serif;font-size:48px;line-height:1.05;font-variant-numeric:tabular-nums;margin:4px 0}
+.notw p{margin:0;font-size:15px}
+.top5{grid-column:1/-1;margin:0;padding:0;list-style:none;counter-reset:t;border-top:2px solid var(--ink)}
+.top5 h2{font-size:20px;margin:12px 0 2px}
+.top5 ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px}
+.top5 li{counter-increment:t;padding:12px 0 12px 34px;border-bottom:1px solid var(--rule);font-size:15px;position:relative}
+.top5 li::before{content:counter(t);position:absolute;left:0;top:8px;font-family:Spectral,Georgia,serif;font-weight:600;font-size:24px;color:var(--blue)}
+.top5 b{display:block;font-family:Spectral,Georgia,serif;font-weight:600;font-size:17px}
+.grp{font-size:13px;font-weight:600;color:var(--blue);margin:14px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.axis{display:flex;justify-content:space-between;margin-left:calc(11em + 10px);margin-right:calc(3.4em + 10px);font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:4px}
+.meters{background:var(--tint);border-radius:6px;padding:20px 22px}
+.meters h2{font-size:22px}
+.meters p.note{color:var(--mute);font-size:13px;margin:12px 0 0}
+.m{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0}
+.m .lab{font-size:14px;line-height:1.25}
+.m .lab small{display:block;color:var(--mute);font-size:13px}
+.m .track{height:14px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--rule) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),color-mix(in srgb,var(--blue) 12%,transparent);border-radius:2px;overflow:hidden}
+.m .fill{height:100%;background:var(--blue)}
+.m .val{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding:12px 0;border-block:1px solid var(--rule)}
+.toc a{text-decoration:none}
+article section{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);padding-top:36px}
+article section>*{grid-column:1}
+article section.wide>*{grid-column:1/-1}
+article p{margin:0 0 12px}
+.kicker{margin:0 0 6px!important}
+.kind{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 7px;border-radius:3px;border:1px solid currentColor;line-height:1.7;white-space:nowrap}
+.kind.news{color:var(--ink)}.kind.comment{color:var(--blue)}.kind.research{color:var(--mute)}.kind.data{color:var(--mute)}.kind.calendar{color:var(--mute)}
+.st{display:inline-block;font-size:12px;padding:0 8px;border-radius:10px;white-space:nowrap;line-height:1.7}
+.st.lead{background:var(--rule);color:var(--ink)}
+.st.holds{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.st.over{border:1px solid var(--rose);color:var(--rose)}
+.st.wrong{background:color-mix(in srgb,var(--rose) 15%,transparent);color:var(--rose)}
+.items{list-style:none;margin:0;padding:0}
+.items li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.items li .kind{margin-right:6px}
+.legend{font-size:13px;color:var(--mute)}
+aside.note{grid-column:2;grid-row:1/span 12;align-self:start;font-size:14px;color:var(--mute);border-left:2px solid var(--blue);padding:4px 0 4px 14px;margin-top:6px}
+aside.note b{color:var(--ink)}
+aside.note p{margin:12px 0 0}
+.mini{margin:0}
+.mini figcaption{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.big{font-family:Spectral,Georgia,serif;font-size:44px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.src{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.up{color:var(--blue)}.down{color:var(--rose)}
+.spark{width:90px;height:24px;display:block}
+.hyp td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.tag.sup{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.tag.ch{background:color-mix(in srgb,var(--rose) 15%,transparent);color:var(--rose)}
+.tag.mix{background:var(--rule);color:var(--ink)}
+.scroll{overflow-x:auto}
+.verdicts td{vertical-align:top}
+.verdicts tr.vgrp th{font-family:Spectral,Georgia,serif;font-size:18px;font-weight:600;color:var(--ink);padding-top:22px;border-bottom:2px solid var(--ink)}
+.verdicts td.sol{font-weight:600;min-width:11em}
+.verdicts td.ev{font-size:13px;min-width:16em}
+.verdicts .where{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.vd{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.vd.strong{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.vd.niche{background:var(--rule);color:var(--ink)}
+.vd.weak{background:color-mix(in srgb,var(--rose) 15%,transparent);color:var(--rose)}
+.new{font-size:12px;font-weight:600;color:var(--blue);white-space:nowrap}
+.thesis{font-size:17px;border-left:3px solid var(--blue);padding-left:12px}
+.pgrp{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.pcard{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:14px;min-width:0}
+.pcard h4{margin:0 0 8px;font-size:16px}
+.pcard dl{margin:0}
+.pcard dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.pcard dd{margin:2px 0 0}
+.pcard .facts{margin:0;padding-left:18px}
+.pcard .facts li{margin:3px 0}
+.pcard .facts.dis li{color:var(--ink)}
+.pcard .chips .vd{margin:0 4px 4px 0;white-space:normal}
+.pcard .wk,.pcard .watch{font-size:13px;color:var(--mute)}
+.pn{font-size:12px;color:var(--mute);white-space:nowrap}
+.stg{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:3px;line-height:1.7;white-space:nowrap;border:1px solid var(--rule);color:var(--mute)}
+.stg.lab{border-style:dashed}
+.stg.pilot{color:var(--ink)}
+.stg.announced{color:var(--ink);background:var(--rule)}
+.stg.commercial{color:var(--blue);border-color:var(--blue)}
+.sitems{margin:0;padding-left:0;list-style:none}
+.sitems li{margin:6px 0;line-height:1.45}
+.sitems .mx{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.screens{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
+.screens b{color:var(--ink)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer #made{color:var(--ink)}
+@media(max-width:900px){.first,article section{grid-template-columns:minmax(0,1fr)}aside.note{grid-column:1;grid-row:auto;margin:8px 0 0}}
+@media(max-width:600px){.hyp thead,.verdicts thead,.cal thead{display:none}.hyp tr,.verdicts tr,.cal tr{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--rule)}.hyp td,.verdicts td,.cal td{border:0;padding:0;min-width:0}.hyp td:first-child{white-space:normal}.spark{width:56px}.co{display:none}table{font-size:13px}th,td{padding:6px 4px}.m{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}.axis{margin-left:calc(8em + 10px);margin-right:calc(3em + 10px)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap first">
+  <div>
+    <p class="meta">The Transition Brief, issue 2 · 13 Dec – 20 Dec 2026</p>
+    <!-- 1. Read time: written by check_issue.py --stamp. Don't edit by hand. -->
+    <p class="readtime"><!-- readtime:start -->6,933 words, about 35 minutes. Five-minute path: the top five, the number of the week and Coming up. The sector cards and verdicts below are reference.<!-- readtime:end --></p>
+    <h1>China's plug-ins took 73.4% of car sales. A US coal plant cost $43 million to sit idle.</h1>
+    <p class="lede">In the first 13 days of December, plug-in cars made up 73.4% of China's retail car sales (<a href="https://cnevpost.com/2026/12/16/china-nev-retail-dec-1-13-2026/">CnEVPost</a>). The same week, Washington state's ratepayers had paid $43 million for a coal plant that federal orders keep open and that does not run (<a href="https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/">Electrek</a>). Between the two sat the week's largest clean-power number, a conditional federal loan of $4.3 billion for Fervo's geothermal plant in Utah (<a href="https://www.energy.gov/node/4861938">Energy Department</a>), and three offshore wind farms sending first or full power to the grid.</p>
+    <!-- 3. Number of the week: one figure, one line on why it matters, a link. -->
+    <div class="notw" id="notw">
+      <p class="lab">Number of the week</p>
+      <div class="big">123.3 GWh</div>
+      <p>EV batteries installed in China in November, the first month above 100 GWh and 31.8% more than a year earlier. That is enough cells for about two million 60 kWh packs in a single month. (<a href="https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/">CnEVPost</a>)</p>
+    </div>
+  </div>
+  <div class="meters" aria-label="Clean shares reported this week">
+    <h2>Clean shares reported this week</h2>
+    <div id="meters"></div>
+    <div class="axis" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></div>
+    <p class="note">Latest period reported this week. Sources in each section.</p>
+  </div>
+  <!-- 2. Top five: ranked by what matters most for the transition and for the market view.
+       Each item stands on its own (someone who reads only this list gets the week) and
+       carries its number and a link. Exactly five. -->
+  <div class="top5" id="top5">
+    <h2>Top five</h2>
+    <ol>
+      <li><b>China's car market.</b> Plug-ins took 73.4% of retail sales and 81.9% of wholesale in 1–13 December. The CPCA expects the retail share to ease to 68.1% for the month as dealers clear fuel cars. (<a href="https://cnevpost.com/2026/12/18/cpca-forecasts-china-dec-nev-retail-1-24-million/">CnEVPost</a>)</li>
+      <li><b>Fervo's loan.</b> A conditional loan commitment of $4.3 billion for Cape Station. Reports of $4.8 billion add $500 million of interest that would be rolled in. (<a href="https://www.energy.gov/node/4861938">Energy Department</a>)</li>
+      <li><b>Offshore wind reaches the grid.</b> Hornsea 3 and East Anglia Three sent first power to the UK grid, and Taiwan's 920 MW Greater Changhua 2b and 4 began commercial operation. (<a href="https://www.offshorewind.biz/2026/12/17/hornsea-3-feeds-first-electricity-into-uk-grid">offshoreWIND.biz</a>)</li>
+      <li><b>Coal by order.</b> A fifth federal emergency order keeps Centralia open, at $43 million to ratepayers so far, and Indiana's orders were renewed a fifth time. (<a href="https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/">Electrek</a>)</li>
+      <li><b>Hydrogen trucks.</b> Norway offered more than €10 million for four truck stations; the winner gave the money back, and Norway has stopped funding truck stations. (<a href="https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/">CleanTechnica</a>)</li>
+    </ol>
+  </div>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sections"><a href="#s1">Geothermal</a><a href="#s2">Wind and coal</a><a href="#authors">Barnard's week</a><a href="#video">On video</a><a href="#digest">Also this week</a><a href="#pathway">Sector by sector</a><a href="#verdicts">What works</a><a href="#storage">Storage watch</a><a href="#markets">Market view</a><a href="#hyp">Hypotheses</a><a href="#coming">Coming up</a></nav>
+
+<article>
+<!-- 6. Every section opens with one label: News (reported facts), Comment (one analyst's or
+     channel's view, including Barnard's week and video), Research (a study or dataset; headline
+     its finding), Data (prices, tables), Calendar. -->
+<section id="s1">
+<p class="kicker"><span class="kind news">News</span></p>
+<h2>Geothermal got a $4.3 billion loan; the water bill is the line nobody priced</h2>
+<p>The Energy Department made a conditional loan commitment of $4.3 billion to Fervo for Cape Station in Utah (<a href="https://www.energy.gov/node/4861938">Energy Department</a>). Canary Media reported $4.8 billion (<a href="https://www.canarymedia.com/articles/geothermal/fervo-loan-doe-energy-dominance-financing-enhanced-geothermal-utah">Canary Media</a>); the difference is up to $500 million of interest that would be added to the loan during construction (<a href="https://axios.com/pro/climate-deals/2026/12/16/fervo-geothermal-doe-loan-cape-station">Axios</a>). No money moves until Fervo meets the conditions.</p>
+<p>The number that matters for the plant's running cost came from Barnard four days later. Fervo's Nevada pilot recovered about 70% of the water it pushed through the rock, mostly 70% to 77% a month in regulatory filings, while Cape Station's plan assumes more than 99% (<a href="https://cleantechnica.com/2026/12/20/fervos-geothermal-pilot-recovered-70-of-its-water-cape-targets-more-than-99/">CleanTechnica</a>). Water lost underground has to be replaced, and in dry western Utah that is a running cost. Eavor's closed-loop design avoids that problem, and it cut the time and cost of its last pair of laterals in Germany by about 70%, yet the project still needs more money (<a href="https://cleantechnica.com/2026/12/14/eavor-is-drilling-faster-its-geothermal-project-still-needs-more-money/">CleanTechnica</a>). Barnard's verdicts put geothermal among the technologies that work in niches (see "What works" below). This week's two stories fit that: drilling costs are falling, and the open question is whether reservoirs at scale behave like the pilots.</p>
+<aside class="note"><b>What to watch.</b> Cape Station's first wells and their monthly water return. If the return comes in near the pilot's 70%, the plant's operating cost goes up; the plan assumes 99%.</aside>
+</section>
+
+<section id="s2">
+<p class="kicker"><span class="kind news">News</span></p>
+<h2>Three wind farms reached the grid while Washington paid coal plants to stand by</h2>
+<p>Hornsea 3 sent its first power to the UK grid (<a href="https://www.offshorewind.biz/2026/12/17/hornsea-3-feeds-first-electricity-into-uk-grid">offshoreWIND.biz</a>), two days after East Anglia Three (<a href="https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid">offshoreWIND.biz</a>). Taiwan's 920 MW Greater Changhua 2b and 4 entered commercial operation (<a href="https://www.offshorewind.biz/2026/12/18/920-mw-taiwanese-offshore-wind-project-enters-commercial-operation">offshoreWIND.biz</a>), and New York's Sunrise Wind is supplying Long Island after the administration tried to halt it (<a href="https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/">Electrek</a>). Nine states sued over the federal buyouts of RWE's offshore leases (<a href="https://www.offshorewind.biz/2026/12/15/nine-states-sue-trump-administration-over-rwe-offshore-wind-lease-buyouts">offshoreWIND.biz</a>).</p>
+<p>On the other side of the ledger, the Energy Department issued a fifth emergency order keeping Washington's Centralia coal plant available, at a cost to ratepayers of at least $43 million so far for a plant that has not been running (<a href="https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/">Electrek</a>), and renewed its orders for two Indiana coal plants a fifth time, according to a Sierra Club release (<a href="https://cleantechnica.com/2026/12/18/a-year-since-first-illegal-order-the-trump-administration-renews-coal-extension-in-indiana-for-a-fifth-time/">CleanTechnica</a>). Data-centre developers are building gas plants off the grid to skip the interconnection queue (<a href="https://www.canarymedia.com/articles/data-centers/off-grid-gas-plants-map-us">Canary Media</a>). The queue is the real constraint here: in a Transport &amp; Environment survey, more than 80% of European ports and airports named the grid connection as their biggest barrier to electrifying (<a href="https://cleantechnica.com/2026/12/16/key-barriers-to-the-electrification-of-european-ports-airports/">CleanTechnica</a>).</p>
+<aside class="note"><b>The denominator.</b> A coal plant held on standby produces no power, so its cost per megawatt-hour delivered is undefined. The $43 million buys an option on capacity, not energy.</aside>
+</section>
+
+<section id="authors">
+<p class="kicker"><span class="kind comment">Comment</span></p>
+<h2>Barnard's week: headline numbers shrink once you count what gets delivered</h2>
+<p>Barnard wrote eight pieces, and most test an announcement against the delivered quantity. Japan is preparing a satellite test that may beam milliwatts of solar power to the ground, while it curtailed 2.5 TWh of solar from panels already on the ground in the first eleven months of 2026 (<a href="https://cleantechnica.com/2026/12/19/japan-wants-to-beam-solar-power-from-orbit-its-already-curtailing-2-5-twh-on-earth/">CleanTechnica</a>). Google's 1 GW of data-centre demand response with five utilities lets some machine-learning jobs wait when the grid is strained, but the computing keeps first call on the power, so the usable flexibility is smaller than 1 GW (<a href="https://cleantechnica.com/2026/12/18/googles-data-centres-have-1-gw-of-demand-response-deals-the-computing-still-comes-first/">CleanTechnica</a>).</p>
+<p>On inland shipping, Dutch barge operators began 2026 paying about €1.40 a litre for renewable diesel against about €0.50 for marine diesel, which in his reading means biofuel can only top up a fleet that batteries mostly carry (<a href="https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/">CleanTechnica</a>). China orders electric cargo ships in batches, backed by freight contracts that make standard hulls and shared battery packs pay; Europe has the rivers but not the contracts (<a href="https://cleantechnica.com/2026/12/15/china-electric-cargo-ships-europe-freight-contracts/">CleanTechnica</a>). Norway's hydrogen truck stations drew a single winner, which handed back more than €10 million after six earlier state-backed stations were never built (<a href="https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/">CleanTechnica</a>). And the only bidder in the seabed-mining auction off American Samoa offered the $3 million minimum on each of two blocks covering 31.5 million acres, with no revenue share for the territory (<a href="https://cleantechnica.com/2026/12/13/american-samoa-seabed-auction-revenue-share/">CleanTechnica</a>).</p>
+</section>
+
+<!-- 4. Video and podcast claims. Every claim carries a status:
+       Lead            not yet checked against a primary source (the default)
+       Checked: holds  the primary source supports it (link it)
+       Checked: overstated  right direction, wrong size or timing
+       Checked: wrong  the primary source contradicts it
+     Raw transcripts stay in data/raw/transcripts/; quote at most one short phrase per issue. -->
+<section id="video">
+<p class="kicker"><span class="kind comment">Comment</span></p>
+<h2>On video and podcasts</h2>
+<p class="legend">Claims from channels and shows, in our words, with a timestamp. A claim is a <span class="st lead">Lead</span> until it is checked against its primary source; then it is <span class="st holds">Checked: holds</span>, <span class="st over">Checked: overstated</span> or <span class="st wrong">Checked: wrong</span>.</p>
+<ul class="items claims">
+  <li><b>The Electric Viking</b> <a href="https://www.youtube.com/watch?v=1glHyqNENAM&amp;t=60">EVs Just Outsold Petrol Cars in Europe</a> [01:00]: over the past twelve months Europe bought more fully electric cars than petrol cars. <span class="st holds">Checked: holds</span> for the EU year to date: battery-electric cars took 23.4% of registrations in January to October, against about 20.8% for petrol (27.7% petrol and diesel combined, less 6.9% diesel) (<a href="https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf">ACEA</a>)</li>
+  <li><b>The Electric Viking</b> <a href="https://www.youtube.com/watch?v=ic8S_BZi1vY">CATL's Sodium-Ion Battery Is Now in Production</a> [no transcript]: CATL has started batch production of sodium-ion cells for the grid, with no lithium or cobalt and a 20-year life. <span class="st lead">Lead</span> This week's feeds carried no CATL statement to check it against.</li>
+  <li><b>Undecided</b> <a href="https://www.youtube.com/watch?v=V4dPmWy1bUc&amp;t=61">Why Solar Canals Cost 2x More</a> [01:01]: solar built over canals costs more than twice the roughly $1 a watt of ground-mounted solar. <span class="st lead">Lead</span></li>
+  <li><b>Just Have a Think</b> <a href="https://www.youtube.com/watch?v=YBBmfWJwnwo&amp;t=434">Vehicle-to-grid</a> [07:14]: a car battery of about 60 kWh, or more than 100 kWh in an electric pickup, can make a separate home battery unnecessary for EV owners. <span class="st lead">Lead</span> The sizes match typical packs; whether a car can actually back up a house depends on the charger and the utility.</li>
+  <li><b>Engineering with Rosie</b> <a href="https://www.youtube.com/watch?v=yxtqAtytYLQ">Australia Built the World's First Big Battery on a Twitter Bet</a>: how a public bet became South Australia's grid battery. <span class="st lead">Lead</span> A history piece; its figures can be checked against the operator's published results.</li>
+</ul>
+</section>
+
+<!-- 5. Standard item format: label, bold outlet, linked headline, one sentence in our words.
+     Attribute claims ("the company says"); give a Research item its finding, not its topic. -->
+<section id="digest">
+<p class="kicker"><span class="kind news">News</span></p>
+<h2>Also this week</h2>
+<ul class="items">
+  <li><span class="kind research">Research</span><b>PV Tech</b> <a href="https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/">Europe to add record 69 GW of solar</a>. SolarPower Europe expects a record 69.2 GW in the EU in 2026, still 5% short of the 2030 path.</li>
+  <li><span class="kind research">Research</span><b>PV Tech</b> <a href="https://www.pv-tech.org/rystad-energy-forecasts-return-growth-pv-2027-end-of-duck-curve/">Rystad forecasts a return to growth</a>. Rystad Energy expects 467 GW of new solar worldwide in 2027, 4% more than 2026, a year in which installations shrank.</li>
+  <li><span class="kind news">News</span><b>CnEVPost</b> <a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CATL wins storage order in Mexico</a>. 1.64 GWh of batteries for La Alegría, Mexico's first gigawatt-hour-scale solar-plus-storage project.</li>
+  <li><span class="kind news">News</span><b>CnEVPost</b> <a href="https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/">US Senate passes Chinese car ban</a>. The bill bars Chinese cars for at least 15 years.</li>
+  <li><span class="kind news">News</span><b>CarNewsChina</b> <a href="https://carnewschina.com/2026/12/18/geely-takes-75-of-volvos-belgian-plant-to-get-around-europes-china-ev-duties/">Geely takes 75% of Volvo's Ghent plant</a>. The stake lets Geely build cars inside the EU's tariff wall.</li>
+  <li><span class="kind news">News</span><b>Electrek</b> <a href="https://electrek.co/2026/12/16/4500-evs-later-bakery-giant-bimbo-has-learned-that-the-truck-is-easy-part/">Bimbo's 4,500 electric trucks</a>. The world's largest bakery runs more than 4,500 electric delivery trucks on three continents and says putting them on the road was the easy part.</li>
+  <li><span class="kind research">Research</span><b>Electrek</b> <a href="https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/">Tesla's robotaxi record, counted Waymo's way</a>. 0.64 injury crashes per million miles for Tesla's small fleet against 0.63 for Waymo, where Tesla claims zero injuries.</li>
+  <li><span class="kind research">Research</span><b>Carbon Brief</b> <a href="https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2">Coal-to-chemicals and China's CO2</a>. A fall in coal-to-chemicals output was a surprise contributor to China's third-quarter drop in emissions.</li>
+  <li><span class="kind news">News</span><b>PV Tech</b> <a href="https://www.pv-tech.org/china-polysilicon-regulation-green-energy-consumption-operations/">China grades polysilicon on green power</a>. A first binding test of the green-power share for one of the most electricity-hungry steps in making panels.</li>
+  <li><span class="kind news">News</span><b>Carbon Brief</b> <a href="https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions">China joins Corsia</a>. The UN scheme asks airlines to offset growth in international aviation emissions.</li>
+  <li><span class="kind news">News</span><b>AgFunderNews</b> <a href="https://agfundernews.com/gas-fermentation-gets-an-80m-boost-as-unibio-jv-advances-saudi-mega-plant">Unibio's $80 million</a>. Funding toward a Saudi plant that grows protein from gas; no measured emissions cut yet.</li>
+</ul>
+</section>
+
+<!-- 7. Sector cards render from references/transition_pathway.yaml, including the
+     "Strongest dissent" line where one is logged. Video items show a Lead label. -->
+<section id="pathway" class="wide">
+<p class="kicker"><span class="kind comment">Comment</span></p>
+<h2>The transition, sector by sector</h2>
+<p>Barnard writes about the whole economy: power, every mode of transport, heavy industry, buildings and the fuels meant to replace oil. Each card gives his view of what wins on engineering and cost in that sector and what doesn't pencil out, the numbers behind the call, the news from this issue's feeds that bears on it and what to watch. Where a credible analyst disagrees on a specific point, the card names them under "Strongest dissent". A card without one has no dissent logged yet. The positions are Barnard's, in our words, and each number links to its source.</p>
+<!-- pathway:start -->
+<p class="thesis">Electrify almost everything with wind, solar, batteries and much more transmission. Use liquid fuels from waste biomass only for the long-haul work batteries can&#x27;t reach. Keep hydrogen for the chemical feedstock jobs it already does. Most fossil demand, and much of shipping&#x27;s cargo, disappears with the fossil economy itself.</p>
+<h3 class="pgrp">Power and grid</h3>
+<div class="pgrid">
+<div class="pcard" id="p-wind_solar">
+<h4>Wind and solar</h4>
+<dl>
+<dt>Wins</dt><dd>Wind and solar are the bulk of new generation and keep beating targets. Much of the growth is now in places official statistics undercount, such as rooftop solar in Africa.</dd>
+<dt>Doesn't pencil out</dt><dd>Nuclear new build as the main source of new clean power.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Africa officially added about 4.5 GW of solar in 2025 but imported about 18.2 GW of modules, plus 12.53 GW more in the first half of 2026. <a href="https://cleantechnica.com/2026/09/02/africa-solar-boom-hidden-official-statistics/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Wind and solar</span> <span class="vd weak" title="weak case">Small modular reactors and new nuclear</span></dd>
+<dt>Strongest dissent</dt><dd><ul class="facts dis"><li><b>Gerard Reid</b> (2026): Predicted lower global wind and solar installations in 2026 than in 2025, and said installations may already have peaked. <a href="https://cleantechnica.com/2026/01/08/the-coming-energy-shakeout-data-centers-lng-esg-and-what-breaks-in-2026/">Source</a></li><li><b>Jesse Jenkins</b> (2018): Argues a grid of only wind and solar would have to be far larger and costlier than one that keeps firm low-carbon plants such as nuclear, geothermal and reservoir hydro. <a href="https://kleinmanenergy.upenn.edu/about/news/a-clean-grid-is-a-diverse-grid/">Source</a></li></ul></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/19/japan-wants-to-beam-solar-power-from-orbit-its-already-curtailing-2-5-twh-on-earth/">Japan Wants to Beam Solar Power From Orbit. It’s Already Curtailing 2.5 TWh on Earth.</a> (CleanTechnica); <a href="https://www.canarymedia.com/articles/solar/california-tax-hike-for-solar-batteries">California homes and businesses face tax hike for solar and batteries</a> (Canary Media); <a href="https://www.canarymedia.com/articles/solar/floating-solar-ohio-reservoirs">Floating solar is on the rise on Ohio reservoirs</a> (Canary Media) <span class="pn">+72 more</span></dd>
+<dt>Watch</dt><dd class="watch">Annual solar and wind additions against targets; Module import data against reported installations; Curtailment and negative-price hours.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-grid">
+<h4>Transmission and grids</h4>
+<dl>
+<dt>Wins</dt><dd>Build transmission (standard 2 GW HVDC links, reconductoring, dynamic line rating) and treat flexibility claims with care. The bottleneck is planning and permitting, not hardware.</dd>
+<dt>Doesn't pencil out</dt><dd>Counting enrolled customer load as if it were dependable flexibility.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>A California aggregator managed more than 300 MW of customer load, but evaluators measured about 34 MW of average reduction per dispatched event hour. <a href="https://cleantechnica.com/2026/12/12/californias-300-mw-of-customer-load-wasnt-300-mw-of-grid-flexibility/">Barnard</a></li><li>Europe is standardizing on 2 GW, 525 kV HVDC as a repeatable building block. <a href="https://cleantechnica.com/2026/08/20/2-gw-hvdc-standard-grid-controls/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">HVDC, reconductoring and dynamic line rating</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://www.canarymedia.com/articles/data-centers/off-grid-gas-plants-map-us">Data centers are fueling a boom in off-grid gas plants. Here’s where.</a> (Canary Media); <a href="https://www.offshorewind.biz/2026/12/14/irish-tso-seeks-maritime-area-consent-for-900-mw-offshore-wind-grid-connection">Irish TSO Seeks Maritime Area Consent for 900 MW Offshore Wind Grid Connection</a> (offshoreWIND.biz); <a href="https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid">First Power from East Anglia Three Reaches UK Grid</a> (offshoreWIND.biz) <span class="pn">+9 more</span></dd>
+<dt>Watch</dt><dd class="watch">Transmission km approved and built; Interconnection queue times; Measured (not enrolled) demand response.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-storage">
+<h4>Grid storage</h4>
+<dl>
+<dt>Wins</dt><dd>Lithium batteries take most new grid storage and are stretching to 8 to 18 hour durations. Pumped hydro stays large where geography allows.</dd>
+<dt>Doesn't pencil out</dt><dd>Gravity blocks, rail gravity and most novel long-duration schemes.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Global battery storage additions reached 108 GW in 2025, and stationary pack prices fell to about $70/kWh. <a href="https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/">Barnard</a></li><li>ARES&#x27; Nevada rail-gravity demonstrator moves about 340 tonnes of cars up roughly 36 m to store about 33 kWh. <a href="https://cleantechnica.com/2026/09/13/rail-gravity-storage-a-train-wreck/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Grid-scale lithium batteries</span> <span class="vd niche" title="niche">Pumped hydro</span> <span class="vd weak" title="weak case">Gravity blocks, dense-fluid hydro and most new long-duration storage</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://www.pv-tech.org/data-centre-demand-texas-solar-plus-storage-ercot-oci/">Texas solar-plus-storage developers weigh BESS economics against data centre-driven demand</a> (PV Tech); <a href="https://www.pv-tech.org/statkraft-verano-progress-solar-plus-storage-projects-in-chile/">Statkraft, Verano progress solar-plus-storage projects in Chile</a> (PV Tech); <a href="https://www.pv-tech.org/seci-invites-bids-1-2gw-4-8gwh-solar-plus-bess-ladakh/">SECI tenders for 1.2GW/4.8GWh solar-plus-BESS in Ladakh</a> (PV Tech) <span class="pn">+2 more</span></dd>
+<dt>Watch</dt><dd class="watch">GW and GWh of batteries added; Average battery duration; Long-duration storage procurements by technology.</dd>
+</dl>
+</div>
+</div>
+<h3 class="pgrp">Transport</h3>
+<div class="pgrid">
+<div class="pcard" id="p-cars">
+<h4>Cars</h4>
+<dl>
+<dt>Wins</dt><dd>Battery cars win on lifecycle emissions and cost. Retiring working gasoline cars early for EVs is usually greener, so scrappage incentives make sense.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen cars, and the idea that the greenest car is the one already built.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>A new UC Santa Cruz and UC Santa Barbara lifecycle study finds that replacing a working gasoline car with an EV is usually greener than running the old car out. <a href="https://cleantechnica.com/2026/08/16/scrapping-working-gas-car-for-ev-can-be-greener/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd weak" title="weak case">Hydrogen trucks, buses, cars and forklifts</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/15/china-electric-cargo-ships-europe-freight-contracts/">China Is Ordering Electric Cargo Ships in Batches. Europe Needs the Freight Contracts.</a> (CleanTechnica); <a href="https://cnevpost.com/2026/12/14/tesla-site-adds-china-fsd-subscription-regions/">Tesla adds China to FSD subscription regions while local site still only offers $9,540 buyout</a> (CnEVPost); <a href="https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/">Top EV battery makers&#x27; market share in China in November 2026: CATL 42.74%, BYD 18.65%</a> (CnEVPost) <span class="pn">+74 more</span></dd>
+<dt>Watch</dt><dd class="watch">Battery-electric share of new car sales by market; Plug-in hybrid share inside plug-ins; Used-EV prices.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-trucks">
+<h4>Trucks and freight</h4>
+<dl>
+<dt>Wins</dt><dd>Battery trucks take freight as a system, with depots, corridors, megawatt charging and battery swapping. China is moving fastest.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen trucks, LNG trucks and diesel&#x27;s long tail in oil forecasts.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Battery-electric trucks took 49.8% of China&#x27;s new domestic heavy-truck registrations in September 2026; 36 of 65,800 were hydrogen. <a href="https://cleantechnica.com/2026/11/17/china-electric-heavy-trucks-diesel-lng-freight-economics/">Barnard</a></li><li>China targets 40% new-energy heavy-truck sales by 2030 and about 18% of highway freight volume. <a href="https://cleantechnica.com/2026/07/14/china-electric-trucks-breaking-oil-forecasts/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Battery-electric trucks</span> <span class="vd weak" title="weak case">Hydrogen trucks, buses, cars and forklifts</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/15/china-electric-cargo-ships-europe-freight-contracts/">China Is Ordering Electric Cargo Ships in Batches. Europe Needs the Freight Contracts.</a> (CleanTechnica); <a href="https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/">Norway Stopped Funding Hydrogen Truck Stations. It Is Still Backing Hydrogen Ships.</a> (CleanTechnica); <a href="https://electrek.co/2026/12/15/this-adorable-new-16k-electric-mini-pickup-truck-is-actually-street-legal/">This adorable new $16k electric mini pickup truck is actually street legal</a> (Electrek) <span class="pn">+10 more</span></dd>
+<dt>Watch</dt><dd class="watch">Battery share of heavy-truck registrations (China; EU; US); Megawatt chargers installed; Hydrogen truck trials and station closures.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-transit">
+<h4>Buses and public transit</h4>
+<dl>
+<dt>Wins</dt><dd>Battery and trolley buses. Depots, grid connections and chargers must be planned to serve the routes through several operating contracts, because they outlast any one operator.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen buses, which keep failing on fuel supply, reliability and cost.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Forty-three Wrightbus hydrogen buses were withdrawn after a December 2025 fire in Crawley; a year later the survivors were still out of regular service and diesels were hired in. <a href="https://cleantechnica.com/2026/12/09/wrightbus-hydrogen-buses-battery-supplier/">Barnard</a></li><li>Bus operating contracts run five to seven years, while depots and grid connections last decades. <a href="https://cleantechnica.com/2026/11/05/electric-bus-contract-depot-access-second-operator/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd weak" title="weak case">Hydrogen trucks, buses, cars and forklifts</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://electrek.co/2026/12/19/cincinnati-ohio-deploys-its-first-ever-battery-electric-transit-bus/">Cincinnati, Ohio deploys its first ever battery electric transit bus</a> (Electrek)</dd>
+<dt>Watch</dt><dd class="watch">Electric bus orders vs hydrogen bus orders; Hydrogen fleets withdrawn or idle; Depot grid connections built.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-rail">
+<h4>Rail</h4>
+<dl>
+<dt>Wins</dt><dd>Overhead electrification on busy lines, batteries on gaps and branches. Electric freight rail is proven technology; the question is where catenary pays first.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen trains, and studies that price wiring a whole network at once.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>An AAR-commissioned HDR study put full US Class I catenary at $870 billion to $1.1 trillion, yet the report itself says the system is technically feasible. <a href="https://cleantechnica.com/2026/09/06/freight-rail-electrification-study-wrong-question/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Battery and overhead-electric trains</span> <span class="vd weak" title="weak case">Hydrogen trains</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://electrek.co/2026/12/19/frances-new-100-mph-electric-sleeper-trains-dont-quit-when-the-cables-end/">France’s new 100-mph electric sleeper trains don’t quit when the cables end</a> (Electrek)</dd>
+<dt>Watch</dt><dd class="watch">Km of line electrified; Battery train and locomotive orders; Hydrogen train fleet utilization.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-inland_shortsea">
+<h4>Inland and short-sea shipping</h4>
+<dl>
+<dt>Wins</dt><dd>Battery-electric barges, ferries and port craft, with swappable battery containers run as a service business. Start with the busiest vessels, not the easiest.</dd>
+<dt>Doesn't pencil out</dt><dd>HVO and methanol for inland freight once observed market prices replace model prices.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>At October 2026 Dutch market prices, HVO propulsion for a 110 m inland vessel costs €2,515/day, and battery swapping is €551/day cheaper. <a href="https://cleantechnica.com/2026/11/25/inland-shipping-hvo-prices-battery-swapping/">Barnard</a></li><li>A busier inland barge displaces 2.8 times the diesel of an easy port shuttle for about €200,000 more owner capital. <a href="https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Battery ferries, barges and short-sea ships</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/">Dutch Renewable Diesel Prices Show Why Barges Need More Than Biofuels</a> (CleanTechnica); <a href="https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/">Candela raises another €25 million to scale its flying electric ferries around the world</a> (Electrek)</dd>
+<dt>Watch</dt><dd class="watch">Battery-swap hubs and containers in service; Electric barge and ferry orders; HVO market price vs swap cost.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-deep_sea">
+<h4>Deep-sea shipping</h4>
+<dl>
+<dt>Wins</dt><dd>Shrink the problem first. About half of shipping energy moves coal, oil and gas, which decline with the fossil economy. Batteries take short routes, and biofuels (including biomethanol) cover the long-haul remainder.</dd>
+<dt>Doesn't pencil out</dt><dd>Ammonia, hydrogen and e-fuel fleets sized to today&#x27;s bunker demand; shipboard carbon capture.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Fossil fuels are about 40% of maritime tonnage but about half of maritime freight energy in his model, because they are long-haul bulk trades. <a href="https://cleantechnica.com/2026/06/16/shipping-freight-energy-fossil-cargo/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd niche" title="niche">Biofuels for deep-sea shipping and long-haul flights</span> <span class="vd weak" title="weak case">Ammonia and synthetic e-fuels as ship fuel</span> <span class="vd weak" title="weak case">Direct air capture, and capture on dilute flue gas or ships</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://www.offshorewind.biz/2026/12/14/irish-tso-seeks-maritime-area-consent-for-900-mw-offshore-wind-grid-connection">Irish TSO Seeks Maritime Area Consent for 900 MW Offshore Wind Grid Connection</a> (offshoreWIND.biz); <a href="https://electrek.co/2026/12/19/i-turned-a-shipping-container-into-an-off-grid-solar-powered-shed-heres-how-easy-it-was/">I turned a shipping container into an off-grid solar-powered shed. Here’s how easy it was</a> (Electrek)</dd>
+<dt>Watch</dt><dd class="watch">Fossil cargo volumes; Dual-fuel orders vs actual low-carbon fuel supplied; IMO carbon pricing.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-aviation">
+<h4>Aviation</h4>
+<dl>
+<dt>Wins</dt><dd>Batteries and hybrids work up from small regional aircraft. High-speed rail takes dense city pairs. Biofuels supply long-haul jet fuel, at a cost passengers will see in fares.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen aircraft, eVTOL air taxis and synthetic kerosene at scale.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>COMAC&#x27;s 19-seat CE-25A flew crewed for the first time on November 14, 2026; its advertised range is up to 400 km. <a href="https://cleantechnica.com/2026/12/01/chinas-new-electric-airliner-could-serve-the-places-high-speed-rail-misses/">Barnard</a></li><li>China&#x27;s high-speed rail network reached about 50,400 km at the end of 2025. <a href="https://cleantechnica.com/2026/09/19/china-electric-aviation-transport-system/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd niche" title="niche">Battery and hybrid regional aircraft</span> <span class="vd weak" title="weak case">Hydrogen aircraft and eVTOL air taxis</span> <span class="vd niche" title="niche">Biofuels for deep-sea shipping and long-haul flights</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions">Q&amp;A: Why China is joining ‘Corsia’ – and what it means for aviation emissions</a> (Carbon Brief); <a href="https://cnevpost.com/2026/12/17/catl-stake-in-autoflight/">CATL holds 30.40% stake in eVTOL maker AutoFlight, filing shows</a> (CnEVPost); <a href="https://cleantechnica.com/2026/12/16/key-barriers-to-the-electrification-of-european-ports-airports/">Key Barriers to the Electrification of European Ports &amp; Airports</a> (CleanTechnica)</dd>
+<dt>Watch</dt><dd class="watch">Electric and hybrid aircraft certifications; SAF share of jet fuel and its price; eVTOL and hydrogen-aviation funding and failures.</dd>
+</dl>
+</div>
+</div>
+<h3 class="pgrp">Industry and materials</h3>
+<div class="pgrid">
+<div class="pcard" id="p-steel">
+<h4>Steel and iron</h4>
+<dl>
+<dt>Wins</dt><dd>Scrap-fed electric arc furnaces do most of the work as the world&#x27;s scrap pool grows. Clean primary iron is a large but bounded share.</dd>
+<dt>Doesn't pencil out</dt><dd>Treating steel as a hydrogen market, and assuming a lasting European green-steel price premium.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>World crude steel output was about 1.88 billion tonnes in 2024, at about 2.18 t CO2e per tonne (Worldsteel). <a href="https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Scrap-fed electric arc furnace steel</span> <span class="vd weak" title="weak case">Hydrogen pipelines, imports and power-to-gas</span></dd>
+<dt>Strongest dissent</dt><dd><ul class="facts dis"><li><b>Chris Goodall</b> (2023): Expects hydrogen reduction and metal oxide electrolysis to undercut the coal blast furnace within a few years on cheap renewable power, and says a carbon price of $100 a tonne would make coal steel entirely uneconomic. <a href="https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis">Source</a></li></ul></dd>
+<dt>This week</dt><dd class="wk">Nothing tagged in this week's feeds.</dd>
+<dt>Watch</dt><dd class="watch">EAF share of output; Scrap availability; Green iron import deals; Hydrogen-DRI projects delayed or cancelled.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-cement">
+<h4>Cement and concrete</h4>
+<dl>
+<dt>Wins</dt><dd>Use less Portland clinker through better design, substitute materials and lower demand as China&#x27;s building boom passes. Capture carbon only on the pure CO2 from limestone calcination.</dd>
+<dt>Doesn't pencil out</dt><dd>The search for one miracle cement.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>China&#x27;s first build of infrastructure and property is past its peak, which lowers future cement demand. <a href="https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd niche" title="niche">Carbon capture at pure CO2 streams</span></dd>
+<dt>This week</dt><dd class="wk">Nothing tagged in this week's feeds.</dd>
+<dt>Watch</dt><dd class="watch">Clinker ratio; China cement output; Kiln capture projects at pure-stream sites.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-chemicals">
+<h4>Ammonia, fertilizer and chemicals</h4>
+<dl>
+<dt>Wins</dt><dd>Replace grey hydrogen in existing ammonia and refining with green hydrogen where it is already a feedstock. Cut fertilizer need with biology and better application.</dd>
+<dt>Doesn't pencil out</dt><dd>Ammonia as an energy carrier or imported fuel.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Nitrogen fertilizer will be cut by a stack of technologies (microbes, retention, root and plant breeding), not one. <a href="https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/">Barnard</a></li><li>European hydrogen use in his 2050 scenario is 1.887 Mt a year, rising to 5.119 Mt only if cheaper industrial options are blocked. <a href="https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd weak" title="weak case">Ammonia and synthetic e-fuels as ship fuel</span> <span class="vd weak" title="weak case">Hydrogen pipelines, imports and power-to-gas</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2">Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2</a> (Carbon Brief)</dd>
+<dt>Watch</dt><dd class="watch">Green ammonia replacing grey at existing plants; Ammonia-as-fuel projects; Fertilizer prices vs gas prices.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-aluminum_metals">
+<h4>Aluminum, mining and battery materials</h4>
+<dl>
+<dt>Wins</dt><dd>Electrify smelting on clean power, recycle more, and judge new mining on all of its products, not just the one in demand.</dd>
+<dt>Doesn't pencil out</dt><dd>Seabed mining as a battery-metals business.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>China made 45.02 Mt of primary aluminum in 2025 (+2.4%), so its emissions peak depends on cleaner power per tonne, not a production cap. <a href="https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/">Barnard</a></li><li>The Metals Company&#x27;s own projection gets only 17% of revenue from copper; nickel, manganese and cobalt carry the rest. <a href="https://cleantechnica.com/2026/12/04/the-battery-boom-does-not-make-seabed-mining-a-good-metals-business/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd weak" title="weak case">Seabed mining for battery metals</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/13/american-samoa-seabed-auction-revenue-share/">A $6 Million Seabed Mining Auction, and No Revenue Share for American Samoa</a> (CleanTechnica); <a href="https://newatlas.com/energy/tmf-graphite-production-process/">New battery tech could enable 4-min charging while slashing costs by 80%</a> (New Atlas (energy)); <a href="https://electrek.co/2026/12/20/million-pound-monster-cats-new-2682-hp-mining-machine-can-move-mountains/">Million pound monster: Cat’s new 2,682 hp mining machine can move mountains</a> (Electrek) <span class="pn">+2 more</span></dd>
+<dt>Watch</dt><dd class="watch">China aluminum output and power mix; Copper supply gap estimates; Seabed mining permits and financing.</dd>
+</dl>
+</div>
+</div>
+<h3 class="pgrp">Buildings and heat</h3>
+<div class="pgrid">
+<div class="pcard" id="p-buildings">
+<h4>Buildings and heat pumps</h4>
+<dl>
+<dt>Wins</dt><dd>Heat pumps in homes and industry, and district heating from shallow geothermal and seasonal storage where buildings are dense.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen for home heating and cooking.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Industrial heat pumps on moderate-depth aquifers are already cutting fossil heat in Germany and New Zealand. <a href="https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd strong" title="strong case">Heat pumps (homes, buses and industry)</span> <span class="vd weak" title="weak case">Hydrogen for home heating</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/15/washington-adopts-commercial-energy-code-amendments-advancing-electrification-affordability/">Washington Adopts Commercial Energy Code Amendments, Advancing Electrification &amp; Affordability</a> (CleanTechnica); <a href="https://electrek.co/2026/12/17/mitsubishi-heat-pump-owners-can-now-get-paid-to-help-the-grid/">Mitsubishi heat pump owners can now get paid to help the grid</a> (Electrek)</dd>
+<dt>Watch</dt><dd class="watch">Heat-pump sales vs gas boilers; District-heating buildouts; Hydrogen heating trials ending.</dd>
+</dl>
+</div>
+</div>
+<h3 class="pgrp">Fuels, hydrogen and carbon</h3>
+<div class="pgrid">
+<div class="pcard" id="p-hydrogen">
+<h4>Hydrogen</h4>
+<dl>
+<dt>Wins</dt><dd>Hydrogen is a tonnes market for chemicals, not an energy market. Make the existing feedstock demand green, and stop building for energy demand that isn&#x27;t there.</dd>
+<dt>Doesn't pencil out</dt><dd>Hydrogen for transport, heat and power, and pipelines built ahead of customers.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Resato, with about 35% of Europe&#x27;s hydrogen fuelling market, was declared bankrupt on October 20; ITM Power bought its technology for about €3 million. <a href="https://cleantechnica.com/2026/11/29/resato-hydrogen-refuelling-stations-closure-risk/">Barnard</a></li><li>Europe&#x27;s H2Haul truck trial cost €28.1 million, ran 95 months against 60, and logged about a fifth of its driving target. <a href="https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd weak" title="weak case">Hydrogen trucks, buses, cars and forklifts</span> <span class="vd weak" title="weak case">Hydrogen trains</span> <span class="vd weak" title="weak case">Hydrogen for home heating</span> <span class="vd weak" title="weak case">Hydrogen pipelines, imports and power-to-gas</span></dd>
+<dt>Strongest dissent</dt><dd><ul class="facts dis"><li><b>Thunder Said Energy (Rob West)</b> (2023): Claims steel made by direct reduction with blue hydrogen could cut CO2 about 75% against blast furnaces and earn 20% returns at $550-600 a tonne. Teaser only; the model is paywalled. <a href="https://thundersaidenergy.com/?p=65203">Source</a></li></ul></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/16/norway-hydrogen-truck-stations-enova-ships/">Norway Stopped Funding Hydrogen Truck Stations. It Is Still Backing Hydrogen Ships.</a> (CleanTechnica); <a href="https://electrek.co/2026/12/14/kias-first-hydrogen-powered-ev-carnival-images/">Kia’s first hydrogen-powered EV spotted, and it’s a Carnival [Images]</a> (Electrek); <a href="https://www.offshorewind.biz/2026/12/14/denmark-and-morocco-sign-partnership-agreement-on-offshore-wind-green-hydrogen">Denmark and Morocco Sign Partnership Agreement on Offshore Wind, Green Hydrogen</a> (offshoreWIND.biz) <span class="pn">+1 more</span></dd>
+<dt>Watch</dt><dd class="watch">Project cancellations vs final investment decisions; Station closures; Electrolyzer deployment vs targets; Grey-to-green feedstock switches.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-biofuels">
+<h4>Biofuels and e-fuels</h4>
+<dl>
+<dt>Wins</dt><dd>Waste-biomass fuels (HVO, biodiesel, biomethanol) for aviation and deep-sea shipping only, because sustainable feedstock is limited.</dd>
+<dt>Doesn't pencil out</dt><dd>Synthetic e-fuels made from hydrogen and captured CO2.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Aviation competes for the oils and fats used for renewable diesel, leaving other feedstocks for marine alcohol fuels. <a href="https://cleantechnica.com/2026/11/24/rotterdams-methanol-expansion-is-not-an-inland-shipping-fuel-strategy/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd niche" title="niche">Biofuels for deep-sea shipping and long-haul flights</span> <span class="vd weak" title="weak case">Ammonia and synthetic e-fuels as ship fuel</span></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/">Dutch Renewable Diesel Prices Show Why Barges Need More Than Biofuels</a> (CleanTechnica)</dd>
+<dt>Watch</dt><dd class="watch">HVO and SAF prices; Feedstock supply; E-fuel plant cancellations.</dd>
+</dl>
+</div>
+<div class="pcard" id="p-carbon_capture">
+<h4>Carbon capture and removal</h4>
+<dl>
+<dt>Wins</dt><dd>Capture only from nearly pure CO2 streams next to storage with a real carbon price behind them.</dd>
+<dt>Doesn't pencil out</dt><dd>Direct air capture, capture on dilute flue gas, and shipboard capture.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>Climeworks&#x27; flagship captured about 105 tonnes in total from a plant rated at 40,000 tonnes a year. <a href="https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/">Barnard</a></li></ul></dd>
+<dt>His verdicts</dt><dd class="chips"><span class="vd niche" title="niche">Carbon capture at pure CO2 streams</span> <span class="vd weak" title="weak case">Direct air capture, and capture on dilute flue gas or ships</span></dd>
+<dt>This week</dt><dd class="wk">Nothing tagged in this week's feeds.</dd>
+<dt>Watch</dt><dd class="watch">Tonnes actually stored vs rated capacity; Project cancellations; Carbon price levels.</dd>
+</dl>
+</div>
+</div>
+<h3 class="pgrp">Markets, policy and the fossil decline</h3>
+<div class="pgrid">
+<div class="pcard" id="p-oil_gas_coal">
+<h4>Oil, gas and coal decline</h4>
+<dl>
+<dt>Wins</dt><dd>Fossil demand falls from the freight end as well as from cars. China&#x27;s electric trucks are already breaking the diesel growth in oil forecasts.</dd>
+<dt>Doesn't pencil out</dt><dd>Forecasts and new infrastructure that assume rising road-fuel demand.</dd>
+<dt>The numbers</dt><dd><ul class="facts"><li>China&#x27;s battery heavy trucks rose from about 13% of registrations in 2024 to 28% in 2025 and nearly 38% in January to September 2026. <a href="https://cleantechnica.com/2026/11/17/china-electric-heavy-trucks-diesel-lng-freight-economics/">Barnard</a></li></ul></dd>
+<dt>This week</dt><dd class="wk"><a href="https://cleantechnica.com/2026/12/17/dutch-renewable-diesel-prices-show-why-barges-need-more-than-biofuels/">Dutch Renewable Diesel Prices Show Why Barges Need More Than Biofuels</a> (CleanTechnica); <a href="https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2">Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2</a> (Carbon Brief); <a href="https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/">Energy Dept has forced WA to pay $43m to keep a nonworking coal plant open</a> (Electrek) <span class="pn">+19 more</span></dd>
+<dt>Watch</dt><dd class="watch">China diesel and gasoline demand; Coal generation by month; LNG import contracts.</dd>
+</dl>
+</div>
+</div>
+<!-- pathway:end -->
+</section>
+
+<section id="verdicts" class="wide">
+<p class="kicker"><span class="kind comment">Comment</span></p>
+<h2>What works and what doesn't: Barnard's engineering calls</h2>
+<p>These are Barnard's calls on the main options, each linked to the article that makes the case. The one-line reasons are our summaries. A strong case means good engineering and good economics at scale. A weak case means one or both fail for the job the technology is being sold for. The calls rate technologies. They say nothing about any company's shares, which are in the market view below.</p>
+<!-- verdicts:start -->
+<div class="scroll"><table class="verdicts">
+<thead><tr><th>Solution</th><th>Verdict</th><th>Why</th><th>Barnard's evidence</th></tr></thead>
+<tbody>
+<tr class="vgrp"><th colspan="4">Strong case (8)</th></tr>
+<tr class="strong"><td class="sol">Battery-electric trucks</td><td><span class="vd strong">Strong case</span></td><td>Battery trucks are winning freight on cost and are scaling as a system in China and Europe; hydrogen trucks keep losing the same comparisons. <span class="where">Depot-based and corridor freight first; charging-as-a-service and battery swapping lower the entry cost.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/12/03/catl-octopus-trucking-fleets-battery-swapping/">CATL and Octopus Want Trucking Fleets to Stop Buying Batteries</a><br><a href="https://cleantechnica.com/2026/06/29/china-electric-trucks-freight-system/">China Just Made Electric Trucks A Freight System, Not A Vehicle Category</a></td></tr>
+<tr class="strong"><td class="sol">Battery and overhead-electric trains</td><td><span class="vd strong">Strong case</span></td><td>Operators reorder battery trains after running them; hydrogen fleets post low utilization and are propped up by leased diesels. <span class="where">Partly electrified lines; full overhead wire on busy corridors.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/08/07/hydrogen-trains-vs-battery-trains-fleet-data/">Hydrogen Trains Get Headlines. Battery Trains Get Used.</a></td></tr>
+<tr class="strong"><td class="sol">Battery ferries, barges and short-sea ships</td><td><span class="vd strong">Strong case</span></td><td>A Nature-family study puts about 30% of maritime energy use in a technically electrifiable wedge by 2030, and about 90% of that wedge is already economic. <span class="where">Ferries, inland barges, port and coastal craft; busier vessels displace more diesel per euro.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/">A Busier Electric Barge Can Displace 2.8 Times the Diesel for €200,000 More</a><br><a href="https://cleantechnica.com/2026/06/09/maritime-battery-electrification-fuel-demand/">Batteries Don&#x27;t Need To Electrify Every Ship To Reshape Shipping Fuels</a></td></tr>
+<tr class="strong"><td class="sol">Wind and solar</td><td><span class="vd strong">Strong case</span></td><td>China&#x27;s decade-long natural experiment shows both scaling far faster than nuclear, even after adjusting for capacity factor.</td><td class="ev"><a href="https://cleantechnica.com/2026/07/25/china-renewable-targets-nuclear-delivery/">China Keeps Beating Renewable Targets And Missing Nuclear Ones</a><br><a href="https://cleantechnica.com/2021/09/05/a-decade-of-wind-solar-nuclear-in-china-shows-clear-scalability-winners/">A Decade Of Wind, Solar, &amp; Nuclear In China Shows Clear Scalability Winners</a></td></tr>
+<tr class="strong"><td class="sol">Grid-scale lithium batteries</td><td><span class="vd strong">Strong case</span></td><td>Pack prices near $70/kWh and 108 GW added in 2025; batteries are stretching into 8-18 hour durations once reserved for other storage.</td><td class="ev"><a href="https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/">The Grid Needs Storage, Not Every Storage Idea</a></td></tr>
+<tr class="strong"><td class="sol">HVDC, reconductoring and dynamic line rating</td><td><span class="vd strong">Strong case</span></td><td>2 GW HVDC links are now standard products, and grid-enhancing tools add capacity on existing corridors; the bottleneck is planning and interoperability, not hardware.</td><td class="ev"><a href="https://cleantechnica.com/2026/08/20/2-gw-hvdc-standard-grid-controls/">2 GW HVDC Is Becoming Standard. The Rest Of The Grid Isn&#x27;t.</a><br><a href="https://cleantechnica.com/2026/03/10/unlocking-existing-grid-capacity-with-dynamic-line-rating/">Unlocking Existing Grid Capacity With Dynamic Line Rating</a></td></tr>
+<tr class="strong"><td class="sol">Heat pumps (homes, buses and industry)</td><td><span class="vd strong">Strong case</span></td><td>Three-plus units of heat per unit of electricity; industrial heat pumps on moderate-depth aquifers are already cutting fossil heat in Germany and New Zealand.</td><td class="ev"><a href="https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/">Beyond the Hype: A Clear-Eyed Look at Geothermal&#x27;s Role in the Energy Transition</a><br><a href="https://cleantechnica.com/2025/03/25/geothermal-heat-pumps-are-quietly-undermining-fossil-industrial-heat/">Geothermal &amp; Heat Pumps Are Quietly Undermining Fossil Industrial Heat</a></td></tr>
+<tr class="strong"><td class="sol">Scrap-fed electric arc furnace steel</td><td><span class="vd strong">Strong case</span></td><td>Mature equipment that grows with the world&#x27;s scrap pool; steel is a route change led by scrap, with clean primary iron a large but bounded share, not a hydrogen market.</td><td class="ev"><a href="https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/">Steel Needs A Route Transition, Not A Hydrogen Story</a></td></tr>
+<tr class="vgrp"><th colspan="4">Works in niches (5)</th></tr>
+<tr class="niche"><td class="sol">Biofuels for deep-sea shipping and long-haul flights</td><td><span class="vd niche">Works in niches</span></td><td>Long routes still need dense liquid fuel, and biodiesel, HVO and biomethanol from waste biomass beat synthetic e-fuels on cost; supply is the limit, so use them only where batteries cannot reach. <span class="where">Ocean shipping and long-haul aviation.</span></td><td class="ev"><a href="https://cleantechnica.com/2025/07/02/mea-culpa-biomethanol-will-be-a-major-shipping-fuel/">Mea Culpa: Biomethanol Will Be A Major Shipping Fuel</a><br><a href="https://cleantechnica.com/2023/09/28/biofuels-vs-synthetic-fuels-the-five-points-that-favor-waste-biomass-to-fuels/">Biofuels Vs Synthetic Fuels: The Five Points That Favor Waste Biomass To Fuels</a></td></tr>
+<tr class="niche"><td class="sol">Battery and hybrid regional aircraft</td><td><span class="vd niche">Works in niches</span></td><td>Aimed at existing regional routes and airports, so the system around the aircraft already exists; certification and airline economics are still unproven. <span class="where">Short regional routes, working up from small aircraft.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/12/01/chinas-new-electric-airliner-could-serve-the-places-high-speed-rail-misses/">China&#x27;s New Electric Airliner Could Serve the Places High-Speed Rail Misses</a><br><a href="https://cleantechnica.com/2026/08/22/heart-aerospace-x1-electric-aviation-transition/">Heart Aerospace Just Flew The Aviation Transition Investors Should Be Putting Billions Into</a></td></tr>
+<tr class="niche"><td class="sol">Pumped hydro</td><td><span class="vd niche">Works in niches</span></td><td>Mature bulk storage with long lives, but it is civil works that needs the right geography, water and a decade of development. <span class="where">Sites with good head and reservoirs; China is building about 218 GW.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/">The Grid Needs Storage, Not Every Storage Idea</a></td></tr>
+<tr class="niche"><td class="sol">Geothermal</td><td><span class="vd niche">Works in niches</span></td><td>Conventional geothermal power is excellent where the geology is; shallow geothermal heat, district heating and heat pumps scale well; enhanced geothermal and closed-loop systems have not shown solar-style learning.</td><td class="ev"><a href="https://cleantechnica.com/2025/11/27/exposing-the-learning-curve-myth-why-enhanced-geothermal-cannot-follow-solars-cost-trajectory/">Exposing the Learning-Curve Myth: Why Enhanced Geothermal Cannot Follow Solar&#x27;s Cost Trajectory</a><br><a href="https://cleantechnica.com/2025/09/25/beyond-the-hype-a-clear-eyed-look-at-geothermals-role-in-the-energy-transition/">Beyond the Hype: A Clear-Eyed Look at Geothermal&#x27;s Role in the Energy Transition</a></td></tr>
+<tr class="niche"><td class="sol">Carbon capture at pure CO2 streams</td><td><span class="vd niche">Works in niches</span></td><td>Sensible only where the stream is nearly pure (ethanol, ammonia, cement calcination, biogas), storage is close and a real carbon price pays for it.</td><td class="ev"><a href="https://cleantechnica.com/2025/11/06/the-realistic-future-of-carbon-capture-pure-streams-right-locations-smart-uses/">The Realistic Future Of Carbon Capture: Pure Streams, Right Locations, Smart Uses</a></td></tr>
+<tr class="vgrp"><th colspan="4">Weak case (11)</th></tr>
+<tr class="weak"><td class="sol">Hydrogen trucks, buses, cars and forklifts</td><td><span class="vd weak">Weak case</span></td><td>The full chain (production, compression, delivery, stations, low utilization) loses to batteries on cost and efficiency; trials run late, under target, and stations close or sell for nothing.</td><td class="ev"><a href="https://cleantechnica.com/2026/12/06/hydrogen-station-zero-bids-germany-disposal/">A Working Hydrogen Station Drew Zero Bids. Germany&#x27;s Hydrogen Truck Exit Has a Disposal Problem</a><br><a href="https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/">Europe&#x27;s €28 Million Hydrogen Truck Trial Was Late, Underused, and Failed Its Commercial Test</a></td></tr>
+<tr class="weak"><td class="sol">Hydrogen trains</td><td><span class="vd weak">Weak case</span></td><td>Records and firsts, but low fleet utilization in service; operators keep diesels on hand to protect the timetable.</td><td class="ev"><a href="https://cleantechnica.com/2026/08/07/hydrogen-trains-vs-battery-trains-fleet-data/">Hydrogen Trains Get Headlines. Battery Trains Get Used.</a></td></tr>
+<tr class="weak"><td class="sol">Hydrogen aircraft and eVTOL air taxis</td><td><span class="vd weak">Weak case</span></td><td>Both need a whole new system (liquid hydrogen handling, or vertiports and high utilization) on top of a new aircraft; listed eVTOL firms lost most of their value after his 2021 warning.</td><td class="ev"><a href="https://cleantechnica.com/2026/08/22/heart-aerospace-x1-electric-aviation-transition/">Heart Aerospace Just Flew The Aviation Transition Investors Should Be Putting Billions Into</a><br><a href="https://cleantechnica.com/2026/08/18/technology-warnings-100-billion-investor-losses/">About $100 Billion Vanished After My Technology Warnings Were Public</a></td></tr>
+<tr class="weak"><td class="sol">Ammonia and synthetic e-fuels as ship fuel</td><td><span class="vd weak">Weak case</span></td><td>Made from fossil gas today, and the green versions stack electrolysis and synthesis losses; batteries and waste-biomass fuels are cheaper paths.</td><td class="ev"><a href="https://cleantechnica.com/2025/06/01/why-shippings-low-carbon-future-relies-more-on-batteries-biofuels-than-methanol/">Why Shipping&#x27;s Low-Carbon Future Relies More on Batteries &amp; Biofuels Than Methanol</a><br><a href="https://cleantechnica.com/2023/06/12/methanol-ammonia-tell-a-good-shipping-fuel-story-but-stop-before-the-tragic-finale/">Methanol &amp; Ammonia Tell A Good Shipping Fuel Story, But Stop Before The Tragic Finale</a></td></tr>
+<tr class="weak"><td class="sol">Gravity blocks, dense-fluid hydro and most new long-duration storage</td><td><span class="vd weak">Weak case</span></td><td>Works physically but needs unusual geology, cheap power, special contracts or subsidies all at once; lithium&#x27;s cost fall keeps shrinking the gap these were meant to fill.</td><td class="ev"><a href="https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/">The Grid Needs Storage, Not Every Storage Idea</a><br><a href="https://cleantechnica.com/2024/06/10/gravity-storage-101-or-why-pumped-hydro-is-the-only-remotely-real-gravity-storage/">Gravity Storage 101, Or Why Pumped Hydro Is The Only Remotely Real Gravity Storage</a></td></tr>
+<tr class="weak"><td class="sol">Small modular reactors and new nuclear</td><td><span class="vd weak">Weak case</span></td><td>Smaller units give up economies of scale while assuming factory learning nuclear has never shown; new nuclear gets built mainly where governments carry the risk. <span class="where">Existing, paid-off reactors are a different case and keep running.</span></td><td class="ev"><a href="https://cleantechnica.com/2026/08/18/technology-warnings-100-billion-investor-losses/">About $100 Billion Vanished After My Technology Warnings Were Public</a><br><a href="https://cleantechnica.com/2026/08/10/new-nuclear-financing-government-risk/">New Nuclear Gets Built When Governments Run Development &amp; Taxpayers Take The Risk</a></td></tr>
+<tr class="weak"><td class="sol">Fusion power</td><td><span class="vd weak">Weak case</span></td><td>Commercial fusion electricity keeps receding; private valuations rise on financing rounds, not on delivered power.</td><td class="ev"><a href="https://cleantechnica.com/2021/11/09/breaking-news-fusion-recedes-into-far-future-for-the-57th-time/">Breaking News: Fusion Recedes Into Far Future For The 57th Time</a></td></tr>
+<tr class="weak"><td class="sol">Hydrogen pipelines, imports and power-to-gas</td><td><span class="vd weak">Weak case</span></td><td>Hydrogen is a tonnes market for chemicals, not an energy market; pipelines built ahead of demand sit empty and raise costs for electricity customers.</td><td class="ev"><a href="https://cleantechnica.com/2026/08/25/hydrogen-demand-tonnes-not-twh/">Hydrogen Is Still A Tonnes Market, No Matter How Many MWh We Assign To It</a><br><a href="https://cleantechnica.com/2026/01/11/400km-hydrogen-pipeline-with-no-users-will-raise-germanys-electricity-prices/">400km Hydrogen Pipeline With No Users Will Raise Germany&#x27;s Electricity Prices</a></td></tr>
+<tr class="weak"><td class="sol">Hydrogen for home heating</td><td><span class="vd weak">Weak case</span></td><td>Costs households far more than heat pumps over the equipment&#x27;s life.</td><td class="ev"><a href="https://cleantechnica.com/2021/10/14/hydrogen-heating-cooking-would-cost-homeowners-100000-extra-over-15-years/">Hydrogen Heating &amp; Cooking Would Cost Homeowners $100,000+ Extra Over 15 Years</a></td></tr>
+<tr class="weak"><td class="sol">Direct air capture, and capture on dilute flue gas or ships</td><td><span class="vd weak">Weak case</span></td><td>Separating a small fraction of CO2 from a large gas stream eats energy and money; Climeworks&#x27; flagship captured about 105 tonnes from a plant rated at 40,000 a year.</td><td class="ev"><a href="https://cleantechnica.com/2026/01/10/the-global-centre-for-maritime-decarbonisations-trial-shows-shipboard-carbon-capture-is-a-dead-end-but-refuses-to-say-so/">The Global Centre for Maritime Decarbonisation&#x27;s Trial Shows Shipboard Carbon Capture Is a Dead End, But Refuses to Say So</a><br><a href="https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/">Why Direct Air Capture Won&#x27;t Replicate the Solar Revolution</a></td></tr>
+<tr class="weak"><td class="sol">Seabed mining for battery metals</td><td><span class="vd weak">Weak case</span></td><td>Strong copper and battery demand does not make deep-sea nodules a good metals business once recovery, processing and prices are counted.</td><td class="ev"><a href="https://cleantechnica.com/2026/12/04/the-battery-boom-does-not-make-seabed-mining-a-good-metals-business/">The Battery Boom Does Not Make Seabed Mining a Good Metals Business</a><br><a href="https://cleantechnica.com/2025/12/05/seabed-mining-meets-reality-what-the-technoeconomic-evidence-shows/">Seabed Mining Meets Reality: What the Technoeconomic Evidence Shows</a></td></tr>
+</tbody></table></div>
+<p class="src">How the calls are made: Barnard's red-flag screens, from <a href="https://cleantechnica.com/2026/06/27/climate-tech-claims-red-flags-money-policy/">Climate-Tech Claims Need A Red-Flag Pass Before They Get Money</a>.</p>
+<ol class="screens"><li><b>Denominator.</b> How big is the claimed effect next to the problem it is sold for?</li><li><b>Performance.</b> Is the evidence operating results, or only activity (MoUs, pilots, grants, launches)?</li><li><b>Boundary.</b> What did the comparison leave out: production, conversion, infrastructure, utilization?</li><li><b>Alternative.</b> Does it beat electrification, efficiency or a simpler option, not just today&#x27;s fossil system?</li><li><b>Timing.</b> Will the asset still be useful over its life, or strand as the system changes?</li></ol>
+<!-- verdicts:end -->
+</section>
+
+<!-- 9b. Storage watch (Graham, 2026-12-19). Rendered by scripts/2026-12-19_track_storage.py
+     from references/storage_tracker.yaml: vehicle batteries, grid and long-duration storage
+     (heat, flow, sodium, iron-air), high-energy cells for aviation, and battery makers.
+     Every item carries a stage; a lab result is never written up as a product. -->
+<section id="storage" class="wide">
+<p class="kicker"><span class="kind data">Data</span></p>
+<h2>Storage watch</h2>
+<p>The week's largest storage order, CATL's 1.64 GWh for Mexico's La Alegría (<a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CnEVPost</a>), is about ten hours of China's November EV battery installations, which ran at 123.3 GWh for the month (<a href="https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/">CnEVPost</a>). Grid storage is still small next to the car battery industry that supplies its cells. The 4-minute-charging graphite process is a lab result, and the sodium-ion production claim is an unchecked video lead.</p>
+<!-- storage:start -->
+<p class="src">26 storage items from 9 sources, 13 Dec – 20 Dec 2026. Stage: <span class="stg lab">Lab</span> research result, <span class="stg pilot">Pilot</span> prototype or trial, <span class="stg announced">Announced</span> plans, orders or funding, <span class="stg commercial">Commercial</span> in production or operating. <span class="stg unclear">Stage unclear</span> no signal either way. Numbers are the publisher's or company's claims until checked.</p>
+<h3 class="pgrp">Vehicle batteries</h3>
+<div class="pgrid">
+<div class="pcard" id="st-lithium_ev">
+<h4>Lithium-ion for vehicles (LFP, NMC, fast charging) <span class="pn">4</span></h4>
+<ul class="items sitems"><li><span class="stg announced">Announced</span> <a href="https://cleantechnica.com/2026/12/19/arena-funds-janus-battery-swapping-freight-corridor/">ARENA Funds Janus’ Battery Swapping Freight Corridor</a> (CleanTechnica, 19 Dec)</li><li><span class="stg lab">Lab</span> <a href="https://newatlas.com/energy/tmf-graphite-production-process/">New battery tech could enable 4-min charging while slashing costs by 80%</a> (New Atlas (energy), 19 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://electrek.co/2026/12/18/janus-battery-swap-system-for-electric-semi-trucks-gets-government-funding/">Janus battery-swap system for electric semi trucks gets government funding</a> (Electrek, 18 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/18/gwm-launches-wey-v8x-v9x-electric-suvs/">GWM launches Wey V8X and V9X electric SUVs from $40,230 with hybrid solid-liquid batteries</a> (CnEVPost, 18 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-sodium">
+<h4>Sodium-ion <span class="pn">1</span></h4>
+<ul class="items sitems"><li><span class="stg commercial">Commercial</span> <a href="https://www.youtube.com/watch?v=ic8S_BZi1vY">CATL&#x27;s Sodium-Ion Battery Is Now in Production: No Lithium, No Cobalt and a 20-Year Lifespan</a> (The Electric Viking, 19 Dec) <span class="mx">15,000 cycles</span> <span class="st lead">Lead</span></li></ul>
+</div>
+</div>
+<h3 class="pgrp">Grid and long-duration storage</h3>
+<div class="pgrid">
+<div class="pcard" id="st-lithium_grid">
+<h4>Grid-scale lithium batteries <span class="pn">8</span></h4>
+<p class="chips"><span class="vd strong">Barnard: strong case</span></p>
+<ul class="items sitems"><li><span class="stg unclear">Stage unclear</span> <a href="https://cleantechnica.com/2026/12/17/new-report-clean-energy-projects-will-provide-75-billion-to-the-texas-economy/">New Report: Clean Energy Projects Will Provide $75 Billion to the Texas Economy</a> (CleanTechnica, 18 Dec)</li><li><span class="stg commercial">Commercial</span> <a href="https://www.pv-tech.org/recurrent-energy-begins-commercial-operations-arizona-solar-bess-projects/">Recurrent Energy begins commercial operations at Arizona solar and BESS projects</a> (PV Tech, 18 Dec) <span class="mx">600MWh</span></li><li><span class="stg announced">Announced</span> <a href="https://www.pv-tech.org/statkraft-verano-progress-solar-plus-storage-projects-in-chile/">Statkraft, Verano progress solar-plus-storage projects in Chile</a> (PV Tech, 17 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://www.pv-tech.org/seci-invites-bids-1-2gw-4-8gwh-solar-plus-bess-ladakh/">SECI tenders for 1.2GW/4.8GWh solar-plus-BESS in Ladakh</a> (PV Tech, 17 Dec) <span class="mx">4.8GWh · 4,800MWh · 1.2GW · 1,200MW</span></li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CATL wins 1.64 GWh energy storage order for Mexico&#x27;s first GWh-scale project</a> (CnEVPost, 16 Dec) <span class="mx">1.64 GWh</span></li><li class="pn">+3 more in the tracker</li></ul>
+</div>
+<div class="pcard" id="st-home">
+<h4>Home and commercial batteries <span class="pn">1</span></h4>
+<ul class="items sitems"><li><span class="stg unclear">Stage unclear</span> <a href="https://www.canarymedia.com/articles/solar/california-tax-hike-for-solar-batteries">California homes and businesses face tax hike for solar and batteries</a> (Canary Media, 14 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-flow">
+<h4>Redox flow batteries <span class="pn">0</span></h4>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-thermal">
+<h4>Heat batteries and thermal storage <span class="pn">0</span></h4>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-other_ldes">
+<h4>Other long-duration storage (iron-air, compressed or liquid air, gravity) <span class="pn">0</span></h4>
+<p class="chips"><span class="vd weak">Barnard: weak case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+<div class="pcard" id="st-pumped_hydro">
+<h4>Pumped hydro <span class="pn">0</span></h4>
+<p class="chips"><span class="vd niche">Barnard: niche case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+</div>
+<h3 class="pgrp">High-energy batteries and aviation</h3>
+<div class="pgrid">
+<div class="pcard" id="st-solid_state">
+<h4>Solid-state and semi-solid <span class="pn">2</span></h4>
+<ul class="items sitems"><li><span class="stg announced">Announced</span> <a href="https://www.youtube.com/watch?v=wDpL_JCjq7o">Toyota Has Promised Solid-State Batteries Since 2014 — Is It Finally Real?</a> (The Electric Viking, 19 Dec) <span class="st lead">Lead</span></li><li><span class="stg announced">Announced</span> <a href="https://carnewschina.com/2026/12/18/gwm-launched-bev-variants-of-the-wey-v9x-and-v8x-with-semi-solid-state-batteries/">GWM launched BEV variants of the Wey V9X and V8X with semi-solid-state batteries</a> (CarNewsChina, 18 Dec)</li></ul>
+</div>
+<div class="pcard" id="st-aviation_dense">
+<h4>High-energy cells for aviation (lithium-metal, lithium-sulfur, 400+ Wh/kg) <span class="pn">0</span></h4>
+<p class="chips"><span class="vd niche">Barnard: niche case</span></p>
+<p class="wk">Nothing this week.</p>
+</div>
+</div>
+<h3 class="pgrp">Materials, factories and recycling</h3>
+<div class="pgrid">
+<div class="pcard" id="st-supply">
+<h4>Battery makers, materials, factories and recycling <span class="pn">6</span></h4>
+<ul class="items sitems"><li><span class="stg commercial">Commercial</span> <a href="https://www.youtube.com/watch?v=ic8S_BZi1vY">CATL&#x27;s Sodium-Ion Battery Is Now in Production: No Lithium, No Cobalt and a 20-Year Lifespan</a> (The Electric Viking, 19 Dec) <span class="mx">15,000 cycles</span> <span class="st lead">Lead</span></li><li><span class="stg commercial">Commercial</span> <a href="https://cnevpost.com/2026/12/18/byd-1st-overseas-battery-plant-begins-operations-vietnam/">BYD&#x27;s first overseas tech-partnership battery plant begins operations in Vietnam</a> (CnEVPost, 18 Dec) <span class="mx">3 GWh · 6 GWh</span></li><li><span class="stg unclear">Stage unclear</span> <a href="https://carnewschina.com/2026/12/18/worlds-largest-battery-maker-catl-sues-the-pentagon-over-chinese-military-company-label/">World’s largest battery maker CATL sues the Pentagon over “Chinese military company” label</a> (CarNewsChina, 18 Dec)</li><li><span class="stg announced">Announced</span> <a href="https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/">CATL wins 1.64 GWh energy storage order for Mexico&#x27;s first GWh-scale project</a> (CnEVPost, 16 Dec) <span class="mx">1.64 GWh</span></li><li><span class="stg commercial">Commercial</span> <a href="https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/">Top EV battery makers&#x27; market share in China in November 2026: CATL 42.74%, BYD 18.65%</a> (CnEVPost, 15 Dec)</li><li class="pn">+1 more in the tracker</li></ul>
+</div>
+</div>
+<p class="src">Storage items no technology matched (to sort by hand): <a href="https://cnevpost.com/2026/12/18/wuhan-mayor-meets-nio-william-li/">Wuhan mayor meets Nio CEO William Li ahead of Nio Day 2026</a> (CnEVPost); <a href="https://cnevpost.com/2026/12/15/nio-firefly-allows-upgrade-standard-range-batteries-long-range/">Nio Firefly now allows existing owners to upgrade standard-range batteries to long-range packs</a> (CnEVPost); <a href="https://www.pv-tech.org/making-the-most-of-every-ray-the-next-chapter-of-solar-and-energy-storage/">Making the most of every ray: the next chapter of solar and energy storage</a> (PV Tech); <a href="https://cleantechnica.com/2026/12/19/hyundai-motor-group-to-donate-battery-research-equipment-to-support-joint-research-at-iit-bombay-and-iit-madras/">Hyundai Motor Group to Donate Battery Research Equipment to Support Joint Research at IIT Bombay and IIT Madras</a> (CleanTechnica); <a href="https://www.youtube.com/watch?v=yxtqAtytYLQ">Australia Built the World&#x27;s First Big Battery on a Twitter Bet</a> (Engineering with Rosie); <a href="https://www.youtube.com/watch?v=znVDJfSrIeE">Australia Backs Plug-In Solar and Batteries for Renters and Apartments as Soon as Possible</a> (The Electric Viking).</p>
+<!-- storage:end -->
+</section>
+
+<!-- 10. Market view: kept apart from the engineering verdicts. Report prices and what moved
+     them. No recommendation wording of any kind, including in negated form. -->
+<section id="markets" class="wide">
+<p class="kicker"><span class="kind data">Data</span></p>
+<h2>Market view: Tesla up 8.5%, Nio down 3.3%, and no reported cause for either</h2>
+<p>Share prices for the week, and the news that moved them. This section is separate from the engineering calls above: a technology can have a strong case while a company that sells it loses money, and the reverse.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ticker</th><th class="co">Company</th><th class="n">14 Dec</th><th class="n">18 Dec</th><th class="n">Week</th><th>Trend</th></tr></thead>
+<tbody id="mkt"></tbody></table></div>
+<p class="src">Closing prices from the FMP connector, Monday 14 to Friday 18 December. None of this week's feeds reported what moved these shares, so we don't offer a reason. The closest company news was Electrek's comparison of Tesla's robotaxi injury rate with Waymo's (<a href="https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/">Electrek</a>). First Solar, which raised panel prices this week (<a href="https://www.canarymedia.com/articles/solar/new-tariffs-first-solar-prices">Canary Media</a>), is not on the connector's current plan.</p>
+</section>
+
+<section id="hyp" class="wide">
+<p class="kicker"><span class="kind comment">Comment</span></p>
+<h2>Hypotheses: the EV curve held; solar's 2026 dip is confirmed and forecast to end</h2>
+<div class="scroll"><table class="hyp">
+<thead><tr><th>Hypothesis</th><th>This week</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>H1 Solar keeps growing fastest</td><td><span class="tag mix">Mixed</span></td><td>Rystad says world installations shrank in 2026 and forecasts 4% growth to 467 GW in 2027 (<a href="https://www.pv-tech.org/rystad-energy-forecasts-return-growth-pv-2027-end-of-duck-curve/">PV Tech</a>); the EU still sets a record of 69.2 GW (<a href="https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/">PV Tech</a>)</td></tr>
+<tr><td>H2 EV S-curve past ~10%</td><td><span class="tag sup">Supported</span></td><td>China 73.4% plug-in retail share in 1–13 December (<a href="https://cnevpost.com/2026/12/16/china-nev-retail-dec-1-13-2026/">CnEVPost</a>); EU battery-electric 23.4% year to date, ahead of petrol (<a href="https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf">ACEA</a>)</td></tr>
+<tr><td>H3 Coal peaks show monthly first</td><td><span class="tag mix">Mixed</span></td><td>China's third-quarter CO2 fell, helped by lower coal-to-chemicals output (<a href="https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2">Carbon Brief</a>); US coal plants are held open by order, not by demand (<a href="https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/">Electrek</a>)</td></tr>
+<tr><td>H4 Stocks track policy over deployment</td><td><span class="tag mix">Untested</span></td><td>Four tickers for one week, and no reported cause for their moves</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 8. Coming up: dated rows only (YYYY-MM-DD). Earnings for the market table, auctions, policy
+     deadlines, data releases. Say which card or hypothesis each one tests. -->
+<section id="coming" class="wide">
+<p class="kicker"><span class="kind calendar">Calendar</span></p>
+<h2>Coming up</h2>
+<div class="scroll"><table class="cal">
+<thead><tr><th>Date</th><th>What</th><th>What it tests</th></tr></thead>
+<tbody>
+<tr><td>2026-12-23 </td><td>Expected: ACEA's November EU car registrations; last year's came out on 23 December (<a href="https://www.acea.auto/pc-registrations/new-car-registrations-1-4-in-november-2025-year-to-date-battery-electric-16-9-market-share/">ACEA</a>)</td><td>H2: whether battery-electric stays above petrol year to date (23.4% against about 20.8% through October)</td></tr>
+<tr><td>2027-01-04</td><td>Expected: Tesla's fourth-quarter deliveries; 2 January falls on a Saturday and no date is announced (<a href="https://ir.tesla.com/press">Tesla</a>)</td><td>Cars card and H4: about 311,000 deliveries would match 2025's full-year total (<a href="https://www.cmelitegroup.com/knowledge-hub/tesla-deliveries/">CM Elite</a>)</td></tr>
+<tr><td>2027-01-27</td><td>Expected: Tesla's fourth-quarter results, the date in the FMP earnings calendar (<a href="https://ir.tesla.com/press">Tesla</a>)</td><td>H4: share move against delivery and policy news</td></tr>
+<tr><td>2027-01-28</td><td>Expected: China's National Energy Administration full-year 2026 power statistics; last year's came on 28 January (<a href="https://www.pv-magazine.com/2026/01/28/china-adds-315-gw-of-solar-in-2025/">pv magazine</a>)</td><td>H1: how far China's solar additions fell from 315 GW in 2025</td></tr>
+</tbody></table></div>
+</section>
+</article>
+</div>
+
+<footer class="band"><div class="wrap">
+<!-- 9. How this issue was made: state what software did and what a person did. Keep it true. -->
+<p id="made"><b>How this issue was made.</b> 359 items read from 15 feeds and 36 videos, 13 Dec – 20 Dec 2026. Claude (an AI model) pulled the feeds and transcripts, sorted them by sector and drafted the text from the linked sources. Graham reviewed it before publishing. Sector cards and verdicts render from files in the project repository, and every number on the cards is checked against its linked article by a script. Video claims are leads until checked.</p>
+<p>Summaries are written in our own words; follow the links for the full articles. Stock prices from the FMP connector.</p>
+<p>The brief follows the analytical method of Michael Barnard's CleanTechnica work, which starts with the denominator and counts the whole system before comparing options. Barnard does not write it. Verdicts credited to him link to his own articles.</p>
+</div></footer>
+
+<script>
+{
+// Meters: [group, [[label, period, value 0-100, shown text], ...]]
+const meters=[
+  ["Share of new cars",[
+    ["China","plug-ins, retail, 1–13 Dec",73.4,"73.4%"],
+    ["China","plug-ins, wholesale, 1–13 Dec",81.9,"81.9%"],
+    ["European Union","battery-electric, Jan–Oct",23.4,"23.4%"]]]
+];
+document.getElementById('meters').innerHTML=meters.map(([g,rows])=>`<div class="grp">${g}</div>`+rows.map(([a,b,v,t])=>`<div class="m"><div class="lab">${a}<small>${b}</small></div><div class="track"><div class="fill" style="width:${v}%"></div></div><div class="val">${t}</div></div>`).join('')).join('');
+// Market rows: [ticker, company, [closes; the first is the base day]]
+const mkt=[
+  ["TSLA","Tesla",[349.17,362.57,366.18,363.56,376.03,393.33]],
+  ["RIVN","Rivian",[11.98,11.92,11.61,11.65,11.82,12.57]],
+  ["NIO","Nio",[2.63,2.76,2.58,2.52,2.53,2.67]],
+  ["XOM","Exxon Mobil (oil benchmark)",[152.54,151.23,146.63,146.90,150.13,154.31]]
+];
+const spark=p=>{const lo=Math.min(...p),hi=Math.max(...p),W=90,H=24;const pts=p.map((v,i)=>`${(i/(p.length-1)*(W-4)+2).toFixed(1)},${(H-2-(v-lo)/(hi-lo||1)*(H-4)).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`};
+document.getElementById('mkt').innerHTML=mkt.map(([t,n,p])=>{const a=p[1],b=p[p.length-1],c=(b/a-1)*100,cl=c>=0?'up':'down';return `<tr><td>${t}</td><td class="co">${n}</td><td class="n">${a.toFixed(2)}</td><td class="n">${b.toFixed(2)}</td><td class="n ${cl}">${c>=0?'+':''}${c.toFixed(1)}%</td><td class="${cl}">${spark(p.slice(1))}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

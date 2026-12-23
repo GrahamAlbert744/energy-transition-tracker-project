@@ -39,7 +39,9 @@ in this repo. Install with `pip install -r requirements.txt`.
   `reports/issues/<YYYY-Www>/index.html`, written in our own words with links, and are published as
   private Artifacts. From issue #2, start from `reports/issues/_template/` (layout v2: ranked top
   five, number of the week, News/Comment labels, claim status, dissent, dated "Coming up") and gate
-  with `scripts/2026-12-14_check_issue.py --stamp` (must say "layout: all pass"). Layout rules:
+  with `scripts/2026-12-14_check_issue.py --stamp` (must say "layout: all pass") and
+  `scripts/2026-12-21_check_issue_links.py` (must say "links: all open"). Issue #2 (2026-W51) is
+  Artifact https://claude.ai/artifact/5BH4pfoH9fTTx6HvQBecSu. Layout rules:
   `docs/style_guide.md` "Issue layout".
 - **Storage watch (Graham, 2026-12-19):** track vehicle lithium, sodium-ion, grid and home batteries,
   redox flow, heat batteries, other long-duration storage, solid-state and high-energy cells for
