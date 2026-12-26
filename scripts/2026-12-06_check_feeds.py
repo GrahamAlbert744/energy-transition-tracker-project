@@ -15,6 +15,7 @@ Run:     python scripts/2026-12-06_check_feeds.py   (from the repo root)
 import csv
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urljoin
@@ -52,10 +53,18 @@ def parse_feed(text):
 
 
 def try_feed(url):
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=20)
-    except requests.RequestException as e:
-        return f"error: {type(e).__name__}", None
+    """Return (status, parsed). Server errors (5xx) and dropped connections get one retry."""
+    for attempt in (1, 2):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=20)
+        except requests.RequestException as e:
+            if attempt == 1:
+                time.sleep(2)
+                continue
+            return f"error: {type(e).__name__}", None
+        if r.status_code < 500 or attempt == 2:
+            break
+        time.sleep(2)
     if r.status_code != 200:
         return f"http {r.status_code}", None
     parsed = parse_feed(r.text)
@@ -72,7 +81,8 @@ def discover(page_url):
     for tag in LINK_RE.findall(r.text[:200_000]):
         if re.search(r"application/(rss|atom)\+xml", tag, re.I):
             m = re.search(r'href=["\']([^"\']+)', tag, re.I)
-            if m:
+            # A WordPress page also advertises its reader-comments feed; that is never the news feed.
+            if m and "/comments/" not in m.group(1):
                 found.append(urljoin(page_url, m.group(1)))
     return list(dict.fromkeys(found))
 

@@ -67,6 +67,12 @@ in this repo. Install with `pip install -r requirements.txt`.
   reports/issues/<week>` (must say "links: all pass" and "limits: all pass"), then rebuild the sister
   dashboard (it reads the newest newsletter.yaml), copy its `index.html` to gitignored
   `data/interim/dashboard_index.html` and update Artifact https://claude.ai/artifact/KUE1mPdg8edkEAGuv2mupG.
+- **Dashboard topic tabs (Graham, 2026-12-25):** Storage (LDES deep dive), Offshore wind & ocean,
+  Industry, and Farming & agtech live in `reports/issues/<week>/topics.yaml` (own window; the newest
+  file is used). Gate with `scripts/2026-12-20_check_newsletter.py reports/issues/<week> --name topics.yaml`,
+  then rebuild and update the same dashboard Artifact as the Newsletter tab. A newsletter section whose
+  id matches a topic id is replaced by a link to that tab, so carry its items over. Read a page before
+  citing its numbers: `scripts/2026-12-25_read_articles.py <url> ...`, one page at a time per site.
 - **Voice and verdicts (Graham, 2026-12-09):** issues are written in Michael Barnard's analytical
   style (denominator first, whole-system boundary, real alternative, activity vs performance)
   without impersonating him, and with no AI writing patterns. Read `docs/style_guide.md` before

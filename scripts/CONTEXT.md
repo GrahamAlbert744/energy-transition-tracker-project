@@ -1,6 +1,6 @@
 # scripts/
 
-As of 2026-12-19. Runnable entry points and saved one-off scripts.
+As of 2026-12-25. Runnable entry points and saved one-off scripts.
 
 **ccds role:** none (project addition; see standards/claude-context-layers.md §4).
 
@@ -14,7 +14,9 @@ As of 2026-12-19. Runnable entry points and saved one-off scripts.
   `2026-12-12_render_pathway.py` (sector cards, with dissent; `--check`),
   `2026-12-19_track_storage.py` (Storage watch; keeps `data/interim/storage_tracker.csv`; `--list`)
 - Review page: `2026-12-19_render_source_digest.py` ("Your sources" tabs; `--skeleton`, `--list "<tab>"`)
-- Dashboard newsletter gate: `2026-12-20_check_newsletter.py <issue_dir>` (links in window, a source per block, AI check)
+- Dashboard newsletter gate: `2026-12-20_check_newsletter.py <issue_dir>` (links in window, a source per block, AI check; `--name topics.yaml` for the topic tabs)
+- Article reader: `2026-12-25_read_articles.py <url> ...` (saves readable text to private `data/raw/articles/`; reports refusals)
+- One-off topic edits: `2026-12-25_fix_topics_wording.py`, `2026-12-25_carry_over_topics.py`
 - Issue link check: `2026-12-21_check_issue_links.py <page>` (every href opens; sites that refuse bots are listed to open by hand)
 - Feed probe: `2026-12-20_probe_feeds.py <url> ...` (tests a feed, or finds one a site advertises, before it goes in `sources.yaml`)
 - Issue gates: `2026-12-09_check_ai_patterns.py` (AI writing patterns),

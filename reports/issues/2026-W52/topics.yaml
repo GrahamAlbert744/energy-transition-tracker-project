@@ -1,0 +1,644 @@
+# Topic tabs for the Energy Transition Dashboard: storage, ocean, industry, agriculture.
+# Window 13 to 25 December 2026. Asked for by Graham on 2026-12-25.
+# Written in our own words; every claim links to its source as [text](url).
+# Check with: python scripts/2026-12-20_check_newsletter.py reports/issues/2026-W52 --name topics.yaml
+# The dashboard renders each entry under `topics` as its own tab
+# (energy-transition-dashboard/scripts/2026-12-06_build_dashboard.py).
+window:
+  start: 2026-12-13
+  end: 2026-12-25
+
+# Links outside the window's feeds, each with the reason it is used.
+outside_links:
+  # Storage
+  - url: https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects
+    why: The regulator's own release on the 16 long-duration projects.
+  - url: https://www.energy-uk.org.uk/publications/energy-uk-explains-long-duration-electricity-storage-and-ofgems-cap-and-floor-decisions/
+    why: Technology split, energy total and durations for the same 16 projects.
+  - url: https://about.bnef.com/insights/commodities/energy-storage-costs-2026/
+    why: BloombergNEF's 2026 survey, the lithium price every other storage technology is measured against.
+  - url: https://ideas.repec.org/a/nat/natene/v6y2021i5d10.1038_s41560-021-00796-8.html
+    why: Record of the Nature Energy paper that sets cost targets for long-duration storage.
+  - url: https://news.mit.edu/2021/powering-energy-transition-better-storage-0329
+    why: MIT's plain-language account of that paper, with the dollar thresholds.
+  - url: https://www.pv-magazine.com/2026/02/25/google-to-deploy-worlds-largest-iron-air-battery-for-us-data-center/
+    why: Terms of the largest iron-air order (Google and Xcel).
+  - url: https://greatriverenergy.com/what-we-do/cambridge-energy-storage-project/
+    why: The host utility's own page on Form Energy's first pilot.
+  - url: https://www.strategicrevenueinsights.com/blogs/is-form-energy-iron-air-battery-ready-for-the-grid
+    why: Review of Form Energy's order book against what is running.
+  - url: https://gcn.com/battery-cambridge-minnesota-built-discharge-power/23812/
+    why: Round-trip efficiency estimates for iron-air.
+  - url: https://www.pv-magazine.com/2026/01/07/china-connects-worlds-largest-vanadium-flow-battery-project/
+    why: The largest vanadium flow battery in operation.
+  - url: https://www.ess-news.com/2026/12/16/avl-selected-for-50-mw-500-mwh-vanadium-battery-in-australia/
+    why: Published in the window but not in the pulled feed; read in full.
+  - url: https://www.powermag.com/energy-domes-co2-battery-provides-10-hour-storage-in-sardinia-with-other-projects-planned/
+    why: Energy Dome's CO2 battery in Sardinia.
+  - url: https://www.antora.com/insights/big-stone-release
+    why: Antora's own release on its heat-battery project.
+  - url: https://www.catl.com/en/news/6861.html
+    why: CATL's own release on its sodium-ion grid battery.
+  - url: https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/
+    why: Barnard's long-run storage scenario.
+  - url: https://cleantechnica.com/2026/09/18/compressed-gas-storage-is-still-mostly/
+    why: Barnard on compressed-air and liquid-air storage.
+  - url: https://cleantechnica.com/2026/09/09/energy-vault-gravity-storage-vs-bess/
+    why: Barnard on gravity storage.
+  - url: https://cleantechnica.com/2025/09/28/why-molten-salt-wont-be-the-future-of-industrial-heat-storage/
+    why: Barnard on molten-salt storage.
+  # Ocean
+  - url: https://gcaptain.com/eight-states-challenge-trumps-1-1-billion-deal-to-cancel-new-york-offshore-wind-project/
+    why: The states' lawsuit over the cancelled RWE lease, read in full.
+  - url: https://splash247.com/belgium-sets-date-for-relaunch-of-700mw-offshore-wind-tender/
+    why: Terms of the Belgian tender.
+  - url: https://ore.catapult.org.uk/resource-hub/blog/allocation-round-7-ar7-results-and-analysis
+    why: UK auction prices for fixed-bottom and floating wind.
+  - url: https://www.carbonbrief.org/qa-new-uk-onshore-wind-and-solar-is-50-cheaper-than-new-gas/
+    why: UK auction price for tidal power.
+  - url: https://www.stocktitan.net/news/WAVE/eco-wave-power-reports-17-3-increase-in-electricity-generation-at-7ujz2bph8mza.html
+    why: The measured output behind Eco Wave Power's 17.3% headline.
+  - url: https://oceannews.com/news/energy/eco-wave-power-posts-17-3-generation-gain-at-jaffa-port
+    why: Average and peak power for the same test.
+  - url: https://corpowerocean.com/corpower-c4-rides-out-20-metre-wave-as-storm-diane-sets-new-record/
+    why: CorPower's own account of the December storm.
+  - url: https://cleantechnica.com/2026/05/13/wave-energys-hardest-problem-is-not-the-waves-it-is-maintenance/
+    why: Barnard on wave energy.
+  - url: https://cleantechnica.com/2026/10/02/otec-ocean-thermal-energy-seawater-flow/
+    why: Barnard on ocean thermal energy.
+  - url: https://cleantechnica.com/2026/03/20/why-hvdc-export-cables-are-an-underappreciated-risk-in-offshore-wind/
+    why: Barnard on export-cable failures.
+  - url: https://cleantechnica.com/2025/07/07/wind-farms-outlast-expectations-longevity-matches-nuclear/
+    why: Barnard on wind farm lifetimes.
+  # Industry
+  - url: https://en.highnorthnews.com/business/swedens-government-to-consider-bigger-state-role-in-steel-company-stegra/1126868
+    why: Stegra's funding gap and the Swedish government's review.
+  - url: https://gmk.center/en/news/swedish-government-to-consider-increasing-state-participation-in-stegra/
+    why: Stegra's production start date.
+  - url: https://www.worldcement.com/the-americas/23122026/us-department-of-energy-restores-us189-million-award-for-brimstone-cement/
+    why: Size and timing of Brimstone's first plant.
+  - url: https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/
+    why: Barnard's steel pathway.
+  - url: https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis
+    why: Chris Goodall's opposing view on hydrogen steel.
+  - url: https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/
+    why: Barnard's cement pathway.
+  - url: https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/
+    why: Barnard on China's aluminium.
+  - url: https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/
+    why: Barnard's hydrogen demand scenario for Europe.
+  - url: https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/
+    why: Barnard on carbon capture (Climeworks' measured tonnes).
+  # Agriculture
+  - url: https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/
+    why: Barnard's nitrogen-fertilizer pathway.
+
+topics:
+  # ------------------------------------------------------------------ STORAGE
+  - id: storage
+    tab: Storage
+    title: "Storage deep dive: who can beat lithium past eight hours?"
+    dek: >-
+      Long-duration energy storage (LDES) means storage that can run for about eight hours or more.
+      This page sets each technology's claims against the price of a lithium battery.
+    lede: >-
+      Britain has approved 16 long-duration storage projects totalling 7.65 GW, the first big build
+      of its kind there in four decades
+      ([Ofgem](https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects)).
+      Eleven of the 16 are lithium-ion. Three are pumped hydro, one is compressed air and one is a
+      vanadium flow battery, and they run for between 8 and 22 hours
+      ([Energy UK](https://www.energy-uk.org.uk/publications/energy-uk-explains-long-duration-electricity-storage-and-ofgems-cap-and-floor-decisions/)).
+      A scheme designed for long duration mostly bought the short-duration technology, because
+      lithium got cheap enough to stretch.
+    sections:
+      - id: price
+        heading: The price to beat
+        paragraphs:
+          - >-
+            A complete lithium storage system costs $109 per kWh on average worldwide in 2026, down 9%
+            after a 31% fall in 2025. China pays $75, the US about three times that and Europe about
+            double ([BloombergNEF](https://about.bnef.com/insights/commodities/energy-storage-costs-2026/)).
+            The fall is slowing, and some buyers are paying more: Tesla's Megapack prices are up by as
+            much as 40% by Jefferies' estimate, with 2027 nearly sold out
+            ([Latitude Media](https://www.latitudemedia.com/news/teslas-high-megapack-prices-are-a-window-of-opportunity-for-the-market/)).
+            That gives rivals an opening in the US. It doesn't give them one in China.
+          - >-
+            The best academic target comes from a 2021 study in Nature Energy
+            ([Sepulveda, Jenkins and colleagues](https://ideas.repec.org/a/nat/natene/v6y2021i5d10.1038_s41560-021-00796-8.html)).
+            Adding an hour of storage has to cost under $20 per kWh before long-duration storage cuts
+            the cost of a clean grid by more than 10%. It has to fall below $10 to replace nuclear, and
+            below $1 to replace every kind of always-available clean plant
+            ([MIT News](https://news.mit.edu/2021/powering-energy-transition-better-storage-0329)).
+            Those figures cover only the energy part of the system, the tank and not the pump, so
+            they can't be set directly against BloombergNEF's all-in price. They still show how far
+            most technologies have to go.
+      - id: scorecard
+        heading: Technology by technology
+        note: >-
+          The label under each name is what exists today. A signed order counts as an order until the
+          machine runs.
+        items:
+          - name: Iron-air
+            stage: Pilot; big orders
+            text: >-
+              Form Energy's battery rusts and un-rusts iron over about 100 hours. Google and Xcel
+              ordered 300 MW / 30 GWh in Minnesota
+              ([pv magazine](https://www.pv-magazine.com/2026/02/25/google-to-deploy-worlds-largest-iron-air-battery-for-us-data-center/)).
+              About 80 GWh is under agreement against a first pilot of 0.15 GWh, a ratio of more than
+              500 to 1, and the company's $20 per kWh is a goal, with no actual cost disclosed
+              ([Strategic Revenue Insights](https://www.strategicrevenueinsights.com/blogs/is-form-energy-iron-air-battery-ready-for-the-grid)).
+              The host utility's page still says the pilot would run by the end of 2025
+              ([Great River Energy](https://greatriverenergy.com/what-we-do/cambridge-energy-storage-project/)).
+              It returns roughly 40% of the power put in, against 85% to 90% for lithium
+              ([GCN](https://gcn.com/battery-cambridge-minnesota-built-discharge-power/23812/)), so it
+              needs very cheap surplus power.
+          - name: Vanadium flow
+            stage: Operating in China
+            text: >-
+              Energy sits in tanks of liquid, so more hours means bigger tanks. China runs a 200 MW /
+              1 GWh plant at Jimusar, which is five hours
+              ([pv magazine](https://www.pv-magazine.com/2026/01/07/china-connects-worlds-largest-vanadium-flow-battery-project/)).
+              Western Australia picked AVL for a ten-hour, 50 MW / 500 MWh battery at Kalgoorlie, with
+              up to A$150 million of state money still to be negotiated and financing still to find
+              ([ESS News](https://www.ess-news.com/2026/12/16/avl-selected-for-50-mw-500-mwh-vanadium-battery-in-australia/)).
+          - name: Organic flow
+            stage: Early commercial
+            text: >-
+              CMBLU makes flow batteries from carbon-based molecules in place of vanadium, and its US
+              president argues that the market needs more than lithium
+              ([Energy-Storage.news](https://www.energy-storage.news/year-in-review-organic-flow-battery-tech-startup-cmblu-on-why-the-market-needs-more-than-lithium-ion/)).
+              That is a seller's view, and we have no operating cost to test it with.
+          - name: CO2 battery
+            stage: First full plant
+            text: >-
+              Energy Dome squeezes CO2 into a liquid and lets it expand through a turbine. Its Sardinia
+              plant is 20 MW / 200 MWh, and the company reports getting 75% of the power back
+              ([POWER](https://www.powermag.com/energy-domes-co2-battery-provides-10-hour-storage-in-sardinia-with-other-projects-planned/)).
+              A year of metered output would settle that figure.
+          - name: Compressed and liquid air
+            stage: Operating in China
+            text: >-
+              Barnard calls it an also-ran. China's Huai'an plant is 600 MW / 2.4 GWh, only four hours.
+              California's Willow Rock would be 500 MW / 4 GWh at about 60% efficiency, and liquid air
+              returns 50% to 60%
+              ([CleanTechnica](https://cleantechnica.com/2026/09/18/compressed-gas-storage-is-still-mostly/)).
+          - name: Heat batteries
+            stage: First big units
+            text: >-
+              Antora's hot carbon blocks at a South Dakota ethanol plant are rated at 5 GWh of heat; the
+              company says they will be fully running by the end of 2026
+              ([Antora](https://www.antora.com/insights/big-stone-release)), and we found no
+              confirmation yet. The case is strongest when the customer wants heat, because no energy
+              is lost turning it back into electricity.
+          - name: Sodium-ion
+            stage: Shipping
+            text: >-
+              CATL expects to have shipped 1 GWh of its sodium grid battery by the end of 2026, with
+              worldwide deliveries from June 2027
+              ([CATL](https://www.catl.com/en/news/6861.html)). It works like lithium with a cheaper
+              ingredient, so it extends the battery's lead and doesn't open a new class of
+              hundred-hour storage.
+          - name: Gravity blocks
+            stage: One plant in China
+            text: >-
+              Energy Vault's 25 MW / 100 MWh tower at Rudong cost about eight times as much as a
+              Chinese battery plant of the same size, by Barnard's estimate
+              ([CleanTechnica](https://cleantechnica.com/2026/09/09/energy-vault-gravity-storage-vs-bess/)).
+          - name: Pumped hydro
+            stage: Mature
+            text: >-
+              It is the old workhorse and still the anchor for very long storage in Barnard's scenario.
+              China has about 218 GW under construction
+              ([CleanTechnica](https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/)).
+              It needs hills, water and years of building.
+      - id: news
+        heading: New this fortnight
+        paragraphs:
+          - >-
+            **Heat storage saves a coal plant's place on the grid.** Datang's Wangtan station in China
+            added 480 MWh of molten salt so the unit can keep running while sending nothing to the grid,
+            and it held zero net export for more than six hours. The builder's contract was about $43.5
+            million ([ESS News](https://www.ess-news.com/2026/12/23/china-retrofits-coal-plant-with-480-mwh-of-molten-salt-storage/)),
+            or about $91 per kWh of heat by our arithmetic. The plant makes room for more wind and solar,
+            and it also gives the coal unit a reason to stay open. Barnard expects solid materials to
+            replace molten salt, which turns only 35% to 42% of its heat back into power through a steam
+            turbine
+            ([CleanTechnica](https://cleantechnica.com/2025/09/28/why-molten-salt-wont-be-the-future-of-industrial-heat-storage/)).
+          - >-
+            **Italy shows what a battery is worth to a grid operator.** Its 2028 capacity auction signed
+            12 GW of batteries but counts them as 4.5 GW of firm supply, because they run down. They
+            still made up about 70% of the new capacity
+            ([ESS News](https://www.ess-news.com/2026/12/23/italy-awards-12-gw-of-battery-storage-in-record-2028-capacity-market-auction/)).
+            More hours raise that credit, which is the real market for long duration.
+          - >-
+            **Cheap bids carry their own risk.** In India, 80% of 20 battery projects awarded in 2024 and
+            2025 bid below the price at which IEEFA thinks they break even
+            ([ESS News](https://www.ess-news.com/2026/12/23/indian-standalone-bess-projects-face-financial-viability-risks/)).
+            Awards aren't plants. Elsewhere, New Jersey approved 810 MW across five projects
+            ([Energy-Storage.news](https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/)),
+            Germany passed 38 GWh installed
+            ([reNEWS](https://www.renews.biz/other-news/energy-storage/german-battery-storage-capacity-exceeds-38gwh/)),
+            and Benchmark expects 2026 deployments worldwide to end 34% above 2025
+            ([Energy-Storage.news](https://www.energy-storage.news/gigawatt-hour-scale-projects-and-growth-outside-of-china-defined-2026-in-battery-storage-benchmark-says/)).
+      - id: research
+        heading: From the lab
+        paragraphs:
+          - >-
+            Researchers at Chalmers in Sweden can judge a used car battery cell in three minutes. Tested
+            on 673 retired cells, the method was off by less than two percentage points
+            ([SciTechDaily](https://scitechdaily.com/a-3-minute-test-could-give-old-ev-batteries-a-second-life/)).
+            Sorting old cells is a large cost in giving them a second life on the grid. The test covers
+            single cells so far, and a car pack holds many. A separate lab process for making
+            graphite claims 80% lower cost
+            ([New Atlas](https://newatlas.com/energy/tmf-graphite-production-process/)); nobody has
+            shown it at factory scale.
+      - id: verdict
+        heading: Where this leaves long duration
+        paragraphs:
+          - >-
+            Barnard's 2100 scenario needs about 108.5 TWh of storage, led by batteries and anchored by
+            pumped hydro, with little left for anything else
+            ([CleanTechnica](https://cleantechnica.com/2026/07/17/grid-storage-2100-batteries-pumped-hydro/)).
+            The Nature Energy team is more open: its largest savings come from storage that runs longer
+            than 100 hours, where lithium is a poor fit
+            ([MIT News](https://news.mit.edu/2021/powering-energy-transition-better-storage-0329)). Both
+            can be right. From 8 to 24 hours, lithium is winning on price. Beyond four days the job is
+            still open, and iron-air is the one with orders. The number to watch is its first year of
+            metered output in Minnesota.
+
+  # -------------------------------------------------------------------- OCEAN
+  - id: ocean
+    tab: Offshore wind & ocean
+    title: "Offshore wind and ocean energy: one industry and several experiments"
+    dek: >-
+      Offshore wind is built by the gigawatt. Tidal is built by the megawatt. Wave and ocean thermal
+      are still being tested.
+    lede: >-
+      The UK's latest auction priced the whole field in one round, in 2024 money. Fixed-bottom offshore
+      wind won 8.25 GW at £91.20 per MWh, and floating wind won 192.5 MW at £216.49
+      ([ORE Catapult](https://ore.catapult.org.uk/resource-hub/blog/allocation-round-7-ar7-results-and-analysis)).
+      Four tidal projects won 21 MW at £265
+      ([Carbon Brief](https://www.carbonbrief.org/qa-new-uk-onshore-wind-and-solar-is-50-cheaper-than-new-gas/)).
+      Tidal costs almost three times as much as fixed-bottom wind, and won one four-hundredth of the
+      volume.
+    sections:
+      - id: power
+        heading: Wind farms that started delivering
+        paragraphs:
+          - >-
+            **UK.** Hornsea 3, owned by Ørsted and Apollo-managed funds, sent its first power to the grid
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/17/hornsea-3-feeds-first-electricity-into-uk-grid)).
+            It is the world's largest wind farm, about 74 miles off Norfolk
+            ([OilPrice](https://oilprice.com/Alternative-Energy/Wind-Power/Worlds-Largest-Wind-Farm-Begins-Operations-in-North-Sea.html)).
+            First power means the first turbines are connected, with most of the farm still to come.
+          - >-
+            **US.** New York's 924 MW Sunrise Wind is also producing, with 38 of 84 turbines installed and
+            full operation due in the second half of 2027
+            ([Electrek](https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/)).
+          - >-
+            **Taiwan.** Greater Changhua 2b and 4, 920 MW together, reached full commercial operation
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/18/920-mw-taiwanese-offshore-wind-project-enters-commercial-operation)),
+            and Ørsted won another 840 MW at Dadu 1
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/15/orsted-secures-840-mw-for-taiwans-dadu-1-offshore-wind-project)).
+          - >-
+            **Denmark.** The owners of Nysted, 161 MW and 23 years old, will run it past its planned life
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/15/23-year-old-danish-offshore-wind-farm-to-continue-operating-beyond-its-original-lifespan)).
+            Another Danish farm, Middelgrunden, has permission to reach 50 years, which Barnard notes is
+            within the normal range for a nuclear plant
+            ([CleanTechnica](https://cleantechnica.com/2025/07/07/wind-farms-outlast-expectations-longevity-matches-nuclear/)).
+            Extra years from a paid-off wind farm are some of the cheapest clean power there is.
+      - id: policy
+        heading: Leases, tenders and courts
+        paragraphs:
+          - >-
+            New York and seven other states sued to undo a $1.1 billion federal payment that cancels
+            RWE's lease off New York. RWE says it saw no route to permits; alongside the deal it
+            announced $900 million for a stake in Louisiana LNG and $300 million to reserve gas turbines
+            ([gCaptain](https://gcaptain.com/eight-states-challenge-trumps-1-1-billion-deal-to-cancel-new-york-offshore-wind-project/)).
+            The states say the government raided a fund meant for real legal settlements. The court hasn't
+            ruled. In a separate case, the same administration is defending Coastal Virginia's
+            Biden-era environmental review
+            ([Heatmap](https://heatmap.news/plus/the-fight/hotspots/coastal-virginia-marl)).
+          - >-
+            Belgium reopened its tender for up to 735 MW, sold to the lowest bidder on a two-way price
+            guarantee. At least 75% of the turbines must come from outside China, and the winner is due in
+            the last quarter of 2027
+            ([Splash247](https://splash247.com/belgium-sets-date-for-relaunch-of-700mw-offshore-wind-tender/)).
+            Brazil sent its first offshore wind rules to the president
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/24/brazil-submits-decree-ahead-of-first-offshore-wind-auctions)).
+          - >-
+            Money is moving between owners. Ørsted won the rights to the 1.5 GW Morgan site in the Irish Sea
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/17/orsted-to-develop-15-gw-morgan-offshore-wind-project))
+            and is selling its half of Poland's 1,045 MW Baltica 3
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/18/skyborn-set-to-join-1-gw-polish-offshore-wind-project-as-orsted-sells-its-stake)).
+            Copenhagen Infrastructure Partners is buying half of the 1.4 GW Berwick Bank B off Scotland
+            ([reNEWS](https://www.renews.biz/offshore-wind/sse-agrees-berwick-bank-stake-sale/)).
+      - id: cables
+        heading: The weak point is the cable
+        paragraphs:
+          - >-
+            TenneT opened a €234 million tender for repairing offshore cables in the German North Sea
+            ([Offshore Energy](https://www.offshore-energy.biz/2026/12/25/tennet-launches-euro234-million-tender-for-offshore-cable-repair-in-german-north-sea)).
+            Barnard has been warning about this cost. The long direct-current cables that bring the power
+            ashore fault about 0.07 to 0.10 times a year per 100 km, a repair takes about 60 days, and 19
+            of the 50 links he counted have failed at some point
+            ([CleanTechnica](https://cleantechnica.com/2026/03/20/why-hvdc-export-cables-are-an-underappreciated-risk-in-offshore-wind/)).
+            One cut cable can idle a whole wind farm.
+      - id: floating
+        heading: Floating wind
+        paragraphs:
+          - >-
+            Most of the news was paperwork. DNV certified the basic design of Ocergy's floating platform
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/23/ocergy-secures-basic-design-certification-for-semi-submersible-floating-offshore-wind-platform)),
+            the European Commission cleared the NextFloat demonstrator in Spain
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/17/nextfloat-project-gets-european-commission-go-ahead-for-floating-wind-demonstrator-in-spain)),
+            and Hexicon is selling its remaining share of the 100 MW Pentland project off Scotland
+            ([offshoreWIND.biz](https://www.offshorewind.biz/2026/12/21/japanese-company-joins-pentland-floating-wind-project-as-hexicon-sells-remaining-stake-to-cip)).
+            At about 2.4 times the fixed-bottom price in the UK auction, floating wind makes sense where
+            the water is too deep for anything else.
+      - id: marine
+        heading: Wave, tidal and ocean heat
+        items:
+          - name: Wave, onshore
+            stage: Pilot
+            text: >-
+              Eco Wave Power reported a 17.3% gain at its Jaffa station after upgrades. That compares two
+              storms, one in March and one in December, and says nothing about a year. The December run
+              made about 685 kWh in 65 hours
+              ([StockTitan](https://www.stocktitan.net/news/WAVE/eco-wave-power-reports-17-3-increase-in-electricity-generation-at-7ujz2bph8mza.html)),
+              an average of 10.5 kW with a peak of 36 kW
+              ([Ocean News](https://oceannews.com/news/energy/eco-wave-power-posts-17-3-generation-gain-at-jaffa-port)).
+              That would run about five electric kettles, during a storm.
+          - name: Wave, offshore
+            stage: Sea trial
+            text: >-
+              CorPower's C4 buoy off Portugal survived a 20.45 m wave on 20 December, its highest yet, by
+              going slack and letting the storm pass
+              ([CorPower](https://corpowerocean.com/corpower-c4-rides-out-20-metre-wave-as-storm-diane-sets-new-record/)).
+              Survival is a real result, because storms have wrecked earlier devices. Cost comes next:
+              Barnard reckons one 20 MW wind turbine matches about 67 of these machines, each needing
+              its own maintenance at sea
+              ([CleanTechnica](https://cleantechnica.com/2026/05/13/wave-energys-hardest-problem-is-not-the-waves-it-is-maintenance/)).
+          - name: Tidal stream
+            stage: Small commercial
+            text: >-
+              Tides can be forecast years ahead, which wind can't match. The price went the wrong way,
+              from £240 per MWh in the UK's 2024 round to £265 in this one
+              ([Carbon Brief](https://www.carbonbrief.org/qa-new-uk-onshore-wind-and-solar-is-50-cheaper-than-new-gas/)).
+          - name: Ocean thermal (OTEC)
+            stage: Demonstration
+            text: >-
+              It makes power from the gap between warm surface water and cold deep water. The gap is so
+              small that the best possible efficiency is 6.7%, and a 100 MW plant would have to pump
+              about 705 cubic metres of seawater every second
+              ([CleanTechnica](https://cleantechnica.com/2026/10/02/otec-ocean-thermal-energy-seawater-flow/)).
+              Islands with costly diesel power are its likeliest customers.
+      - id: verdict
+        heading: The engineering case
+        paragraphs:
+          - >-
+            Fixed-bottom offshore wind works and has a price that big grids can pay. Its risks are cables
+            and politics, and the turbines are the settled part. Floating wind works, at more than twice the price. Tidal
+            works in a few fast channels. For wave power, ask for a year of metered output before
+            reading any percentage: at Jaffa the average was 10.5 kW
+            ([Ocean News](https://oceannews.com/news/energy/eco-wave-power-posts-17-3-generation-gain-at-jaffa-port)),
+            and one of Sunrise Wind's 84 turbines is rated at about 11,000 kW
+            ([Electrek](https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/)).
+
+  # ----------------------------------------------------------------- INDUSTRY
+  - id: industry
+    tab: Industry
+    title: "Industry: electricity first, hydrogen where the chemistry needs it"
+    dek: >-
+      Steel, cement, chemicals, metals and factory heat, with what was built set beside what was
+      announced.
+    lede: >-
+      Two governments cut hydrogen down to size within ten days. Britain now says electricity will almost
+      always be cheaper where both can do the job, and its first funding round supports about 117 MW
+      against an old goal of 10 GW
+      ([CleanTechnica](https://cleantechnica.com/2026/12/22/britain-finally-put-hydrogens-customers-ahead-of-production-targets/)).
+      Germany has 184 MW of electrolysers running against its own 10 GW goal
+      ([CleanTechnica](https://cleantechnica.com/2026/12/24/germany-chp-reform-warning-hydrogen-plans/)).
+      Both are below 2% of target.
+    sections:
+      - id: heat
+        heading: Hydrogen and factory heat
+        paragraphs:
+          - >-
+            Britain's new ranking puts chemical feedstocks at the top for hydrogen and puts road
+            vehicles, trains and low-temperature heat at the bottom. It also moved £500 million meant for
+            hydrogen pipes and storage to defence
+            ([CleanTechnica](https://cleantechnica.com/2026/12/22/britain-finally-put-hydrogens-customers-ahead-of-production-targets/)).
+            In Germany, draft rules for plants that make both heat and power would lift the yearly limit
+            on support for heat networks and heat storage from €150 million to €600 million
+            ([CleanTechnica](https://cleantechnica.com/2026/12/24/germany-chp-reform-warning-hydrogen-plans/)).
+            Pipes full of hot water can take heat from any source, which makes them a safer bet than
+            pipes full of hydrogen.
+          - >-
+            The US went the other way and restored money for its regional hydrogen hubs, including
+            California's ([CleanTechnica](https://cleantechnica.com/2026/12/20/zombie-clean-hydrogen-arches-california-trump-energy-policy/)).
+            Barnard puts Europe's hydrogen need in 2050 at about 1.9 million tonnes a year, rising to 5.1
+            million only if cheaper industrial options are blocked
+            ([CleanTechnica](https://cleantechnica.com/2026/12/07/europes-hydrogen-needs-jump-2-7-times-when-cheaper-industrial-options-are-blocked/)).
+      - id: steel
+        heading: Steel
+        paragraphs:
+          - >-
+            Stegra, the Swedish company building the best-known hydrogen steel plant, has raised SEK 75
+            billion and €1.4 billion more in June, and is still about SEK 30 billion short according to
+            the newspaper Dagens industri. The Swedish government has hired advisers to decide whether to
+            step in ([High North News](https://en.highnorthnews.com/business/swedens-government-to-consider-bigger-state-role-in-steel-company-stegra/1126868)).
+            The start of production had already slipped to early 2027 and is being revised again
+            ([GMK Center](https://gmk.center/en/news/swedish-government-to-consider-increasing-state-participation-in-stegra/)).
+            Making iron with hydrogen is proven chemistry. Paying for the plant is what is failing.
+          - >-
+            Barnard expects electric furnaces fed with scrap to do most of the work, in a world that makes
+            about 1.88 billion tonnes of steel a year
+            ([CleanTechnica](https://cleantechnica.com/2026/06/08/steel-decarbonization-route-transition/)).
+            Chris Goodall disagrees and expects hydrogen, or direct electrolysis of the ore, to undercut
+            coal where renewable power is cheap
+            ([Carbon Commentary](https://www.carboncommentary.com/blog/2023/1/31/decarbonising-steel-hydrogen-or-metal-oxide-electrolysis)).
+            Stegra is the test of that argument, and it is going badly on cost.
+      - id: cement
+        heading: Cement
+        paragraphs:
+          - >-
+            The US Energy Department gave back a $189 million award to Brimstone, about a year and a half
+            after it began cancelling industrial grants
+            ([Canary Media](https://www.canarymedia.com/articles/clean-industry/trump-doe-reinstates-brimstone-climate-award)).
+            Brimstone makes cement from a rock that holds no carbon, along with alumina, the raw material
+            for aluminium. The first plant, near Reno, will be nearly complete in late 2028 and make about
+            2,000 tonnes a year of all its products combined. A full-size plant follows only if that one works
+            ([World Cement](https://www.worldcement.com/the-americas/23122026/us-department-of-energy-restores-us189-million-award-for-brimstone-cement/)).
+            That is a test plant. Barnard's route is duller and available now: use less cement clinker,
+            and expect demand to fall as China's building boom passes
+            ([CleanTechnica](https://cleantechnica.com/2026/06/28/cement-future-less-portland-not-magic-cement/)).
+      - id: chemicals
+        heading: Chemicals
+        paragraphs:
+          - >-
+            **China.** Making chemicals from coal used 300 million tonnes of standard coal in 2025, as much
+            as the whole US burns, after growing 13% a year. It has now shrunk for three months in a row,
+            squeezed by high coal prices
+            ([Carbon Brief](https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2)).
+            Prices did this, so prices can undo it. Local governments still plan to expand.
+          - >-
+            **Claims.** A Stockholm Environment Institute study questions the "avoided emissions" that
+            chemical companies report. Linde counts 96 million tonnes, and one of the five product lines
+            behind that figure is hydrogen used to clean up diesel
+            ([Trellis](https://trellis.net/article/avoided-emissions-product-use-chemicals-companies/)).
+            Cleaner diesel is still diesel.
+          - >-
+            **Lab.** A Chinese pilot ran for 1,000 hours making adipic acid, a nylon ingredient, from water
+            and electricity with hydrogen as a by-product
+            ([Interesting Engineering](https://interestingengineering.com/energy/chinas-pilot-yields-green-adipic-acid)).
+            In Germany, chemical makers expect a harder 2027 because of energy and raw material costs
+            ([OilPrice](https://oilprice.com/Latest-Energy-News/World-News/Germanys-Chemical-Industry-Braces-for-a-Tougher-2027.html)).
+      - id: metals
+        heading: Metals and mining
+        paragraphs:
+          - >-
+            Caterpillar's new 6060 Electric mining shovel weighs nearly 1.3 million pounds and runs 2,682 hp
+            on electricity ([Electrek](https://electrek.co/2026/12/20/million-pound-monster-cats-new-2682-hp-mining-machine-can-move-mountains/)).
+            Jevons Robotics already has electric robots handling explosives at several mines
+            ([Electrek](https://electrek.co/2026/12/21/maybe-robots-should-steal-some-jobs-minings-most-explosive-gigs-go-electric/)).
+            China will start grading makers of polysilicon, the material in solar panels, on how much green
+            power they use
+            ([PV Tech](https://www.pv-tech.org/china-polysilicon-regulation-green-energy-consumption-operations/)).
+            Aluminium is the larger prize: China made 45.02 million tonnes in 2025, so its emissions depend on
+            how clean each smelter's power is
+            ([CleanTechnica](https://cleantechnica.com/2026/08/15/china-aluminum-emissions-peak-output-rising/)).
+
+          - >-
+            Recycling is starting to matter for metals. SPR is expanding US recovery of old solar panels
+            ([PV Tech](https://www.pv-tech.org/bifacial-perovskite-spr-targets-us-solar-recycling-growth/)),
+            and researchers are testing sunlight as the energy source for pulling metals out of
+            e-waste, which is growing five times faster than recycling
+            ([OilPrice](https://oilprice.com/Energy/Energy-General/Sunlight-Recycling-Trick-Could-Dent-Chinas-Metals-Grip.html)).
+      - id: capture
+        heading: Carbon capture
+        paragraphs:
+          - >-
+            Work began in Decatur, Illinois, on a gas plant that will try to capture its CO2
+            ([Canary Media](https://www.canarymedia.com/articles/carbon-capture/nations-first-carbon-capture-plant-backlash)).
+            Exhaust from a gas plant is mostly nitrogen, so the CO2 is thin and costly to separate.
+            Barnard backs capture only where the CO2 stream is nearly pure. His caution comes from
+            results: Climeworks' flagship air-capture plant was rated at 40,000 tonnes a year and had
+            taken in about 105 tonnes in total
+            ([CleanTechnica](https://cleantechnica.com/2025/05/26/why-direct-air-capture-wont-replicate-the-solar-revolution/)).
+
+  # -------------------------------------------------------------- AGRICULTURE
+  - id: agriculture
+    tab: Farming & agtech
+    title: "Farming and agtech: one measured cut and a lot of funding"
+    dek: >-
+      Farm emissions come mostly from fertilizer, livestock and flooded rice. This page asks which
+      news touched those, and which only raised money.
+    lede: >-
+      The strongest farm story of the fortnight came from rice fields in Vietnam. A government programme
+      there covers 420,800 hectares and more than 175,000 households, and the ministry reports that some
+      of its model farms cut greenhouse gases by 13.7% to 28.4% and water use by up to 30%
+      ([AgNavigator](https://www.agnavigator.com/Article/2026/12/21/vietnams-low-emission-rice-ghgs-reduced-by-28-while-farm-incomes-grow/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+      Those are the ministry's own figures, for selected sites. It was also the only item we read that
+      reported a cut in farm emissions at all.
+    sections:
+      - id: fertilizer
+        heading: Fertilizer
+        paragraphs:
+          - >-
+            Pivot Bio sells microbes that feed nitrogen to crops from the air. Across 177 US fields it says
+            farmers used 32 pounds less nitrogen per acre and harvested two bushels more
+            ([AgNavigator](https://www.agnavigator.com/Article/2026/12/22/pivot-bio-finished-strong-in-2026-tees-up-biological-growth-in-2027/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+            Company data from its own customers needs an independent trial behind it. The direction fits
+            Barnard's view that nitrogen will be cut by several tools together: microbes, better
+            retention in the soil and plant breeding
+            ([CleanTechnica](https://cleantechnica.com/2026/10/15/farming-nitrogen-technology-stack/)).
+          - >-
+            The factory matters as much as the field. China makes 80% of its urea and ammonia, the base of
+            nitrogen fertilizer, from coal
+            ([Carbon Brief](https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2)).
+            A pound of nitrogen saved there cuts coal use as well as gases from the soil.
+      - id: crops
+        heading: Crops and climate risk
+        paragraphs:
+          - >-
+            El Niño could bring the first fall in rice output to last four seasons
+            ([Heatmap](https://heatmap.news/am/rice-price-g20)). AgFunderNews lists 15 plant-breeding
+            startups to watch in 2027, many using gene editing to speed up tougher varieties
+            ([AgFunderNews](https://agfundernews.com/the-race-to-build-better-crops-15-plant-breeding-startups-to-watch-in-2027)).
+      - id: livestock
+        heading: Livestock and protein
+        paragraphs:
+          - >-
+            Halter, which steers cattle with collars in place of fences, raised $255 million at a $5.3
+            billion valuation
+            ([AgFunderNews](https://agfundernews.com/virtual-fencing-leader-halter-raises-another-225m-more-than-doubles-its-valuation-to-5-3bn)).
+            Better grazing can help the land. The announcement gave no figure for methane, which is the
+            main climate problem with cattle.
+          - >-
+            Replacing the animal is proving harder to sell. Beyond Meat's founder left the CEO job and the
+            company cut 7% of its staff
+            ([AgFunderNews](https://agfundernews.com/beyond-meat-founder-ethan-brown-exits-ceo-role-company-cuts-7-of-workforce)).
+            Investors have moved to fermentation, including $80 million for Unibio's joint venture in Saudi
+            Arabia, which grows protein from gas
+            ([AgFunderNews](https://agfundernews.com/gas-fermentation-gets-an-80m-boost-as-unibio-jv-advances-saudi-mega-plant)).
+            Vivici plans to make dairy proteins by fermentation in India
+            ([AgFunderNews](https://agfundernews.com/vivici-bets-on-india-to-scale-precision-fermented-dairy-proteins)).
+            The trade press calls it the industry's "prove-it phase"
+            ([AgFunderNews](https://agfundernews.com/biomanufacturing-enters-its-prove-it-phase-hard-truths-new-tools-and-six-startups-to-watch-in-2027)).
+      - id: energy
+        heading: Energy on the farm
+        paragraphs:
+          - >-
+            The US Senate passed the Farm Bill 88 to 9
+            ([AgNavigator](https://www.agnavigator.com/Article/2026/12/18/farm-bill-heads-to-trumps-desk-following-88-9-senate-vote/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+            It restores the Rural Energy for America Program, which helps farmers pay for solar
+            ([Canary Media](https://www.canarymedia.com/articles/food-and-farms/farm-bill-restores-rural-energy-for-america-program)).
+            In Ohio, solar floating on reservoirs grew fivefold this year, while the state makes
+            solar on land hard to permit
+            ([Canary Media](https://www.canarymedia.com/articles/solar/floating-solar-ohio-reservoirs)).
+      - id: agtech
+        heading: Agtech money and tools
+        paragraphs:
+          - >-
+            Nearly all of 2026's funding rounds above $100 million went to companies working close to the
+            farm or the lab, where delivery apps used to take the top spots
+            ([AgFunderNews](https://agfundernews.com/forget-delivery-the-years-top-funded-agrifoodtech-startups-are-tackling-the-food-systems-toughest-problems)).
+            The climate fund Planet A closed a second fund of $214 million
+            ([AgFunderNews](https://agfundernews.com/agrifood-signals-planet-a-closes-214m-second-fund-gas-fermentation-gets-80m-boost)).
+            AgFunderNews belongs to an agtech investor, so read its optimism with that in mind.
+        items:
+          - name: Orchard Robotics
+            stage: Bought by Deere
+            text: >-
+              Cameras that count and size fruit on the tree. A filing shows Deere paid $251 million
+              ([AgFunderNews](https://agfundernews.com/deere-paid-251m-for-crop-intelligence-startup-orchard-robotics-filing-shows)).
+          - name: Micropep
+            stage: Joint research
+            text: >-
+              Short proteins that fight crop disease, now being developed with Corteva as an alternative
+              kind of crop protection
+              ([AgNavigator](https://www.agnavigator.com/Article/2026/12/23/corteva-micropep-deal-highlights-growing-role-of-external-innovation-ahead-of-2027/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+          - name: Klim and ALDI SÜD
+            stage: Five-year trial
+            text: >-
+              They will track what regenerative methods do to soil, water use and harvests on farms that
+              supply vegetables to the supermarket
+              ([AgFunderNews](https://agfundernews.com/klim-aldi-sud-team-up-to-build-drought-resilience-in-the-vegetable-supply-chain)).
+              Five years of measurement is what this field has been missing.
+          - name: Monarch Tractor
+            stage: Collapsed
+            text: >-
+              AgFunderNews counts the electric tractor maker's collapse among the year's low points
+              ([AgFunderNews](https://agfundernews.com/%f0%9f%8e%a5-the-agfundernews-festive-roundtable-food-fights-virtual-fences-and-the-road-to-2027)).
+      - id: verdict
+        heading: What holds farming back
+        paragraphs:
+          - >-
+            More than 100 Wageningen scientists warn that new technology alone won't end farming's
+            dependence on pesticides unless farm economics and rules change too
+            ([AgNavigator](https://www.agnavigator.com/Article/2026/12/16/innovation-alone-wont-end-farmings-pesticide-dependency-warn-wageningen-scientists/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+            British MPs found that farm inventions struggle to reach the market
+            ([AgNavigator](https://www.agnavigator.com/Article/2026/12/17/uk-falling-behind-netherlands-and-china-in-agri-tech-race-mps-warn/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS)).
+            The same gap runs through this page. Vietnam measured emissions; most of the funded companies
+            didn't report any. Ask each one for tonnes avoided per hectare, and who measured it.

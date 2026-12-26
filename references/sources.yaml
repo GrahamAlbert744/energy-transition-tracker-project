@@ -140,6 +140,63 @@ sources:
     priority: 2
     access: open                 # some pieces sit behind Heatmap Pro
     sectors: [industry, policy, power, agriculture]
+  # --- Topic tabs (Graham, 2026-12-25): storage and LDES, ocean energy, industry, agtech ---
+  - name: Energy-Storage.news
+    url: https://www.energy-storage.news/
+    feed: https://www.energy-storage.news/feed/
+    kind: news                   # storage trade press (sister title to PV Tech); some pieces are Premium
+    priority: 1
+    access: open
+    sectors: [storage, ldes, batteries]
+  - name: ESS News
+    url: https://www.ess-news.com/
+    feed: https://www.ess-news.com/feed/
+    kind: news                   # pv magazine's storage title; feed holds only ~10 items, so pull weekly
+    priority: 2
+    access: open
+    sectors: [storage, ldes, batteries]
+  - name: Latitude Media
+    url: https://www.latitudemedia.com/
+    feed: https://www.latitudemedia.com/feed/
+    kind: analysis
+    priority: 2
+    access: open
+    sectors: [storage, grid, industry, policy]
+  - name: reNEWS
+    url: https://renews.biz/
+    feed: https://renews.biz/feed/
+    kind: news                   # wind and marine energy trade press
+    priority: 2
+    access: open
+    sectors: [wind, marine]
+  - name: Ocean Energy Europe
+    url: https://www.oceanenergy-europe.eu/
+    feed: https://www.oceanenergy-europe.eu/feed/
+    kind: news                   # industry association for wave and tidal: an advocate, attribute its claims
+    priority: 3
+    access: open
+    sectors: [marine]
+  - name: Trellis
+    url: https://trellis.net/
+    feed: https://trellis.net/feed/
+    kind: news                   # corporate sustainability (was GreenBiz)
+    priority: 3
+    access: open
+    sectors: [industry, agriculture]
+  - name: SteelWatch
+    url: https://steelwatch.org/
+    feed: https://steelwatch.org/feed/
+    kind: analysis               # campaign group on steel decarbonization: attribute its claims
+    priority: 3
+    access: open
+    sectors: [industry]
+  - name: AgTechNavigator
+    url: https://www.agtechnavigator.com/
+    feed: https://agtechnavigator.com/arc/outboundfeeds/rss/
+    kind: news                   # agtech trade press
+    priority: 2
+    access: open
+    sectors: [agriculture, food, fertilizer, methane]
   - name: SciTechDaily
     url: https://scitechdaily.com/
     feed: https://scitechdaily.com/feed/
@@ -187,12 +244,11 @@ sources:
     sectors: [wind]
   - name: Offshore Energy (marine energy)
     url: https://www.offshore-energy.biz/marineenergy/
-    feed: https://www.offshore-energy.biz/marineenergy/feed/
-    kind: news
-    priority: 3
+    feed: https://www.offshore-energy.biz/feed/   # site-wide (2026-12-25): the marine-energy category feed is a 404
+    kind: news                   # also carries shipping, oil and gas; filter for wave, tidal, OTEC and floating
+    priority: 2
     access: open
-    feed_status: http 404 on the category feed; try the site-wide feed or Google News
-    sectors: [marine]
+    sectors: [marine, shipping]
 
   # --- Policy and politics ------------------------------------------------------------
   - name: E&E News

@@ -152,6 +152,15 @@ A written week in the dashboard's second tab, from `reports/issues/<week>/newsle
   when items are funding rounds with no measured emissions cut. Close with Barnard's standing view
   and its dissent, linked, from `references/transition_pathway.yaml`.
 
+## Dashboard topic tabs (from 2026-12-25)
+
+One tab per topic from `reports/issues/<week>/topics.yaml`, same rules as the Newsletter tab, plus:
+- Open with the number that sizes the topic, then say what works, what is still a test, and why.
+- Set every storage claim against the lithium price, and every wave or tidal claim against offshore
+  wind. Say whether a figure is metered, company-reported or a goal.
+- A percentage gain needs its base: Eco Wave Power's +17.3% compared two storms at about 10 kW.
+- Count signed orders as orders until the machine runs.
+
 ## Your sources digest (from 2026-12-19)
 
 A review page for Graham, not part of the issue. Each tab gets a summary of what that writer or
