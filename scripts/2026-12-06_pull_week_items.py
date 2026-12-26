@@ -108,7 +108,15 @@ def main():
 
     dest = REPO / "data/raw/feeds" / f"{a.end}_week.jsonl"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in out), encoding="utf-8")
+    # Merge with an earlier pull for the same end date, so a shorter window never drops its items
+    # (feeds forget old items, so they can't always be pulled again). New copies win. 2026-12-25.
+    merged = {x["link"]: x for x in out}
+    if dest.exists():
+        for line in dest.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                old = json.loads(line)
+                merged.setdefault(old["link"], old)
+    dest.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in merged.values()), encoding="utf-8")
 
     out.sort(key=lambda x: (not x["watchlist"], x["priority"], x["source"], x["date"]))
     cur = None

@@ -1,0 +1,253 @@
+# Newsletter tab for the Energy Transition Dashboard, week of 20 to 25 December 2026.
+# Written in our own words from the week's pulled feeds and videos; every claim links to its source.
+# Links are [text](url). Check with: python scripts/2026-12-20_check_newsletter.py reports/issues/2026-W52
+# Storage, ocean, industry and farming have their own tabs (topics.yaml, same folder).
+# The dashboard renders this file (energy-transition-dashboard/scripts/2026-12-06_build_dashboard.py).
+window:
+  start: 2026-12-20
+  end: 2026-12-25
+title: The week in the transition, 20 to 25 December 2026
+dek: >-
+  Summaries of the week from your authors and the clean-tech press, with a link on every claim.
+  Video claims are marked as leads until checked against a primary source.
+
+outside_links: []
+
+lede: >-
+  Battery-electric cars took 24.2% of EU registrations and 41% of China's market this year through
+  November, against 6.4% of US sales in the third quarter
+  ([Electrek](https://electrek.co/2026/12/22/2026-ev-year-us-gave-up/)). America's largest grid
+  operator cleared its capacity auction at the price cap and still came up 16,313 MW short for
+  2029/30 ([CleanTechnica](https://cleantechnica.com/2026/12/22/pjm-energy-auction-caps-at-record-high-energy-prices/)).
+  Michael Barnard's two grid pieces count what flexible demand has delivered at peak so far: 69 MW
+  from a New York utility's programme
+  ([CleanTechnica](https://cleantechnica.com/2026/12/21/what-con-edison-actually-got-for-162-million-in-grid-flexibility/))
+  and 745 MW from home batteries in California
+  ([CleanTechnica](https://cleantechnica.com/2026/12/23/california-745-mw-home-battery-vpp-dispatch/)).
+
+sections:
+  - id: authors
+    heading: From your authors
+    paragraphs:
+      - >-
+        **Michael Barnard** went through Con Edison's accounts for its Brooklyn and Queens programme,
+        often told as the story of a billion-dollar substation that never had to be built. The
+        utility has spent $161.54 million for 69 MW of peak relief, and most of that came from
+        efficiency and voltage control, with batteries a smaller part. Con Edison deferred some
+        construction and still built conventional equipment where it was needed
+        ([CleanTechnica](https://cleantechnica.com/2026/12/21/what-con-edison-actually-got-for-162-million-in-grid-flexibility/)).
+        By our arithmetic that is about $2.3 million per MW. The three other Con Edison programmes in
+        the same article work out at between $1.6 million and $3.1 million per MW.
+      - >-
+        His second grid piece is about home batteries. On 6 October, systems run by Sunrun and Tesla
+        delivered a combined 745 MW of peak power in California. Massachusetts has the better
+        measurement: 56.5 MW of enrolled battery potential in summer 2023 gave 24.5 MW of average
+        relief when called, or about 43%. He also warns that hundreds of batteries charging at the
+        same cheap hour can overload a local transformer that the wholesale price never sees
+        ([CleanTechnica](https://cleantechnica.com/2026/12/23/california-745-mw-home-battery-vpp-dispatch/)).
+        In both grid pieces the fuller analysis sits behind his paid briefing.
+      - >-
+        He also wrote about Britain putting hydrogen's customers ahead of its production targets
+        ([CleanTechnica](https://cleantechnica.com/2026/12/22/britain-finally-put-hydrogens-customers-ahead-of-production-targets/))
+        and Germany's plan for combined heat and power plants
+        ([CleanTechnica](https://cleantechnica.com/2026/12/24/germany-chp-reform-warning-hydrogen-plans/)).
+        The Industry tab covers both.
+      - >-
+        **José Pontes** has China's November numbers. Plug-ins reached a record 73% of sales, but the
+        record owes a lot to a collapsing petrol market. Total sales fell 23% to about 1.7 million,
+        plug-ins slipped 4% to 1.25 million, and cars without a plug fell 48%. Fully electric cars
+        still grew 8%, while ordinary plug-in hybrids fell 41%. He expects plug-ins to finish 2026 at
+        62% or 63% of the year's sales
+        ([CleanTechnica](https://cleantechnica.com/2026/12/20/ev-share-jumps-to-73-and-chinese-startups-shine-china-ev-sales-report-for-november/)).
+      - >-
+        **Engineering with Rosie** posted three videos. One blames Australia's Snowy 2.0 pumped hydro
+        project, which the video says went from $2 billion to $22 billion and is due in 2029, on
+        tunnelling through ground that was not surveyed well enough
+        ([YouTube](https://www.youtube.com/watch?v=i6fALgvyqxk)). Another visits Danish test sites and
+        explains that speeding up a rain-erosion test too much can change which blade coating wins
+        ([YouTube](https://www.youtube.com/watch?v=lIz_k3ociBg)). The third looks at Modvion's
+        wooden wind turbine towers in Sweden ([YouTube](https://www.youtube.com/watch?v=yHaVAQB-NCY)).
+        The Snowy figures are a lead until checked.
+      - >-
+        **Just Have a Think** returns to this year's very strong El Niño, which should be peaking about
+        now. The video's point for energy is that drought can cut hydropower in the same months that
+        heat pushes up demand for cooling, with the largest effect on global temperature arriving
+        in 2027 ([YouTube](https://www.youtube.com/watch?v=QG41v4VIoJs)).
+      - >-
+        **The Electric Viking** reports work from two US national laboratories suggesting that early
+        durability failures in lithium-manganese-rich batteries came partly from how the cells were
+        tested. General Motors says its version is designed to hold 33% more energy than
+        iron-phosphate cells at about the same cost, with production planned for 2028
+        ([YouTube](https://www.youtube.com/watch?v=XRT03r5TLAo)). That is a lead: we have not read the
+        laboratories' papers.
+      - >-
+        **Energi Media** asked whether Canada's plans to sell more oil and gas to Asia have kept up
+        with China. A Beijing-based professor in the interview puts electricity at almost 30% of
+        China's energy use, with a target of 35% by 2030
+        ([YouTube](https://www.youtube.com/watch?v=9vCj9Y6REMs)). In a second clip, with Chris
+        Bataille, the host says electric models are spreading fast among India's three-wheelers
+        ([YouTube](https://www.youtube.com/watch?v=It2sh6yHdjg)). Both are leads.
+
+  - id: energy
+    heading: Energy and power
+    paragraphs:
+      - >-
+        **America's biggest grid is short of capacity.** PJM's auction for 2029/30 closed at its cap of
+        $337.82 per MW-day. The auction held in 2022 cleared at $28.92. The shortfall grew from 6,831 MW
+        to 16,313 MW, partly because more than 6,000 MW of generation stayed out, some of it
+        committed to data centres. These figures come from a Sierra Club statement
+        ([CleanTechnica](https://cleantechnica.com/2026/12/22/pjm-energy-auction-caps-at-record-high-energy-prices/)).
+        PJM's independent watchdog wants the grid to stop connecting large data centres when there is
+        no capacity to serve them
+        ([OilPrice](https://oilprice.com/Latest-Energy-News/World-News/PJM-Watchdog-Wants-Data-Center-Hookups-Stopped-Immediately.html)).
+      - >-
+        **Local rules are tightening on data centres and on clean power.** More than 850 US towns and counties now
+        have rules that all but stop new data centres, up from about 500 in July
+        ([Heatmap](https://heatmap.news/daily/exclusive-over-850-local-laws-now-restrict-data-centers-in-u-s)).
+        Rural bans on large solar and wind projects are rising too
+        ([Canary Media](https://www.canarymedia.com/articles/clean-energy/local-solar-wind-development-bans-rural)).
+      - >-
+        **A court ruling, a coal order and a veto.** A federal court in California ruled that the Energy
+        Department broke the law when it cancelled billions of dollars in clean-energy grants, and
+        ordered the money reinstated
+        ([Heatmap](https://heatmap.news/am/h2-hubs-x-energy)). On the same day the department ordered
+        a Minnesota coal plant to stay open, days before Xcel Energy was due to shut it
+        ([Canary Media](https://www.canarymedia.com/articles/fossil-fuels/trump-keeps-minnesota-coal-plant-open)).
+        In New York, Governor Kathy Hochul vetoed a bill that would have allowed small plug-in solar
+        panels ([Canary Media](https://www.canarymedia.com/articles/balcony-solar/new-york-plug-in-solar-bill-last-minute-veto)).
+      - >-
+        **US investment plans recovered.** Companies announced $57.7 billion of clean-energy projects
+        in the first nine months of 2026, against $32 billion in all of 2025. One proposal, Tesla's
+        $10.1 billion solar cell factory in Texas, made up more than half of the third quarter
+        ([Electrek](https://electrek.co/2026/12/22/us-clean-energy-investment-plans-blew-past-2025s-total-in-just-9-months/)).
+        Take Tesla out and the total is still ahead of last year, but these are announcements, and
+        a factory counts when it ships.
+      - >-
+        **Solar is slowing while storage speeds up.** BloombergNEF's Jenny Chase estimates that the
+        world installed 556 GW of solar in 2026, 15% less than in 2025, as sunny markets fill up and
+        grids curtail more. Chase thinks forecasters are now underestimating batteries the way they
+        once underestimated solar
+        ([ESS News](https://www.ess-news.com/2026/12/23/bnefs-jenny-chase-on-bess-prices-to-fall-build-out-forecasts-match-problems-of-solars-early-days/)).
+        Grid batteries added just over 19 GWh worldwide in November, 5% less than a year earlier, but
+        the year to date is up 41%
+        ([Energy-Storage.news](https://www.energy-storage.news/global-bess-deployments-down-5-in-november-but-up-41-year-to-date/)).
+      - >-
+        **What got built, and what won't be.** Indiana's Mammoth solar farm added 900 MW in 18 months of
+        construction and now totals 1.3 GW
+        ([Electrek](https://electrek.co/2026/12/24/one-of-the-us-largest-solar-farms-just-added-2-million-panels-mammoth/)).
+        Germany awarded 2.23 GW of ground-mounted solar at lower average prices than its last round
+        ([PV Tech](https://www.pv-tech.org/germany-ground-mount-pv-tender-oversubscribed/)). China's
+        Shanxi province proposes to scrap more than 8 GW of unbuilt solar and wind projects
+        ([PV Tech](https://www.pv-tech.org/china-shanxi-scrap-8gw-pv-wind-projects/)).
+      - >-
+        **Solar companies changed hands.** Shell sold its stake in the US solar developer Silicon Ranch
+        ([PV Tech](https://www.pv-tech.org/shell-sells-silicon-ranch-stake-renewables-retreat-continues/)),
+        and the panel maker Silfab is looking for a buyer as it starts restructuring in the US and
+        Canada ([PV Tech](https://www.pv-tech.org/silfab-seeks-buyer-begins-restructuring-proceedings-us-canada/)).
+
+  - id: transition
+    heading: The transition across sectors
+    paragraphs:
+      - >-
+        **Cars, China.** Last week's 73.4% plug-in share did not hold. For 1 to 20 December it was
+        68.8%, and plug-in retail sales fell 4% from a year earlier to 712,000. The whole car market
+        fell 15% ([CnEVPost](https://cnevpost.com/2026/12/23/china-nev-retail-dec-1-20-2026/?ref=rss)).
+        BYD's sales outside China are up 84.7% over eleven months, but November's growth was 31%
+        ([CleanTechnica](https://cleantechnica.com/2026/12/21/byd-sales-outside-of-china-up-84-7-in-2026/)).
+      - >-
+        **Cars, Europe and Canada.** In Denmark, 98% of the cars bought privately last month were fully
+        electric. With company cars included the share was 90%
+        ([Electrek](https://electrek.co/2026/12/21/denmark-is-the-second-country-where-nobody-is-buying-gas-cars-anymore/)).
+        Canada's zero-emission registrations rose 46.5% from a year earlier to nearly one new car in
+        seven, in a market that shrank 3.9%
+        ([Electrek](https://electrek.co/2026/12/20/ev-sales-are-surging-in-canada-up-nearly-50-through-q3/)).
+        EU ministers failed to agree on new car emission rules after Germany, France and Italy pushed
+        to count cars running on biofuels as zero-emission. The campaign group T&E says driving on
+        biofuel would cost about 80% more than driving an average electric car
+        ([CleanTechnica](https://cleantechnica.com/2026/12/21/eu-ministers-fail-to-agree-car-emission-and-made-in-europe-laws/)).
+      - >-
+        **Solid-state batteries.** Two carmakers reported in the same week. Toyota says its cells will reach
+        the market in 2027 or 2028 and gave no new specifications
+        ([Electrek](https://electrek.co/2026/12/22/toyota-says-all-solid-state-ev-batteries-coming-2027-2028/)).
+        GAC is making larger cells than before, but dropped its plan for vehicle trials in late 2026
+        because cycle life and consistency still fall short
+        ([CarNewsChina](https://carnewschina.com/2026/12/25/gac-solid-state-battery-drops-2026-target/)).
+      - >-
+        **Trucks and equipment.** BYD's T5 light truck charges from 10% to 70% in 8 minutes at room
+        temperature, by the company's figures, and shares chargers with its cars
+        ([CnEVPost](https://cnevpost.com/2026/12/24/byd-commercial-vehicles-enter-flash-charging-era/?ref=rss)).
+        Forklifts are much further along: about 70% of the North American market is electric, according
+        to Toyota Material Handling, whose new $100 million Indiana plant has begun shipping to
+        customers ([Electrek](https://electrek.co/2026/12/21/made-in-america-toyotas-new-100-million-electric-forklift-factory/)).
+      - >-
+        **Robotaxis.** Waymo says it now serves 15 US cities and drives more than 7 million miles a week.
+        Tesla's own counter implies about 2.7 million, almost five times its October pace
+        ([CleanTechnica](https://cleantechnica.com/2026/12/24/two-months-later-is-teslas-robotaxi-still-compounding-at-20-a-week/)).
+        Tesla also handed over its first privately owned Cybercab and says the car drove itself to the
+        buyer's home. It did not say whether a remote operator or chase car was involved
+        ([Electrek](https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/)).
+      - >-
+        **Rail.** France's sleeper trains have 27 locomotives on order that run on overhead wires and
+        switch to diesel where the wires end
+        ([Electrek](https://electrek.co/2026/12/19/frances-new-100-mph-electric-sleeper-trains-dont-quit-when-the-cables-end/)).
+        Hyundai Rotem is pushing hydrogen trams in South Korea
+        ([CleanTechnica](https://cleantechnica.com/2026/12/22/hydrogen-fuel-cell-tram-trains-korea-china-romania-italy/)).
+        The alternative to beat is the overhead wire that most trams already use.
+      - >-
+        **Shipping.** Talks at the International Maritime Organization ended without adopting the global
+        climate deal that was postponed in 2025. A new outline replaces fixed penalties with terms
+        still to be settled, and T&E argues that regional rules now matter more
+        ([CleanTechnica](https://cleantechnica.com/2026/12/21/mepc-85-are-maritime-climate-negotiations-back-to-square-one/)).
+
+  - id: companies
+    heading: New companies and what they are building
+    note: >-
+      Each entry shows how far along it is. A company's own figures are marked as its claim, and a lab
+      result is never shown as a product.
+    items:
+      - name: Slate Auto
+        stage: Production started
+        text: >-
+          A basic electric pickup with a $24,950 starting price and more than 200 miles of range is
+          coming off the line in Indiana. No customer deliveries have been reported yet
+          ([Electrek](https://electrek.co/2026/12/23/americas-most-affordable-new-ev-is-finally-rolling-off-the-assembly-line-video/)).
+      - name: AutoFlight
+        stage: Broke ground
+        text: >-
+          The electric aircraft maker, 30.4% owned by CATL, started building a plant in Kunshan
+          designed for 2,000 aircraft a year. That is planned capacity, with certification work also
+          to be done on the site
+          ([CnEVPost](https://cnevpost.com/2026/12/22/autoflight-breaks-ground-evtol-production-base/?ref=rss)).
+      - name: Vaja
+        stage: Field test
+        text: >-
+          The Swedish company mounts solar panels steeply and turns them around a vertical axis to
+          catch low northern sun. It claims 20% to 35% more electricity than fixed panels. A 500 kW
+          farm in western Sweden will test that, with 400 kW on trackers beside 100 kW of fixed
+          panels ([Electrek](https://electrek.co/2026/12/23/sweden-has-a-clever-way-to-get-more-solar-power-when-the-sun-is-low/)).
+      - name: Power Roll
+        stage: Research result
+        text: >-
+          The British company prints a thin, light solar film on a moving roll, without indium or
+          precious metals, for roofs and walls that can't carry glass panels. It claims an efficiency
+          record for film made this way
+          ([CleanTechnica](https://cleantechnica.com/2026/12/23/power-rolls-lightweight-flexible-film-made-in-a-fully-roll-to-roll-process-similar-to-printing-sets-a-global-efficiency-record/)).
+      - name: NeoVolta
+        stage: Supply agreement
+        text: >-
+          The storage system maker signed for 9 GWh with a US subsidiary of the Korean battery company
+          SK On
+          ([Energy-Storage.news](https://www.energy-storage.news/neovolta-signs-9gwh-supply-agreement-with-us-sk-on-subsidiary/)).
+      - name: Jupiter Power
+        stage: City agreement approved
+        text: >-
+          The city council of Everett, Massachusetts, approved a $280 million agreement for the
+          company's Trimount battery, planned at 700 MW and 2,800 MWh, which is four hours at full
+          power ([Energy-Storage.news](https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/)).
+      - name: Pacific Northwest National Laboratory
+        stage: Lab
+        text: >-
+          Researchers recovered rare earths from the red mud left over from making aluminium. The report
+          says the waste could meet over 30% of US rare-earth oxide import needs, which is a
+          resource estimate and says nothing yet about cost
+          ([Interesting Engineering](https://interestingengineering.com/science/rare-earths-extracted-from-aluminum-waste-red-mud)).
